@@ -26,6 +26,10 @@ function rkCss() {
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
     '.rkb .heat{left:12%;top:12%;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,40,.55),rgba(255,90,0,0) 70%);animation:rkBreath 2.2s ease-in-out infinite}',
+    '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
+    '.rkb .fire{-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
+    '.rkb .fire2{opacity:0;animation:rkX 2.6s ease-in-out infinite;-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
+    '@keyframes rkX{0%,100%{opacity:0}50%{opacity:.85}}',
     '.rkb .fl{animation:rkFl 1.2s steps(1) infinite}',
     '.rkb .fl.b{transform:scaleX(-1);animation-delay:-.6s}',
     '@keyframes rkFl{0%{opacity:1;transform:scale(1)}25%{opacity:.75;transform:scale(1.04) rotate(2deg)}50%{opacity:.95;transform:scale(.98) rotate(-1deg)}75%{opacity:.7;transform:scale(1.03)}}',
@@ -74,6 +78,16 @@ function rkCss() {
   ].join('\n');
   document.head.appendChild(s);
 }
+/* 火焰流動用的 SVG 濾鏡（全頁只放一份）：兩組不同頻率的擾動交替淡入淡出，看起來像火舌一直往上竄 */
+function rkFireDefs() {
+  if (document.getElementById('rk-fire')) return;
+  var d = document.createElement('div'); d.id = 'rk-fire'; d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML = '<svg width="0" height="0"><defs>' +
+    '<filter id="rkFire" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="3.2s" values="0.018 0.045;0.022 0.06;0.018 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="rkFire2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.024 0.05" numOctaves="2" seed="9" result="n"><animate attributeName="baseFrequency" dur="2.4s" values="0.024 0.05;0.02 0.07;0.024 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '</defs></svg>';
+  document.body.appendChild(d);
+}
 function rkMk(tag, cls, css) { var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; }
 function rkImg(src, cls, css) { var i = rkMk('img', cls, css); i.src = src; i.alt = ''; i.draggable = false; return i; }
 function rkTimer(el, fn, a, b) { /* 隨機間隔重播；元素離開畫面就停 */
@@ -93,12 +107,13 @@ function rkBadge(tier, size, opt) {
     }
     return w;
   }
-  if (tier === 3) { /* 曜日：熱光脈動、岩漿太陽、外框、火焰輪播、反光 */
+  if (tier === 3) { /* 曜日：用定稿整枚徽章；外圈火焰套 SVG 擾動濾鏡持續流動，內圈太陽岩漿脈動、熱光、反光 */
+    rkFireDefs();
     w.appendChild(rkMk('div', 'heat'));
-    w.appendChild(rkImg(B + 's4.webp', 'lava', 'left:18%;top:18%;width:64%;height:64%'));
-    w.appendChild(rkImg(B + 'f4.webp'));
-    w.appendChild(rkImg(B + 'fl4.webp', 'fl', 'left:-8%;top:-8%;width:116%;height:116%'));
-    w.appendChild(rkImg(B + 'fl4.webp', 'fl b', 'left:-8%;top:-8%;width:116%;height:116%'));
+    w.appendChild(rkImg(B + 'b4.webp', 'fire', 'filter:url(#rkFire)'));
+    w.appendChild(rkImg(B + 'b4.webp', 'fire2', 'filter:url(#rkFire2)'));
+    w.appendChild(rkImg(B + 'b4.webp', 'core'));
+    w.appendChild(rkImg(B + 's4.webp', 'lava', 'left:30%;top:30%;width:40%;height:40%;opacity:.55;mix-blend-mode:screen'));
     w.appendChild(rkMk('div', 'sheen'));
     return w;
   }
