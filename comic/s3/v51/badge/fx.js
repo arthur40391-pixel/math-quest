@@ -278,28 +278,11 @@ function rkBadge(tier, size, opt) {
   return w;
 }
 /* 晉級專屬動畫：全螢幕播一次，點一下關閉 */
-/* 晉級動畫（老師 11/29：依階級遞增）：
-   流光＝閃光＋碎粒；熠星＋衝擊波；曜日＋畫面震動、反向光芒；星河＋流星雨、三道衝擊波；星律＋金色彩帶、閃電、更多碎粒 */
-var RK_COL = ['#c9b6ff', '#7fd8ff', '#5dffb0', '#ffb347', '#e07bff', '#ffe08a'];
 function rkPromo(tier, sub, onDone) {
   rkCss();
-  var c = RK_COL[tier] || '#fff', o = rkMk('div', 'rkpromo' + (tier >= 3 ? ' shake' : ''), '--c:' + c + ';--c2:' + c + '55');
-  o.appendChild(rkMk('div', 'rays', 'background:repeating-conic-gradient(' + c + '30 0 8deg,transparent 8deg 22deg)'));
-  if (tier >= 3) o.appendChild(rkMk('div', 'rays2'));
-  var k, n;
-  if (tier >= 4) for (k = 0; k < (tier >= 5 ? 26 : 16); k++) o.appendChild(rkMk('div', 'rain', 'left:' + Math.round(Math.random() * 100) + '%;animation-delay:' + (Math.random() * 1.6).toFixed(2) + 's;animation-duration:' + (1.1 + Math.random() * .8).toFixed(2) + 's'));
-  if (tier >= 5) { var cc = ['#ffe08a', '#fff4c9', '#c9a2ff', '#9be6ff', '#ffb6e1']; for (k = 0; k < 40; k++) o.appendChild(rkMk('div', 'cf', 'left:' + Math.round(Math.random() * 100) + '%;background:' + cc[k % 5] + ';animation-delay:' + (Math.random() * 2.6).toFixed(2) + 's;animation-duration:' + (2 + Math.random() * 1.4).toFixed(2) + 's')); }
-  var pw = rkMk('div', 'pw'), b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true });
-  pw.appendChild(b);
-  var pp = rkMk('div', 'pp');
-  n = 10 + tier * 7;
-  for (k = 0; k < n; k++) { var t = k / n * 6.283, d = 110 + Math.random() * (90 + tier * 30); pp.appendChild(rkMk('i', '', '--dx:' + Math.round(Math.cos(t) * d) + 'px;--dy:' + Math.round(Math.sin(t) * d) + 'px;animation-delay:' + (.35 + Math.random() * .2).toFixed(2) + 's')); }
-  var waves = tier >= 4 ? 3 : tier >= 2 ? 1 : 0;
-  for (k = 0; k < waves; k++) pp.appendChild(rkMk('u', '', 'animation-delay:' + (.4 + k * .3) + 's'));
-  pw.appendChild(pp); o.appendChild(pw);
-  if (tier >= 1) o.appendChild(rkMk('div', 'fl', 'animation-delay:.3s'));
-  if (tier >= 5) { var bo = rkMk('div', 'bolt2'); o.appendChild(bo); [700, 1500, 2600].forEach(function (ms) { setTimeout(function () { bo.style.animation = 'none'; void bo.offsetWidth; bo.style.animation = 'rkBolt .5s'; }, ms); }); }
-  var tt = rkMk('div', 'ttl', 'text-shadow:0 0 12px ' + c + ',0 0 24px ' + c); tt.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(tt);
+  var o = rkMk('div', 'rkpromo'); o.appendChild(rkMk('div', 'rays'));
+  var b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true }); o.appendChild(b);
+  var t = rkMk('div', null, 'margin-top:18px;position:relative'); t.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(t);
   var h = rkMk('div', null, 'margin-top:8px;font-size:14px;opacity:.8;position:relative'); h.textContent = '點一下繼續'; o.appendChild(h);
   o.onclick = function (e) { if (e.target.closest && e.target.closest('.rkb')) return; o.parentNode.removeChild(o); if (onDone) onDone(); };
   document.body.appendChild(o);
