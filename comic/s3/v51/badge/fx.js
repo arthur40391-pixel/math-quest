@@ -26,10 +26,14 @@ function rkCss() {
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
     '.rkb .y4heat{left:6%;top:2%;width:96%;height:96%;border-radius:50%;background:radial-gradient(circle at 54% 44%,rgba(255,190,60,.75),rgba(255,110,0,.35) 45%,rgba(255,80,0,0) 62%);animation:rkBreath 2.6s ease-in-out infinite}',
-    '.rkb .y4c{transform-origin:49.75% 48.9%;filter:url(#rkFlow);animation:rkSpin 46s linear infinite}',
-    '.rkb .y4g{transform-origin:49.75% 48.9%;mix-blend-mode:screen;opacity:.5;animation:rkSpin 13s linear infinite}',
+    '.rkb .y4c{transform-origin:49.75% 48.9%;filter:url(#rkFlow);animation:rkSpin 20s linear infinite}',
+    '.rkb .y4g{transform-origin:49.75% 48.9%;mix-blend-mode:screen;opacity:.55;animation:rkSpin 7s linear infinite}',
     '.rkb .y4s{filter:url(#rkLava3)}',
-    '.rkb .y4s2{filter:url(#rkLava4) brightness(1.3) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 3.6s ease-in-out infinite}',
+    '.rkb .y4s2{filter:url(#rkLava4) brightness(1.3) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 2.2s ease-in-out infinite}',
+    '.rkb .y4flow{left:0;top:0;width:100%;height:100%;overflow:hidden;mix-blend-mode:screen;opacity:.62;-webkit-mask-size:100% 100%;mask-size:100% 100%}',
+    '.rkb .y4fr{left:-50%;top:-50%;width:200%;height:200%;transform:rotate(-38deg)}',
+    '.rkb .y4ft{left:-10%;top:0;width:220%;height:100%;background-repeat:repeat;background-size:9.1% auto;animation:rkFlowX 2.2s linear infinite}',
+    '@keyframes rkFlowX{from{transform:translateX(-9.1%)}to{transform:translateX(0)}}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
@@ -94,9 +98,9 @@ function rkFireDefs() {
     '<filter id="rkLava" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="9s" values="0.012;0.017;0.012" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="B"/></filter>' +
     '<filter id="rkLava2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.02;0.014;0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="G" yChannelSelector="R"/></filter>' +
     '<filter id="rkCorona" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"><animate attributeName="baseFrequency" dur="1.4s" values="0.06;0.09;0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>' +
-    '<filter id="rkFlow" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.05;0.07;0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
-    '<filter id="rkLava3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="8s" values="0.022;0.03;0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="B"/></filter>' +
-    '<filter id="rkLava4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="5.5s" values="0.03;0.022;0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="G" yChannelSelector="R"/></filter>' +
+    '<filter id="rkFlow" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="2.5s" values="0.05;0.07;0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="rkLava3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="3.5s" values="0.022;0.03;0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="B"/></filter>' +
+    '<filter id="rkLava4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="2.6s" values="0.03;0.022;0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="G" yChannelSelector="R"/></filter>' +
     '</defs></svg>';
   document.body.appendChild(d);
 }
@@ -130,6 +134,9 @@ function rkBadge(tier, size, opt) {
     sun.appendChild(rkImg(B + 'y4s.webp', 'y4s'));
     sun.appendChild(rkImg(B + 'y4s.webp', 'y4s2'));
     w.appendChild(sun);
+    var fl = rkMk('div', 'y4flow'); fl.style.webkitMaskImage = fl.style.maskImage = 'url(' + B + 'y4m.png)';
+    var fr = rkMk('div', 'y4fr'), ft = rkMk('div', 'y4ft'); ft.style.backgroundImage = 'url(' + B + 'y4f.png)';
+    fr.appendChild(ft); fl.appendChild(fr); w.appendChild(fl); /* 太陽表面的岩漿紋往右上破框處流出去 */
     w.appendChild(rkImg(B + 'y4p.webp'));
     return w;
   }
