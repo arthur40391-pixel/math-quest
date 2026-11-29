@@ -118,23 +118,39 @@ function rkCss() {
     '.rkpromo .rays{position:absolute;width:140vmin;height:140vmin;background:repeating-conic-gradient(rgba(255,230,150,.16) 0 8deg,transparent 8deg 22deg);animation:rkSpin 18s linear infinite;pointer-events:none}',
     '@keyframes rkPop{0%{transform:scale(.1) rotate(-200deg);opacity:0}60%{transform:scale(1.15) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}',
     '@keyframes rkFade{from{opacity:0}}',
-    '.rkpromo .pw{position:relative}',
-    '.rkpromo .pw .pp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}',
-    '.rkpromo .pp i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:rkBurst 1.3s cubic-bezier(.1,.7,.3,1) forwards}',
-    '.rkpromo .pp u{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 18px var(--c);opacity:0;animation:rkPw 1.4s ease-out forwards}',
-    '@keyframes rkPw{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.2);opacity:0}}',
-    '.rkpromo .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:rkPf .7s ease-out forwards;pointer-events:none}',
-    '@keyframes rkPf{0%{opacity:.95}100%{opacity:0}}',
-    '.rkpromo .rays2{position:absolute;width:160vmin;height:160vmin;background:repeating-conic-gradient(var(--c2) 0 3deg,transparent 3deg 15deg);opacity:.35;animation:rkSpin 26s linear infinite reverse;pointer-events:none}',
-    '.rkpromo.shake{animation:rkFade .4s ease-out,rkShake .6s .25s linear}',
-    '@keyframes rkShake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}',
-    '.rkpromo .rain{position:absolute;top:-10vh;width:3px;height:14vh;background:linear-gradient(transparent,var(--c));border-radius:3px;opacity:0;animation:rkRain 1.6s linear infinite;pointer-events:none}',
-    '@keyframes rkRain{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(125vh)}}',
-    '.rkpromo .cf{position:absolute;top:-5vh;width:9px;height:14px;border-radius:2px;opacity:0;animation:rkCf 2.6s linear infinite;pointer-events:none}',
-    '@keyframes rkCf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(112vh) rotate(720deg)}}',
-    '.rkpromo .ttl{margin-top:18px;position:relative;font-size:26px;letter-spacing:2px;opacity:0;animation:rkTtl .7s ease-out .9s forwards}',
-    '@keyframes rkTtl{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}',
-    '.rkpromo .bolt2{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(255,250,220,.0) 20%,rgba(255,240,180,.55) 21%,transparent 23%)}',
+    '.rkpromo.up{background:radial-gradient(circle at 50% 42%,var(--bg) 0,transparent 55%),radial-gradient(circle at 50% 42%,rgb(16,12,36) 0,rgb(5,5,14) 100%)}',
+    '.rkpromo.up .rays{-webkit-mask:radial-gradient(circle,#000 12%,rgba(0,0,0,.55) 34%,transparent 62%);mask:radial-gradient(circle,#000 12%,rgba(0,0,0,.55) 34%,transparent 62%);background:repeating-conic-gradient(var(--ray) 0 7deg,transparent 7deg 22deg);opacity:0;animation:rkRayIn 1.2s ease-out .1s forwards,rkSpin 24s linear infinite}',
+    '.rkpromo.up .rays.r2{width:150vmin;height:150vmin;background:repeating-conic-gradient(var(--ray2) 0 2deg,transparent 2deg 11deg);animation:rkRayIn 1.6s ease-out .5s forwards,rkSpin 40s linear infinite reverse}',
+    '@keyframes rkRayIn{from{opacity:0;transform:scale(.6)}to{opacity:1}}',
+    '.rkpromo.up .stage{position:relative;display:flex;align-items:center;justify-content:center}',
+    '.rkpromo.up .halo{position:absolute;left:50%;top:50%;width:118%;height:118%;margin:-59% 0 0 -59%;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 66%);opacity:0;animation:rkHalo 1.2s ease-out var(--hd) forwards,rkHaloB 3.6s ease-in-out calc(var(--hd) + 1.2s) infinite}',
+    '@keyframes rkHalo{0%{opacity:0;transform:scale(.4)}60%{opacity:var(--hp)}100%{opacity:var(--ho)}}',
+    '@keyframes rkHaloB{0%,100%{opacity:var(--ho)}50%{opacity:calc(var(--ho) * .6)}}',
+    '.rkpromo.up .stage .rkb{animation:rkPop2 var(--pd) cubic-bezier(.2,1.35,.4,1) var(--bd) both}',
+    '@keyframes rkPop2{0%{transform:scale(.2) rotate(-28deg);opacity:0;filter:brightness(2.2)}55%{transform:scale(1.08) rotate(3deg);opacity:1;filter:brightness(1.35)}100%{transform:none;filter:none}}',
+    '.rkpromo.up .ring{position:absolute;left:50%;top:50%;width:70%;height:70%;margin:-35% 0 0 -35%;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 14px var(--c),inset 0 0 10px var(--c);opacity:0;animation:rkRing 1.5s cubic-bezier(.15,.6,.3,1) var(--rd) forwards}',
+    '@keyframes rkRing{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.3)}}',
+    '.rkpromo.up .orbit{position:absolute;left:50%;top:50%;width:132%;height:132%;margin:-66% 0 0 -66%;border-radius:50%;border:1px solid var(--c2);opacity:0;animation:rkOrbIn 1.4s ease-out 1s forwards,rkSpin 30s linear infinite}',
+    '.rkpromo.up .orbit:before,.rkpromo.up .orbit:after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff8e0;box-shadow:0 0 8px 2px var(--c2)}',
+    '.rkpromo.up .orbit:after{top:auto;bottom:-3px}',
+    '@keyframes rkOrbIn{from{opacity:0;transform:scale(.85)}to{opacity:.7}}',
+    '.rkpromo.up .glint{position:absolute;width:18px;height:18px;margin:-9px;opacity:0;animation:rkGlint 2.8s ease-in-out infinite}',
+    '.rkpromo.up .glint:before,.rkpromo.up .glint:after{content:"";position:absolute;left:8px;top:0;width:2px;height:18px;border-radius:1px;background:linear-gradient(transparent,#fff,transparent)}',
+    '.rkpromo.up .glint:after{transform:rotate(90deg)}',
+    '@keyframes rkGlint{0%,100%{opacity:0;transform:scale(.3) rotate(-15deg)}18%{opacity:1;transform:scale(1) rotate(0)}40%{opacity:0;transform:scale(.3) rotate(15deg)}}',
+    '.rkpromo.up .mote{position:absolute;bottom:-4vh;width:4px;height:4px;border-radius:50%;background:var(--c2);box-shadow:0 0 6px 1px var(--c2);opacity:0;animation:rkMote 7s linear infinite}',
+    '@keyframes rkMote{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateY(-70vh)}}',
+    '.rkpromo.up .tag{position:relative;margin-top:20px;font-size:14px;letter-spacing:6px;padding-left:6px;color:var(--c2);opacity:.9;animation:rkUp .6s ease-out var(--td) both}',
+    '.rkpromo.up .name{position:relative;margin-top:4px;font-size:30px;letter-spacing:3px;text-shadow:0 0 14px var(--c),0 2px 4px rgba(0,0,0,.6);animation:rkUp .7s ease-out calc(var(--td) + .12s) both}',
+    '.rkpromo.up .name small{font-size:20px;margin-left:8px;opacity:.85}',
+    '.rkpromo.up.t5 .name{background:linear-gradient(100deg,#fff6d8 0,#ffe08a 35%,#fffdf2 50%,#ffe08a 65%,#fff6d8 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,214,120,.55));animation:rkUp .7s ease-out calc(var(--td) + .12s) both,rkGold 3.2s ease-in-out calc(var(--td) + 1s) infinite}',
+    '.rkpromo.up.t5 .name small{color:#fff6d8;-webkit-text-fill-color:#fff6d8}',
+    '@keyframes rkGold{0%,100%{background-position:100% 0}50%{background-position:0 0}}',
+    '.rkpromo.up .line{position:relative;width:120px;height:1px;margin-top:10px;background:linear-gradient(90deg,transparent,var(--c2),transparent);animation:rkLine .8s ease-out calc(var(--td) + .3s) both}',
+    '@keyframes rkLine{from{transform:scaleX(0);opacity:0}}',
+    '.rkpromo.up .hint{position:relative;margin-top:14px;font-size:13px;font-weight:400;opacity:.65;animation:rkUp .6s ease-out calc(var(--td) + .9s) both}',
+    '@keyframes rkUp{from{opacity:0;transform:translateY(10px)}}',
+    '@media (prefers-reduced-motion:reduce){.rkpromo.up,.rkpromo.up *,.rkpromo.up *:before,.rkpromo.up *:after{animation:none!important}.rkpromo.up .rays{opacity:.6}.rkpromo.up .halo{opacity:var(--ho)}.rkpromo.up .orbit{opacity:.6}.rkpromo.up .ring,.rkpromo.up .glint,.rkpromo.up .mote{display:none}}',
     '.rkpromo.down{background:radial-gradient(circle,rgba(25,30,45,.92),rgba(5,5,10,.97))}',
     '.rkpromo .old{animation:rkDrop 1.6s ease-in forwards}',
     '@keyframes rkDrop{0%{transform:none;filter:none}35%{transform:translate(-3px,0) rotate(-3deg);filter:grayscale(.6)}45%{transform:translate(3px,0) rotate(3deg)}100%{transform:translateY(60px) scale(.6);opacity:0;filter:grayscale(1)}}',
@@ -277,13 +293,43 @@ function rkBadge(tier, size, opt) {
   };
   return w;
 }
-/* 晉級專屬動畫：全螢幕播一次，點一下關閉 */
+/* 晉級專屬動畫（美術監督版 11/29，以原版「光芒＋徽章彈出＋文字」為基底）：全螢幕播一次，點一下關閉。
+   六階共用同一套結構，越高階多一層：0 星塵 光芒＋光暈；1 流光 ＋光環一圈；2 熠星 ＋星芒閃爍；
+   3 曜日 ＋第二層細光芒；4 星河 ＋兩圈光環、緩升星點；5 星律 ＋先聚光再登場、金色環軌、金色字。
+   不用白閃、震動；減少動態效果時只淡入靜態畫面。 */
+var RK_PROMO = [
+  { c: 'rgba(160,110,255,.55)', c2: '#c8a8ff', ray: 'rgba(190,160,255,.10)', bg: 'rgba(70,40,130,.45)' },
+  { c: 'rgba(90,200,255,.55)', c2: '#a6e6ff', ray: 'rgba(150,220,255,.12)', bg: 'rgba(30,80,140,.45)' },
+  { c: 'rgba(60,240,180,.5)', c2: '#a0ffd9', ray: 'rgba(160,255,215,.12)', bg: 'rgba(20,100,90,.45)' },
+  { c: 'rgba(255,150,50,.6)', c2: '#ffd08a', ray: 'rgba(255,200,120,.15)', bg: 'rgba(130,60,20,.5)' },
+  { c: 'rgba(220,90,255,.55)', c2: '#f2b0ff', ray: 'rgba(240,170,255,.14)', ray2: 'rgba(160,200,255,.10)', bg: 'rgba(100,30,130,.5)' },
+  { c: 'rgba(255,220,140,.55)', c2: '#ffe6a0', ray: 'rgba(255,235,170,.17)', ray2: 'rgba(210,190,255,.12)', bg: 'rgba(110,90,150,.5)' }
+];
 function rkPromo(tier, sub, onDone) {
   rkCss();
-  var o = rkMk('div', 'rkpromo'); o.appendChild(rkMk('div', 'rays'));
-  var b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true }); o.appendChild(b);
-  var t = rkMk('div', null, 'margin-top:18px;position:relative'); t.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(t);
-  var h = rkMk('div', null, 'margin-top:8px;font-size:14px;opacity:.8;position:relative'); h.textContent = '點一下繼續'; o.appendChild(h);
+  var P = RK_PROMO[tier] || RK_PROMO[0];
+  var bd = [.1, .12, .15, .2, .25, .55][tier], pd = [.9, .95, 1, 1.1, 1.2, 1.3][tier];
+  var td = bd + pd * .65, rd = bd + pd * .45;
+  var o = rkMk('div', 'rkpromo up t' + tier, '--c:' + P.c + ';--c2:' + P.c2 + ';--ray:' + P.ray + ';--ray2:' + (P.ray2 || P.ray) + ';--bg:' + P.bg +
+    ';--bd:' + bd + 's;--pd:' + pd + 's;--td:' + td.toFixed(2) + 's;--hd:' + (tier === 5 ? 0 : bd) + 's' +
+    ';--hp:' + [.5, .6, .65, .8, .85, .95][tier] + ';--ho:' + [.3, .35, .4, .5, .55, .6][tier]);
+  o.appendChild(rkMk('div', 'rays'));
+  if (tier >= 3) o.appendChild(rkMk('div', 'rays r2'));
+  var k, sz = Math.min(300, Math.round(window.innerWidth * .7));
+  if (tier >= 4) for (k = 0; k < (tier === 5 ? 12 : 8); k++) o.appendChild(rkMk('div', 'mote', 'left:' + (6 + (k * 37) % 88) + '%;animation-delay:' + (1 + k * .55).toFixed(2) + 's;animation-duration:' + (6 + (k % 4)) + 's'));
+  var st = rkMk('div', 'stage', 'width:' + sz + 'px;height:' + sz + 'px');
+  st.appendChild(rkMk('div', 'halo'));
+  if (tier === 5) st.appendChild(rkMk('div', 'orbit'));
+  for (k = 0; k < [0, 1, 1, 1, 2, 2][tier]; k++) st.appendChild(rkMk('div', 'ring', '--rd:' + (rd + k * .35).toFixed(2) + 's'));
+  st.appendChild(rkBadge(tier, sz, { full: true }));
+  var G = [[8, 22], [92, 30], [16, 84], [86, 80], [50, -4]];
+  if (tier >= 2) for (k = 0; k < [0, 0, 3, 3, 4, 5][tier]; k++) st.appendChild(rkMk('div', 'glint', 'left:' + G[k][0] + '%;top:' + G[k][1] + '%;animation-delay:' + (td + .2 + k * .55).toFixed(2) + 's'));
+  o.appendChild(st);
+  var t = rkMk('div', 'tag'); t.textContent = tier === 5 ? '晉級・最高牌位' : '晉級'; o.appendChild(t);
+  var n = rkMk('div', 'name'); n.textContent = RK_NAMES[tier];
+  if (sub) { var s = document.createElement('small'); s.textContent = sub; n.appendChild(s); }
+  o.appendChild(n); o.appendChild(rkMk('div', 'line'));
+  var h = rkMk('div', 'hint'); h.textContent = '點一下繼續'; o.appendChild(h);
   o.onclick = function (e) { if (e.target.closest && e.target.closest('.rkb')) return; o.parentNode.removeChild(o); if (onDone) onDone(); };
   document.body.appendChild(o);
 }
