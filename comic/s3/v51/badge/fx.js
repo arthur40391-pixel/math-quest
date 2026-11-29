@@ -1,0 +1,184 @@
+/* v51 牌位徽章特效（ES5、無反引號，可直接搬進 PAGE_HTML）
+   rkBadge(tier, size, opt) → 元素；tier 0～5＝星塵、流光、熠星、曜日、星河、星律
+   opt.full：播完整特效（大圖）；否則只靜態＋反光（小圖示）
+   opt.base：圖檔路徑前綴 */
+var RK_NAMES = ['星塵', '流光', '熠星', '曜日', '星河', '星律'];
+var RK_BASE = 'https://arthur40391-pixel.github.io/math-quest/comic/s3/v51/badge/';
+function rkCss() {
+  if (document.getElementById('rk-css')) return;
+  var s = document.createElement('style'); s.id = 'rk-css';
+  s.textContent = [
+    '.rkb{position:relative;display:inline-block;flex:none}',
+    '.rkb>*{position:absolute;pointer-events:none}',
+    '.rkb img{width:100%;height:100%;left:0;top:0;object-fit:contain}',
+    '.rkb .sheen{left:18%;top:18%;width:64%;height:64%;border-radius:50%;overflow:hidden}',
+    '.rkb .sheen:after{content:"";position:absolute;left:-60%;top:-10%;width:45%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:rkSheen 4s ease-in-out infinite}',
+    '@keyframes rkSheen{0%,62%{left:-60%}100%{left:130%}}',
+    '.rkb .breath{left:10%;top:10%;width:80%;height:80%;border-radius:50%;box-shadow:0 0 18px 6px rgba(60,255,170,.55),inset 0 0 18px 4px rgba(60,255,170,.45);animation:rkBreath 3s ease-in-out infinite}',
+    '@keyframes rkBreath{0%,100%{opacity:.25}50%{opacity:1}}',
+    '.rkb .tw{width:9%;height:9%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.8) 18%,transparent 60%);animation:rkTw 2.4s ease-in-out infinite;opacity:0}',
+    '.rkb .tw:before,.rkb .tw:after{content:"";position:absolute;left:45%;top:-40%;width:10%;height:180%;background:linear-gradient(transparent,#fff,transparent)}',
+    '.rkb .tw:after{transform:rotate(90deg)}',
+    '@keyframes rkTw{0%,70%,100%{opacity:0;transform:scale(.3)}82%{opacity:1;transform:scale(1.1)}}',
+    '.rkb .spin{animation:rkSpin 40s linear infinite}',
+    '.rkb .spinR{animation:rkSpin 60s linear infinite reverse}',
+    '@keyframes rkSpin{to{transform:rotate(360deg)}}',
+    '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
+    '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
+    '.rkb .heat{left:12%;top:12%;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,40,.55),rgba(255,90,0,0) 70%);animation:rkBreath 2.2s ease-in-out infinite}',
+    '.rkb .fl{animation:rkFl 1.2s steps(1) infinite}',
+    '.rkb .fl.b{transform:scaleX(-1);animation-delay:-.6s}',
+    '@keyframes rkFl{0%{opacity:1;transform:scale(1)}25%{opacity:.75;transform:scale(1.04) rotate(2deg)}50%{opacity:.95;transform:scale(.98) rotate(-1deg)}75%{opacity:.7;transform:scale(1.03)}}',
+    '.rkb .fl.b{animation-name:rkFlB}',
+    '@keyframes rkFlB{0%{opacity:.6;transform:scaleX(-1) scale(1.02)}25%{opacity:.95;transform:scaleX(-1) scale(.97)}50%{opacity:.7;transform:scaleX(-1) scale(1.05) rotate(3deg)}75%{opacity:1;transform:scaleX(-1)}}',
+    '.rkb .dust{width:3%;height:3%;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8);animation:rkDust 5s linear infinite;opacity:0}',
+    '.rkb .dust.g{background:#ffe08a;box-shadow:0 0 6px 2px rgba(255,200,80,.9)}',
+    '@keyframes rkDust{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}',
+    '.rkb .halo{left:2%;top:2%;width:96%;height:96%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,215,120,0),rgba(255,215,120,.55),rgba(255,215,120,0) 30%,rgba(255,215,120,.45) 55%,rgba(255,215,120,0) 75%,rgba(255,215,120,.5),rgba(255,215,120,0));filter:blur(6px);animation:rkSpin 14s linear infinite}',
+    '.rkb .planet{left:29%;top:29%;width:42%;height:42%;border-radius:50%;overflow:hidden;box-shadow:inset -10px -8px 22px rgba(40,20,90,.65),inset 6px 6px 16px rgba(255,255,255,.35)}',
+    '.rkb .planet img{position:absolute}','.rkb .planet i{position:absolute;left:0;top:0;width:200%;height:100%;background-size:50% 100%;background-repeat:repeat-x;animation:rkRot 24s linear infinite;opacity:.55;mix-blend-mode:soft-light}',
+    '@keyframes rkRot{to{transform:translateX(-50%)}}',
+    '.rkb .ring{left:-4%;top:-4%;width:108%;height:108%;transform:rotate(-14deg)}',
+    '.rkb .ring img{animation:rkRingFlow 3s ease-in-out infinite}',
+    '@keyframes rkRingFlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5) drop-shadow(0 0 4px #fff)}}',
+    '.rkb .orb{left:50%;top:50%;width:0;height:0;transform:rotate(-14deg)}',
+    '.rkb .moon{position:absolute;border-radius:50%;background-size:200% 100%;animation:rkOrbit var(--t) linear infinite}',
+    '@keyframes rkOrbit{0%{transform:translate(calc(var(--r)*-1),0) scale(.8);z-index:1}25%{transform:translate(0,calc(var(--r)*.32)) scale(1.05);z-index:3}50%{transform:translate(var(--r),0) scale(.8);z-index:3}50.1%{z-index:0}75%{transform:translate(0,calc(var(--r)*-.32)) scale(.6);z-index:0}100%{transform:translate(calc(var(--r)*-1),0) scale(.8);z-index:0}}',
+    '.rkb .chase{left:8%;top:8%;width:84%;height:84%;animation:rkSpin 6s linear infinite}',
+    '.rkb .chase b{position:absolute;width:5%;height:5%;border-radius:50%;background:#fff6d0;box-shadow:0 0 8px 3px rgba(255,220,120,.9)}',
+    '.rkb .bolt{left:0;top:0;width:100%;height:100%;opacity:0}',
+    '.rkb .bolt.on{animation:rkBolt .5s steps(1)}',
+    '@keyframes rkBolt{0%{opacity:1}20%{opacity:.2}40%{opacity:1}70%{opacity:0}}',
+    '.rkb .meteor{width:30%;height:2%;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(25deg)}',
+    '.rkb .meteor.on{animation:rkMet 1.1s ease-in forwards}',
+    '@keyframes rkMet{0%{opacity:0;left:-30%;top:5%}15%{opacity:1}100%{opacity:0;left:90%;top:55%}}',
+    '.rkb .burst{left:50%;top:50%;width:0;height:0}',
+    '.rkb .burst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px 3px rgba(255,220,120,.9);animation:rkBurst .9s ease-out forwards}',
+    '@keyframes rkBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}',
+    '.rkb.fast .moon{animation-duration:calc(var(--t)/4)}',
+    '@media (prefers-reduced-motion:reduce){.rkb *,.rkb *:before,.rkb *:after{animation:none!important}.rkb .fxonly{display:none}}',
+    '.rkpromo{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(30,20,60,.92),rgba(5,5,15,.97));color:#fff;font-size:22px;font-weight:700;text-align:center;animation:rkFade .4s ease-out}',
+    '.rkpromo .rkb{animation:rkPop 1.4s cubic-bezier(.2,1.4,.4,1)}',
+    '.rkpromo .rays{position:absolute;width:140vmin;height:140vmin;background:repeating-conic-gradient(rgba(255,230,150,.16) 0 8deg,transparent 8deg 22deg);animation:rkSpin 18s linear infinite;pointer-events:none}',
+    '@keyframes rkPop{0%{transform:scale(.1) rotate(-200deg);opacity:0}60%{transform:scale(1.15) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}',
+    '@keyframes rkFade{from{opacity:0}}',
+    '.rkpromo.down{background:radial-gradient(circle,rgba(25,30,45,.92),rgba(5,5,10,.97))}',
+    '.rkpromo .old{animation:rkDrop 1.6s ease-in forwards}',
+    '@keyframes rkDrop{0%{transform:none;filter:none}35%{transform:translate(-3px,0) rotate(-3deg);filter:grayscale(.6)}45%{transform:translate(3px,0) rotate(3deg)}100%{transform:translateY(60px) scale(.6);opacity:0;filter:grayscale(1)}}',
+    '.rkpromo .new{position:absolute;opacity:0;animation:rkRise 1s ease-out 1.4s forwards}',
+    '@keyframes rkRise{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:none}}',
+    '.rkpromo .crack{position:absolute;width:100%;height:100%;left:0;top:0;opacity:0;animation:rkCrack 1.6s steps(1) forwards}',
+    '@keyframes rkCrack{0%{opacity:0}30%{opacity:1}100%{opacity:1}}',
+    '.rkpromo .subup{animation:rkSub 1s ease-out}',
+    '@keyframes rkSub{0%{transform:scale(1)}40%{transform:scale(1.12);filter:brightness(1.6)}100%{transform:scale(1)}}'
+  ].join('\n');
+  document.head.appendChild(s);
+}
+function rkMk(tag, cls, css) { var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; }
+function rkImg(src, cls, css) { var i = rkMk('img', cls, css); i.src = src; i.alt = ''; i.draggable = false; return i; }
+function rkTimer(el, fn, a, b) { /* 隨機間隔重播；元素離開畫面就停 */
+  (function loop() { setTimeout(function () { if (!document.body.contains(el)) return; fn(); loop(); }, a + Math.random() * (b - a)); })();
+}
+function rkBadge(tier, size, opt) {
+  rkCss(); opt = opt || {}; var B = opt.base || RK_BASE, full = !!opt.full;
+  var w = rkMk('div', 'rkb', 'width:' + size + 'px;height:' + size + 'px');
+  w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!full || reduce || tier < 3) {
+    w.appendChild(rkImg(B + 'b' + (tier + 1) + '.webp'));
+    if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly'));
+    if (full && tier === 2) {
+      w.insertBefore(rkMk('div', 'breath fxonly'), w.firstChild);
+      [[22, 20, 0], [70, 26, -.8], [48, 72, -1.6]].forEach(function (p) { w.appendChild(rkMk('div', 'tw fxonly', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
+    }
+    return w;
+  }
+  if (tier === 3) { /* 曜日：熱光脈動、岩漿太陽、外框、火焰輪播、反光 */
+    w.appendChild(rkMk('div', 'heat'));
+    w.appendChild(rkImg(B + 's4.webp', 'lava', 'left:18%;top:18%;width:64%;height:64%'));
+    w.appendChild(rkImg(B + 'f4.webp'));
+    w.appendChild(rkImg(B + 'fl4.webp', 'fl', 'left:-8%;top:-8%;width:116%;height:116%'));
+    w.appendChild(rkImg(B + 'fl4.webp', 'fl b', 'left:-8%;top:-8%;width:116%;height:116%'));
+    w.appendChild(rkMk('div', 'sheen'));
+    return w;
+  }
+  if (tier === 4) { /* 星河：外框在下、銀河旋轉衝出框、星點、星屑、反光 */
+    w.appendChild(rkImg(B + 'g5.webp', 'spin', 'left:-8%;top:-8%;width:116%;height:116%'));
+    w.appendChild(rkImg(B + 'f5.webp', null, 'opacity:.92'));
+    w.appendChild(rkMk('div', 'sheen'));
+    [[18, 30, 0], [76, 22, -.7], [64, 78, -1.3], [28, 70, -1.9]].forEach(function (p) { w.appendChild(rkMk('div', 'tw', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
+    for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283; w.appendChild(rkMk('div', 'dust', 'left:50%;top:50%;--dx:' + Math.round(Math.cos(a) * size * .55) + 'px;--dy:' + Math.round(Math.sin(a) * size * .55) + 'px;animation-delay:' + (-i * .62) + 's')); }
+    return w;
+  }
+  /* 星律 */
+  w.appendChild(rkMk('div', 'halo'));
+  w.appendChild(rkImg(B + 'f6.webp'));
+  var ch = rkMk('div', 'chase'); [0, 90, 180, 270].forEach(function (d) { var r = d / 180 * Math.PI; ch.appendChild(rkMk('b', null, 'left:' + (47.5 + Math.cos(r) * 47) + '%;top:' + (47.5 + Math.sin(r) * 47) + '%')); }); w.appendChild(ch);
+  var orb = rkMk('div', 'orb');
+  var R = Math.round(size * .5);
+  var m1 = rkMk('div', 'moon', 'width:' + Math.round(size * .17) + 'px;height:' + Math.round(size * .17) + 'px;margin:-' + Math.round(size * .085) + 'px;background-image:url(' + B + 'm6a.webp);background-size:100% 100%;--r:' + R + 'px;--t:9s');
+  var m2 = rkMk('div', 'moon', 'width:' + Math.round(size * .13) + 'px;height:' + Math.round(size * .13) + 'px;margin:-' + Math.round(size * .065) + 'px;background-image:url(' + B + 'm6b.webp);background-size:100% 100%;--r:' + Math.round(R * .82) + 'px;--t:14s;animation-delay:-6s');
+  orb.appendChild(m1); orb.appendChild(m2);
+  var back = rkMk('div', null, 'left:0;top:0;width:100%;height:100%;z-index:1'); w.appendChild(back);
+  var pl = rkMk('div', 'planet', 'z-index:2'); pl.appendChild(rkImg(B + 'p6.webp', null, 'left:-12%;top:-12%;width:124%;height:124%')); var tx = rkMk('i'); tx.style.backgroundImage = 'url(' + B + 't6.webp)'; pl.appendChild(tx); w.appendChild(pl);
+  var rg = rkMk('div', 'ring', 'z-index:2'); rg.appendChild(rkImg(B + 'r6.webp')); w.appendChild(rg);
+  orb.style.zIndex = 'auto'; w.appendChild(orb);
+  var sh = rkMk('div', 'sheen', 'z-index:4'); w.appendChild(sh);
+  for (var j = 0; j < 10; j++) { var t = j / 10 * 6.283; w.appendChild(rkMk('div', 'dust g', 'z-index:5;left:50%;top:50%;--dx:' + Math.round(Math.cos(t) * size * .6) + 'px;--dy:' + Math.round(Math.sin(t) * size * .6) + 'px;animation-delay:' + (-j * .5) + 's;animation-duration:6s')); }
+  var bolt = rkMk('div', 'bolt', 'z-index:6');
+  bolt.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><polyline fill="none" stroke="#fff6c8" stroke-width="1.6" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px #ffd56b)" points=""/></svg>';
+  w.appendChild(bolt);
+  function zap() {
+    var x = 30 + Math.random() * 40, pts = [x + ',4'], y = 4;
+    while (y < 92) { y += 10 + Math.random() * 10; x += (Math.random() - .5) * 18; pts.push(x.toFixed(1) + ',' + Math.min(96, y).toFixed(1)); }
+    bolt.querySelector('polyline').setAttribute('points', pts.join(' '));
+    bolt.className = 'bolt'; void bolt.offsetWidth; bolt.className = 'bolt on';
+  }
+  var met = rkMk('div', 'meteor', 'z-index:6'); w.appendChild(met);
+  function shoot() { met.className = 'meteor'; void met.offsetWidth; met.className = 'meteor on'; }
+  rkTimer(w, zap, 6000, 8000);
+  setTimeout(function () { rkTimer(w, shoot, 18000, 22000); }, 3000); /* 跟閃電錯開 */
+  w.style.pointerEvents = 'auto'; w.style.cursor = 'pointer';
+  w.onclick = function () {
+    w.classList.add('fast'); zap();
+    var bu = rkMk('div', 'burst', 'z-index:7');
+    for (var k = 0; k < 14; k++) { var q = k / 14 * 6.283; bu.appendChild(rkMk('i', null, '--dx:' + Math.round(Math.cos(q) * size * .7) + 'px;--dy:' + Math.round(Math.sin(q) * size * .7) + 'px')); }
+    w.appendChild(bu);
+    setTimeout(function () { w.classList.remove('fast'); if (bu.parentNode) bu.parentNode.removeChild(bu); }, 1600);
+  };
+  return w;
+}
+/* 晉級專屬動畫：全螢幕播一次，點一下關閉 */
+function rkPromo(tier, sub, onDone) {
+  rkCss();
+  var o = rkMk('div', 'rkpromo'); o.appendChild(rkMk('div', 'rays'));
+  var b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true }); o.appendChild(b);
+  var t = rkMk('div', null, 'margin-top:18px;position:relative'); t.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(t);
+  var h = rkMk('div', null, 'margin-top:8px;font-size:14px;opacity:.8;position:relative'); h.textContent = '點一下繼續'; o.appendChild(h);
+  o.onclick = function (e) { if (e.target.closest && e.target.closest('.rkb')) return; o.parentNode.removeChild(o); if (onDone) onDone(); };
+  document.body.appendChild(o);
+}
+
+/* 降階動畫：舊徽章裂開、褪色落下，新徽章出現，配鼓勵文字 */
+function rkDemote(fromTier, toTier, sub, onDone) {
+  rkCss();
+  var o = rkMk('div', 'rkpromo down'), sz = Math.min(240, Math.round(window.innerWidth * .6));
+  var box = rkMk('div', null, 'position:relative;width:' + sz + 'px;height:' + sz + 'px');
+  var old = rkBadge(fromTier, sz, {}); old.classList.add('old'); old.style.position = 'absolute';
+  var ck = rkMk('div', 'crack'); ck.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><polyline fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.2" points="50,20 46,38 55,47 44,60 52,76"/><polyline fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".9" points="55,47 68,52 72,64"/></svg>';
+  old.appendChild(ck);
+  var nw = rkBadge(toTier, sz, {}); nw.classList.add('new');
+  box.appendChild(old); box.appendChild(nw); o.appendChild(box);
+  var t = rkMk('div', null, 'margin-top:18px'); t.textContent = '降到 ' + RK_NAMES[toTier] + (sub ? ' ' + sub : ''); o.appendChild(t);
+  var h = rkMk('div', null, 'margin-top:8px;font-size:15px;opacity:.85'); h.textContent = '沒關係，多打幾場排位就能衝回去！'; o.appendChild(h);
+  o.onclick = function () { o.parentNode.removeChild(o); if (onDone) onDone(); };
+  document.body.appendChild(o);
+}
+/* 同一牌位內升小階（III→II→I）：徽章亮一下＋小字 */
+function rkSubUp(tier, sub, size, onDone) {
+  rkCss();
+  var o = rkMk('div', 'rkpromo'), b = rkBadge(tier, size || 200, { full: true }); b.classList.add('subup'); o.appendChild(b);
+  var t = rkMk('div', null, 'margin-top:16px'); t.textContent = RK_NAMES[tier] + ' ' + sub + '！'; o.appendChild(t);
+  o.onclick = function () { o.parentNode.removeChild(o); if (onDone) onDone(); };
+  document.body.appendChild(o); setTimeout(function () { if (o.parentNode) o.onclick(); }, 2600);
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牌位徽章特效預覽 v51</title>
+<style>
+body{margin:0;background:#0d0b1e;color:#eee;font-family:"Microsoft JhengHei",sans-serif;padding:16px}
+h1{font-size:20px;margin:4px 0 4px}p{margin:0 0 14px;opacity:.8;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:28px 18px;justify-content:center}
+.cell{text-align:center;width:200px}.cell div.n{margin-top:10px;font-weight:700}
+.small{display:flex;gap:12px;justify-content:center;margin:28px 0}
+button{font-size:16px;padding:8px 14px;border-radius:10px;border:0;background:#6b4bd6;color:#fff;margin:4px}
+</style></head><body>
+<h1>牌位徽章特效預覽（v51）</h1>
+<p>大圖播完整特效；星律點一下衛星加速、閃電、星光爆開。下排是小圖示（只有反光）。最下面可以試播晉級動畫。</p>
+<div class="row" id="big"></div>
+<div class="small" id="small"></div>
+<div style="text-align:center" id="btns"></div>
+<script src="fx.js"></script>
+<script>
+var base='';
+for(var t=0;t<6;t++){var c=document.createElement('div');c.className='cell';c.appendChild(rkBadge(t,180,{full:true,base:base}));var n=document.createElement('div');n.className='n';n.textContent=RK_NAMES[t];c.appendChild(n);document.getElementById('big').appendChild(c);
+document.getElementById('small').appendChild(rkBadge(t,44,{base:base}));
+(function(tt){var b=document.createElement('button');b.textContent='晉級 '+RK_NAMES[tt];b.onclick=function(){RK_BASE='';rkPromo(tt,'III');};document.getElementById('btns').appendChild(b);if(tt>0){var d=document.createElement('button');d.style.background='#555';d.textContent='降階 '+RK_NAMES[tt]+'→'+RK_NAMES[tt-1];d.onclick=function(){RK_BASE='';rkDemote(tt,tt-1,'I');};document.getElementById('btns').appendChild(d);}})(t);}
+var su=document.createElement('button');su.textContent='小階 III→II（曜日）';su.onclick=function(){RK_BASE='';rkSubUp(3,'II');};document.getElementById('btns').appendChild(su);
+RK_BASE='';
+</script></body></html>
