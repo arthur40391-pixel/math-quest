@@ -48,12 +48,18 @@ function rkCss() {
     '.rkb .g5core{left:29.4%;top:26.9%;width:40%;height:40%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,240,180,.95) 12%,rgba(255,190,90,.5) 32%,rgba(255,120,200,0) 62%);mix-blend-mode:screen;animation:rkCore 2.4s ease-in-out infinite}',
     '@keyframes rkCore{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}',
     '.rkb .g5rays{left:9.4%;top:6.9%;width:80%;height:80%;border-radius:50%;background:repeating-conic-gradient(rgba(255,235,170,.85) 0 2deg,rgba(255,200,120,0) 4deg 11deg);-webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 50%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 50%);mix-blend-mode:screen;animation:rkSpin 18s linear infinite,rkBreath 2.4s ease-in-out infinite}',
-    '.rkb .g5band{left:0;top:42.75%;width:100%;height:10%;transform:rotate(-14.4deg);overflow:hidden;mix-blend-mode:screen;opacity:.85;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%)}',
+    '.rkb .g5band{left:0;top:42.75%;width:100%;height:10%;transform:rotate(-14.4deg);overflow:hidden;mix-blend-mode:screen;opacity:1;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}',
     '.rkb .g5band i{position:absolute;left:-50%;width:200%;height:50%;background-repeat:repeat;background-size:12.5% auto}',
-    '.rkb .g5band i.u{top:0;animation:rkBandR 2.2s linear infinite}',
-    '.rkb .g5band i.d{top:50%;animation:rkBandL 2.2s linear infinite}',
+    '.rkb .g5band i.u{top:0;animation:rkBandR 1.4s linear infinite}',
+    '.rkb .g5band i.d{top:50%;animation:rkBandL 1.4s linear infinite}',
     '@keyframes rkBandR{from{transform:translateX(0)}to{transform:translateX(12.5%)}}',
     '@keyframes rkBandL{from{transform:translateX(0)}to{transform:translateX(-12.5%)}}',
+    '.rkb .g5band s{position:absolute;top:30%;width:7%;height:40%;border-radius:50%;background:radial-gradient(ellipse,#fff 0,rgba(150,230,255,.9) 30%,rgba(255,120,240,0) 70%);animation:rkGlint 2.4s linear infinite;opacity:0}',
+    '.rkb .g5band s.b{top:55%;animation-name:rkGlintL}',
+    '@keyframes rkGlint{0%{left:-8%;opacity:0}10%,90%{opacity:1}100%{left:100%;opacity:0}}',
+    '@keyframes rkGlintL{0%{left:100%;opacity:0}10%,90%{opacity:1}100%{left:-8%;opacity:0}}',
+    '.rkb .g5d{filter:url(#rkDisc);animation:rkDiscB 1.8s ease-in-out infinite}',
+    '@keyframes rkDiscB{0%,100%{opacity:.9}50%{opacity:1;filter:url(#rkDisc) brightness(1.35) saturate(1.2)}}',
     '.rkb .g5jet{left:-0.6%;top:45.4%;width:100%;height:3%;transform:rotate(-53.7deg);mix-blend-mode:screen}',
     '.rkb .g5jet .h{position:absolute;left:50%;top:0;width:50%;height:100%;overflow:hidden}',
     '.rkb .g5jet .h.l{left:0;transform:scaleX(-1)}',
@@ -130,6 +136,7 @@ function rkFireDefs() {
     '<filter id="rkFlow" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="2.5s" values="0.05;0.07;0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
     '<filter id="rkLava3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="3.5s" values="0.022;0.03;0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="B"/></filter>' +
     '<filter id="rkLava4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="2.6s" values="0.03;0.022;0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="G" yChannelSelector="R"/></filter>' +
+    '<filter id="rkDisc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="2.2s" values="0.012 0.05;0.02 0.07;0.012 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>' +
     '</defs></svg>';
   document.body.appendChild(d);
 }
@@ -181,11 +188,13 @@ function rkBadge(tier, size, opt) {
     }, 4000, 6000);
     return w;
   }
-  if (tier === 4) { /* 星河（老師 11/29 選「光芒爆發＋雙噴流」合併 2）：核心光芒呼吸＋旋轉光束、星盤上下兩半反向流動（看起來在轉）、雙噴流光團往外射、每 3～5 秒噴流爆亮、星點閃爍、星屑 */
+  if (tier === 4) { rkFireDefs(); /* 星河（老師 11/29 選「光芒爆發＋雙噴流」合併 2）：核心光芒呼吸＋旋轉光束、星盤上下兩半反向流動（看起來在轉）、雙噴流光團往外射、每 3～5 秒噴流爆亮、星點閃爍、星屑 */
     w.appendChild(rkImg(B + 'b5n.webp'));
     w.appendChild(rkMk('div', 'g5rays'));
+    w.appendChild(rkImg(B + 'g5d.webp', 'g5d')); /* 星盤本體：擾動讓整條星雲流動 */
     var band = rkMk('div', 'g5band');
     ['u', 'd'].forEach(function (c) { var t = rkMk('i', c); t.style.backgroundImage = 'url(' + B + 'g5f.png)'; band.appendChild(t); });
+    for (var gi = 0; gi < 4; gi++) band.appendChild(rkMk('s', gi % 2 ? 'b' : '', 'animation-delay:' + (-gi * .6) + 's'));
     w.appendChild(band);
     var jet = rkMk('div', 'g5jet'); jet.appendChild(rkMk('div', 'glow'));
     ['r', 'l'].forEach(function (c) { var h = rkMk('div', 'h ' + c); h.appendChild(rkMk('b')); h.appendChild(rkMk('b')); jet.appendChild(h); });
