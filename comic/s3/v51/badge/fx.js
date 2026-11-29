@@ -25,15 +25,26 @@ function rkCss() {
     '@keyframes rkSpin{to{transform:rotate(360deg)}}',
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
-    '.rkb .y4heat{left:6%;top:2%;width:96%;height:96%;border-radius:50%;background:radial-gradient(circle at 54% 44%,rgba(255,190,60,.75),rgba(255,110,0,.35) 45%,rgba(255,80,0,0) 62%);animation:rkBreath 2.6s ease-in-out infinite}',
+    '.rkb .y4heat{left:-8%;top:-12%;width:125%;height:125%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,210,80,.9),rgba(255,120,0,.5) 38%,rgba(255,80,0,0) 58%);animation:rkBreath 1.8s ease-in-out infinite}',
     '.rkb .y4c{transform-origin:49.75% 48.9%;filter:url(#rkFlow);animation:rkSpin 20s linear infinite}',
     '.rkb .y4g{transform-origin:49.75% 48.9%;mix-blend-mode:screen;opacity:.55;animation:rkSpin 7s linear infinite}',
     '.rkb .y4s{filter:url(#rkLava3)}',
     '.rkb .y4s2{filter:url(#rkLava4) brightness(1.3) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 2.2s ease-in-out infinite}',
-    '.rkb .y4flow{left:0;top:0;width:100%;height:100%;overflow:hidden;mix-blend-mode:screen;opacity:.62;-webkit-mask-size:100% 100%;mask-size:100% 100%}',
+    '.rkb .y4flow{left:0;top:0;width:100%;height:100%;overflow:hidden;mix-blend-mode:screen;opacity:.85;-webkit-mask-size:100% 100%;mask-size:100% 100%}',
     '.rkb .y4fr{left:-50%;top:-50%;width:200%;height:200%;transform:rotate(-38deg)}',
-    '.rkb .y4ft{left:-10%;top:0;width:220%;height:100%;background-repeat:repeat;background-size:9.1% auto;animation:rkFlowX 2.2s linear infinite}',
+    '.rkb .y4ft{left:-10%;top:0;width:220%;height:100%;background-repeat:repeat;background-size:9.1% auto;animation:rkFlowX 1.5s linear infinite}',
     '@keyframes rkFlowX{from{transform:translateX(-9.1%)}to{transform:translateX(0)}}',
+    '.rkb .y4rays{left:-14%;top:-20%;width:137%;height:137%;border-radius:50%;background:repeating-conic-gradient(rgba(255,200,70,.75) 0 3deg,rgba(255,120,0,0) 6deg 13deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 40%,rgba(0,0,0,.5) 52%,transparent 68%);mask:radial-gradient(circle,transparent 30%,#000 40%,rgba(0,0,0,.5) 52%,transparent 68%);animation:rkSpin 24s linear infinite,rkBreath 2.2s ease-in-out infinite}',
+    '.rkb .ember{width:2.6%;height:2.6%;margin:-1.3%;border-radius:50%;background:#fff1a8;box-shadow:0 0 5px 2px rgba(255,150,20,.95),0 0 10px 4px rgba(255,80,0,.5);opacity:0;animation:rkEmber 2.6s ease-out infinite}',
+    '@keyframes rkEmber{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}',
+    '.rkb .erupt{left:72%;top:26%;width:0;height:0;z-index:6}',
+    '.rkb .erupt b{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#fff8d0,rgba(255,190,40,.8) 30%,rgba(255,90,0,0) 70%);animation:rkFlash .9s ease-out forwards}',
+    '.rkb .erupt u{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,210,90,.9);box-shadow:0 0 10px rgba(255,140,0,.8);animation:rkWave 1s ease-out forwards}',
+    '.rkb .erupt i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 6px 3px rgba(255,120,0,.9);animation:rkBurst 1.1s ease-out forwards}',
+    '@keyframes rkFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.2);opacity:0}}',
+    '@keyframes rkWave{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.2);opacity:0}}',
+    '.rkb .y4pulse.y4hot{animation:rkHot .9s ease-out,rkPulse 2.6s ease-in-out .9s infinite}',
+    '@keyframes rkHot{0%{filter:brightness(1)}20%{filter:brightness(1.45) saturate(1.3)}100%{filter:brightness(1)}}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
@@ -126,6 +137,7 @@ function rkBadge(tier, size, opt) {
   if (tier === 3) { /* 曜日（老師 11/29 選 A＋C 第1版）：破框熔岩太陽＋環間岩漿槽。
      圖層：b4n 底圖 → 岩漿槽 y4c 繞圈流動 → 槽內亮帶 y4g → 太陽 y4s 表面翻滾、邊緣熱氣晃動 → 尖角 y4p 固定；後面熱光脈動 */
     rkFireDefs();
+    w.appendChild(rkMk('div', 'y4rays'));
     w.appendChild(rkMk('div', 'y4heat'));
     w.appendChild(rkImg(B + 'b4n.webp'));
     w.appendChild(rkImg(B + 'y4c.webp', 'y4c'));
@@ -138,6 +150,18 @@ function rkBadge(tier, size, opt) {
     var fr = rkMk('div', 'y4fr'), ft = rkMk('div', 'y4ft'); ft.style.backgroundImage = 'url(' + B + 'y4f.png)';
     fr.appendChild(ft); fl.appendChild(fr); w.appendChild(fl); /* 太陽表面的岩漿紋往右上破框處流出去 */
     w.appendChild(rkImg(B + 'y4p.webp'));
+    /* 火星：從右上破框處不斷往外噴、往上飄 */
+    for (var e = 0; e < 16; e++) {
+      var ea = (-85 + e * 5.6 + (e % 3) * 2) * Math.PI / 180, ex = 54.4 + 31 * Math.cos(ea), ey = 44 + 31 * Math.sin(ea), el = size * (.18 + (e % 4) * .06);
+      w.appendChild(rkMk('div', 'ember', 'z-index:5;left:' + ex.toFixed(1) + '%;top:' + ey.toFixed(1) + '%;--dx:' + Math.round(Math.cos(ea) * el) + 'px;--dy:' + Math.round(Math.sin(ea) * el - size * .12) + 'px;animation-delay:' + (-e * .37).toFixed(2) + 's;animation-duration:' + (2 + (e % 4) * .35) + 's'));
+    }
+    /* 每 4～6 秒一次噴發：閃光＋衝擊波＋岩漿碎粒，太陽一起變亮 */
+    rkTimer(w, function () {
+      var er = rkMk('div', 'erupt'); er.appendChild(rkMk('b')); er.appendChild(rkMk('u'));
+      for (var k = 0; k < 12; k++) { var t = (-120 + k * 13) * Math.PI / 180, d = size * (.25 + Math.random() * .25); er.appendChild(rkMk('i', '', '--dx:' + Math.round(Math.cos(t) * d) + 'px;--dy:' + Math.round(Math.sin(t) * d) + 'px;animation-delay:' + (Math.random() * .15).toFixed(2) + 's')); }
+      w.appendChild(er); sun.className = 'y4pulse'; void sun.offsetWidth; sun.className = 'y4pulse y4hot';
+      setTimeout(function () { if (er.parentNode) er.parentNode.removeChild(er); }, 1400);
+    }, 4000, 6000);
     return w;
   }
   if (tier === 4) { /* 星河：外框在下、銀河旋轉衝出框、星點、星屑、反光 */
