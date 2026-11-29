@@ -74,6 +74,12 @@ function rkCss() {
     '@keyframes rkWave2{0%{transform:scale(.4);opacity:1}70%{opacity:.5}100%{transform:scale(2.3);opacity:0}}',
     '.rkb .shard{width:4.2%;height:6.4%;margin:-3.2% -2.1%;background:linear-gradient(135deg,#e9fcff,#5fd0ff 45%,#2f7dff);clip-path:polygon(50% 0,100% 45%,55% 100%,0 55%);filter:drop-shadow(0 0 4px #6fd6ff);opacity:0;animation:rkShard 2.4s ease-out infinite}',
     '@keyframes rkShard{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}8%,70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}',
+    /* 流光（新：流星雨三連發）：三顆彗頭脈動、星屑順尾巴往左下流、光軌掃過 */
+    '.rkb .l2glow{border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(210,250,255,.9) 16%,rgba(90,190,255,.4) 42%,rgba(60,140,255,0) 68%);mix-blend-mode:screen;animation:rkCore 1.8s ease-in-out infinite}',
+    '.rkb .l2dust{width:2.2%;height:2.2%;margin:-1.1%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(170,235,255,.9) 40%,rgba(90,170,255,0) 75%);opacity:0;animation:rkDust 2.6s ease-out infinite}',
+    '@keyframes rkDust{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}',
+    '.rkb .l2glint{height:1.4%;margin-top:-.7%;border-radius:2px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(150,225,255,.6) 40%,rgba(90,170,255,0));mix-blend-mode:screen;opacity:0;animation:rkGlint 3.2s ease-out infinite}',
+    '@keyframes rkGlint{0%,58%{opacity:0;transform:rotate(var(--a)) scaleX(.05)}66%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}',
     '.rkb .y4pulse>img,.rkb .y4flow>div,.rkb .y4fr>div{position:absolute}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
@@ -240,7 +246,7 @@ function rkBadge(tier, size, opt) {
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!full || reduce || tier === 0) {
-    w.appendChild(rkImg(B + (tier === 1 ? 'b2n' : tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
+    w.appendChild(rkImg(B + (tier === 1 ? 'b2m' : tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
     if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly', tier === 2 ? 'left:28%;top:24%;width:44%;height:44%' : ''));
     return w;
   }
@@ -262,13 +268,18 @@ function rkBadge(tier, size, opt) {
     rkTimer(w, function () { fl3.className = 's3flash'; wv3.className = 's3wave'; void fl3.offsetWidth; fl3.className = 's3flash on'; wv3.className = 's3wave on'; }, 3500, 5000);
     return w;
   }
-  if (tier === 1) { /* 流光（老師 11/29 選 C 原稿浮誇 A「玻璃爆裂」）：光球脈動、速度線旋轉、衝擊波一圈圈擴散、玻璃碎片往外噴、反光 */
-    w.appendChild(rkImg(B + 'b2n.webp'));
-    w.appendChild(rkMk('div', 'l2rays'));
-    w.appendChild(rkMk('div', 'l2wave'));
-    w.appendChild(rkMk('div', 'l2wave', 'animation-delay:-1.1s'));
-    w.appendChild(rkMk('div', 'l2head'));
-    for (var k = 0; k < 14; k++) { var t = k / 14 * 6.283 + .2, d = size * (.42 + (k % 3) * .08); w.appendChild(rkMk('div', 'shard', 'left:50%;top:57.5%;--dx:' + Math.round(Math.cos(t) * d) + 'px;--dy:' + Math.round(Math.sin(t) * d) + 'px;--r:' + (k % 2 ? 260 : -220) + 'deg;animation-delay:' + (-k * .17).toFixed(2) + 's')); }
+  if (tier === 1) { /* 流光（老師 11/29 改選「流星雨三連發」）：一大兩小三顆彗星斜向衝出，彗頭脈動、星屑順尾巴往左下流、光軌依序掃過、反光 */
+    w.appendChild(rkImg(B + 'b2m.webp'));
+    var hs = [[83, 25, 24, 0], [53, 26, 13, -.7], [72, 53, 13, -1.2]]; /* 彗頭 x%、y%、光球大小%、動畫延遲 */
+    var ang = Math.atan2(.56, -.83);
+    hs.forEach(function (h, n) {
+      w.appendChild(rkMk('div', 'l2glow', 'left:' + (h[0] - h[2] / 2) + '%;top:' + (h[1] - h[2] / 2) + '%;width:' + h[2] + '%;height:' + h[2] + '%;animation-delay:' + h[3] + 's'));
+      w.appendChild(rkMk('div', 'l2glint', 'left:' + h[0] + '%;top:' + h[1] + '%;width:' + (n ? 30 : 44) + '%;--a:' + (ang * 57.3).toFixed(1) + 'deg;animation-delay:' + (n * 1.05) + 's'));
+      for (var q = 0; q < (n ? 4 : 6); q++) {
+        var L = size * (.14 + q % 3 * .07), sp = (q % 2 ? .06 : -.05) * size;
+        w.appendChild(rkMk('div', 'l2dust', 'left:' + h[0] + '%;top:' + h[1] + '%;--dx:' + Math.round(Math.cos(ang) * L - Math.sin(ang) * sp) + 'px;--dy:' + Math.round(Math.sin(ang) * L + Math.cos(ang) * sp) + 'px;animation-delay:' + (-q * .43 - n * .2).toFixed(2) + 's'));
+      }
+    });
     w.appendChild(rkMk('div', 'sheen'));
     return w;
   }
