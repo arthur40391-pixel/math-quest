@@ -14,7 +14,6 @@ function rkCss() {
     '.rkb .sheen{left:18%;top:18%;width:64%;height:64%;border-radius:50%;overflow:hidden}',
     '.rkb .sheen:after{content:"";position:absolute;left:-60%;top:-10%;width:45%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:rkSheen 4s ease-in-out infinite}',
     '@keyframes rkSheen{0%,62%{left:-60%}100%{left:130%}}',
-    '.rkb .breath{left:10%;top:10%;width:80%;height:80%;border-radius:50%;box-shadow:0 0 18px 6px rgba(60,255,170,.55),inset 0 0 18px 4px rgba(60,255,170,.45);animation:rkBreath 3s ease-in-out infinite}',
     '@keyframes rkBreath{0%,100%{opacity:.25}50%{opacity:1}}',
     '.rkb .tw{width:9%;height:9%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.8) 18%,transparent 60%);animation:rkTw 2.4s ease-in-out infinite;opacity:0}',
     '.rkb .tw:before,.rkb .tw:after{content:"";position:absolute;left:45%;top:-40%;width:10%;height:180%;background:linear-gradient(transparent,#fff,transparent)}',
@@ -90,28 +89,68 @@ function rkCss() {
     '.rkb .dust{width:3%;height:3%;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8);animation:rkDust 5s linear infinite;opacity:0}',
     '.rkb .dust.g{background:#ffe08a;box-shadow:0 0 6px 2px rgba(255,200,80,.9)}',
     '@keyframes rkDust{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}',
-    '.rkb .halo{left:2%;top:2%;width:96%;height:96%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,215,120,0),rgba(255,215,120,.55),rgba(255,215,120,0) 30%,rgba(255,215,120,.45) 55%,rgba(255,215,120,0) 75%,rgba(255,215,120,.5),rgba(255,215,120,0));filter:blur(6px);animation:rkSpin 14s linear infinite}',
-    '.rkb .planet{left:29%;top:29%;width:42%;height:42%;border-radius:50%;overflow:hidden;box-shadow:inset -10px -8px 22px rgba(40,20,90,.65),inset 6px 6px 16px rgba(255,255,255,.35)}',
-    '.rkb .planet img{position:absolute}','.rkb .planet i{position:absolute;left:0;top:0;width:200%;height:100%;background-size:50% 100%;background-repeat:repeat-x;animation:rkRot 24s linear infinite;opacity:.55;mix-blend-mode:soft-light}',
+    '.rkb .s3glow{left:13%;top:9%;width:74%;height:74%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(90,255,170,.42) 0,rgba(60,240,160,.22) 55%,rgba(40,220,150,0) 100%);animation:rkGlow3 3.2s ease-in-out infinite}',
+    '@keyframes rkGlow3{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.03)}}',
+    '.rkb .s3rays{left:25%;top:21.2%;width:50%;height:50%;border-radius:50%;background:repeating-conic-gradient(rgba(220,255,232,.95) 0 1.4deg,rgba(120,255,170,0) 3.6deg 22.5deg);-webkit-mask:radial-gradient(circle closest-side,#000 10%,rgba(0,0,0,.6) 50%,transparent 100%);mask:radial-gradient(circle closest-side,#000 10%,rgba(0,0,0,.6) 50%,transparent 100%);mix-blend-mode:screen;animation:rkSpin 16s linear infinite}',
+    '.rkb .s3x{left:22%;top:18.2%;width:56%;height:56%;mix-blend-mode:screen;animation:rkSpin 22s linear infinite reverse}',
+    '.rkb .s3x:before,.rkb .s3x:after{content:"";position:absolute;left:0;top:49.4%;width:100%;height:1.2%;border-radius:50%;background:linear-gradient(90deg,rgba(160,255,200,0),rgba(220,255,235,.85) 50%,rgba(160,255,200,0));transform:rotate(45deg)}',
+    '.rkb .s3x:after{transform:rotate(-45deg)}',
+    '.rkb .s3core{left:36%;top:32.2%;width:28%;height:28%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(225,255,235,.95) 14%,rgba(110,255,160,.5) 34%,rgba(60,230,140,0) 68%);mix-blend-mode:screen;animation:rkCore 2.2s ease-in-out infinite}',
+    '.rkb .s3dot{left:52%;top:48.2%;width:9%;height:9%;margin:-4.5%;border-radius:50%;background:radial-gradient(circle,#fff 0,#f0fff5 22%,rgba(140,255,185,.7) 40%,rgba(80,255,150,0) 70%);mix-blend-mode:screen;animation:rkOrb3 var(--t) linear infinite}',
+    '.rkb .s3wave{left:38%;top:34.2%;width:24%;height:24%;border-radius:50%;border:2px solid rgba(175,255,205,.95);box-shadow:0 0 10px rgba(80,255,160,.9),inset 0 0 8px rgba(80,255,160,.6);opacity:0}',
+    '.rkb .s3wave.on{animation:rkWave3 1.1s cubic-bezier(.15,.6,.3,1)}',
+    '@keyframes rkWave3{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}',
+    '.rkb .s3flash{left:24%;top:20.2%;width:52%;height:52%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(205,255,222,.85) 18%,rgba(80,255,160,0) 62%);mix-blend-mode:screen;opacity:0}',
+    '.rkb .s3flash.on{animation:rkFlash3 .9s ease-out}',
+    '@keyframes rkFlash3{0%{opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}',
+    '.rkb .s3mote{width:2.2%;height:2.2%;margin:-1.1%;border-radius:50%;background:#eafff2;box-shadow:0 0 5px 2px rgba(90,255,170,.8);opacity:0;animation:rkDust 4.6s ease-out infinite}',
+    rkEllKf('rkOrb3', -25, .256, .2),
+    '.rkb .s6halo{left:-4%;top:-6%;width:108%;height:108%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,226,160,0),rgba(255,226,160,.42),rgba(255,226,160,0) 30%,rgba(232,210,255,.35) 55%,rgba(255,226,160,0) 75%,rgba(255,226,160,.4),rgba(255,226,160,0));filter:blur(8px);animation:rkSpin 14s linear infinite}',
+    '.rkb .s6rays{left:-17%;top:-19%;width:134%;height:134%;border-radius:50%;background:repeating-conic-gradient(rgba(255,232,170,.6) 0 .7deg,rgba(255,220,140,0) 2deg 15deg);-webkit-mask:radial-gradient(circle closest-side,transparent 48%,#000 58%,rgba(0,0,0,.25) 78%,transparent 96%);mask:radial-gradient(circle closest-side,transparent 48%,#000 58%,rgba(0,0,0,.25) 78%,transparent 96%);animation:rkSpin 32s linear infinite,rkRayB 3.2s ease-in-out infinite}',
+    '.rkb .s6rays.b{background:repeating-conic-gradient(rgba(232,220,255,.45) 0 .35deg,rgba(200,180,255,0) .9deg 9deg);animation:rkSpin 48s linear infinite reverse,rkRayB 4.4s ease-in-out -1.6s infinite}',
+    '@keyframes rkRayB{0%,100%{opacity:.6}50%{opacity:1}}',
+    '.rkb .s6flare{left:5%;top:3%;width:90%;height:90%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,250,228,.95),rgba(255,214,120,.6) 45%,rgba(255,200,100,0) 100%);opacity:0}',
+    '.rkb .s6flare.on{animation:rkFlare6 1.1s ease-out}',
+    '@keyframes rkFlare6{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}',
+    '.rkb .s6dial{left:-16%;top:-18%;width:132%;height:132%;animation:rkSpin 90s linear infinite}',
+    '.rkb .s6dial .k{animation:rkStar 2.6s ease-in-out infinite}',
+    '@keyframes rkStar{0%,100%{opacity:.3}50%{opacity:1}}',
+    '.rkb .s6orb{left:0;top:0;width:100%;height:100%;overflow:visible}',
+    '.rkb .s6ring{left:-14.8%;top:-15.4%;width:128%;height:128%;transform-origin:50.6% 49.5%;transform:rotate(-14deg);-webkit-clip-path:inset(0 0 50.5% 0);clip-path:inset(0 0 50.5% 0)}',
+    '.rkb .s6ring.f{-webkit-clip-path:inset(49.5% 0 0 0);clip-path:inset(49.5% 0 0 0)}',
+    '.rkb .s6ring .fl{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen}',
+    '.rkb .s6ring .fl i{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50.6% 49.5%;background:conic-gradient(from 0deg at 50.6% 49.5%,rgba(255,230,170,0) 0 40deg,rgba(255,230,170,.85) 84deg,#fff 90deg,rgba(255,255,255,0) 94deg 220deg,rgba(214,196,255,.8) 264deg,#fff 270deg,rgba(255,255,255,0) 274deg);animation:rkSpin 3.6s linear infinite reverse}',
+    '.rkb .s6atm{left:17%;top:15%;width:66%;height:66%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,240,212,.85) 72%,rgba(220,196,255,.4) 84%,rgba(200,170,255,0) 100%);animation:rkAtm 3.4s ease-in-out infinite}',
+    '@keyframes rkAtm{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}',
+    '.rkb .s6pl{left:25%;top:23%;width:50%;height:50%;border-radius:50%;overflow:hidden}',
+    '.rkb .s6pl img{position:absolute;left:-39.6%;top:-37.7%;width:181%;height:181%}',
+    '.rkb .s6pl i{position:absolute;left:0;top:0;width:200%;height:100%;background-size:50% 100%;background-repeat:repeat-x;animation:rkRot 24s linear infinite;opacity:.5;mix-blend-mode:soft-light}',
     '@keyframes rkRot{to{transform:translateX(-50%)}}',
-    '.rkb .ring{left:-4%;top:-4%;width:108%;height:108%;transform:rotate(-14deg)}',
-    '.rkb .ring img{animation:rkRingFlow 3s ease-in-out infinite}',
-    '@keyframes rkRingFlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5) drop-shadow(0 0 4px #fff)}}',
-    '.rkb .orb{left:50%;top:50%;width:0;height:0;transform:rotate(-14deg)}',
-    '.rkb .moon{position:absolute;border-radius:50%;background-size:200% 100%;animation:rkOrbit var(--t) linear infinite}',
-    '@keyframes rkOrbit{0%{transform:translate(calc(var(--r)*-1),0) scale(.8);z-index:1}25%{transform:translate(0,calc(var(--r)*.32)) scale(1.05);z-index:3}50%{transform:translate(var(--r),0) scale(.8);z-index:3}50.1%{z-index:0}75%{transform:translate(0,calc(var(--r)*-.32)) scale(.6);z-index:0}100%{transform:translate(calc(var(--r)*-1),0) scale(.8);z-index:0}}',
-    '.rkb .chase{left:8%;top:8%;width:84%;height:84%;animation:rkSpin 6s linear infinite}',
+    '.rkb .s6pl b{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,255,255,0) 86%,rgba(236,224,255,.4) 97%,rgba(255,255,255,0) 100%),radial-gradient(circle at 34% 28%,rgba(255,255,255,0) 40%,rgba(30,14,74,.62) 100%)}',
+    '.rkb .s6hit{left:25%;top:23%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 50% 22%,#fff,rgba(255,236,180,.75) 35%,rgba(255,220,150,0) 75%);mix-blend-mode:screen;opacity:0}',
+    '.rkb .s6hit.on{animation:rkHit 1s ease-out}',
+    '@keyframes rkHit{0%{opacity:0}10%{opacity:1}30%{opacity:.5}40%{opacity:.9}100%{opacity:0}}',
+    '.rkb .s6shock{left:30%;top:28%;width:40%;height:40%;border-radius:50%;border:2px solid rgba(255,232,170,.95);box-shadow:0 0 12px rgba(255,210,120,.9),inset 0 0 8px rgba(255,210,120,.6);opacity:0}',
+    '.rkb .s6shock.on{animation:rkShock6 1.1s cubic-bezier(.15,.6,.3,1)}',
+    '@keyframes rkShock6{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(2.6)}}',
+    '.rkb .s6m{left:50%;top:48%;border-radius:50%;background-size:100% 100%;animation:rkOrb6 var(--t) linear infinite}',
+    '.rkb .s6m.gh{background:radial-gradient(circle,#fff8e0 0,rgba(255,222,150,.85) 35%,rgba(255,200,120,0) 70%)}',
+    '.rkb.fast .s6m{animation-duration:calc(var(--t)/4)}',
+    '.rkb .chase{left:8%;top:6%;width:84%;height:84%;animation:rkSpin 6s linear infinite}',
     '.rkb .chase b{position:absolute;width:5%;height:5%;border-radius:50%;background:#fff6d0;box-shadow:0 0 8px 3px rgba(255,220,120,.9)}',
-    '.rkb .bolt{left:0;top:0;width:100%;height:100%;opacity:0}',
-    '.rkb .bolt.on{animation:rkBolt .5s steps(1)}',
-    '@keyframes rkBolt{0%{opacity:1}20%{opacity:.2}40%{opacity:1}70%{opacity:0}}',
-    '.rkb .meteor{width:30%;height:2%;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(25deg)}',
-    '.rkb .meteor.on{animation:rkMet 1.1s ease-in forwards}',
-    '@keyframes rkMet{0%{opacity:0;left:-30%;top:5%}15%{opacity:1}100%{opacity:0;left:90%;top:55%}}',
-    '.rkb .burst{left:50%;top:50%;width:0;height:0}',
+    '.rkb .tw.s6g{width:12%;height:12%;margin:-6%;background:radial-gradient(circle,#fff 0,rgba(255,238,180,.9) 16%,rgba(255,220,140,0) 55%);animation-duration:3.2s}',
+    '.rkb .tw.s6g:before,.rkb .tw.s6g:after{background:linear-gradient(transparent,#fff3c4,transparent)}',
+    '.rkb .s6bolt{left:0;top:0;width:100%;height:100%;opacity:0;overflow:visible}',
+    '.rkb .s6bolt.on{animation:rkBolt6 .75s linear}',
+    '@keyframes rkBolt6{0%{opacity:0}4%{opacity:1}14%{opacity:.2}24%{opacity:1}55%{opacity:.85}100%{opacity:0}}',
+    '.rkb .s6met{width:36%;height:1.4%;margin-top:-.7%;transform-origin:100% 50%;opacity:0;border-radius:2px;background:linear-gradient(90deg,rgba(255,230,170,0),rgba(255,236,190,.7) 70%,#fff)}',
+    '.rkb .s6met:after{content:"";position:absolute;right:-5%;top:-140%;width:11%;height:380%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,226,150,.8) 30%,rgba(255,220,140,0) 70%)}',
+    '.rkb .s6met.on{animation:rkMet6 1.3s ease-in forwards}',
+    '@keyframes rkMet6{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}12%,78%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}',
+    '.rkb .burst{left:50%;top:48%;width:0;height:0}',
     '.rkb .burst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px 3px rgba(255,220,120,.9);animation:rkBurst .9s ease-out forwards}',
     '@keyframes rkBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}',
-    '.rkb.fast .moon{animation-duration:calc(var(--t)/4)}',
+    rkOrbKf(),
     '@media (prefers-reduced-motion:reduce){.rkb *,.rkb *:before,.rkb *:after{animation:none!important}.rkb .fxonly{display:none}}',
     '.rkpromo{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(30,20,60,.92),rgba(5,5,15,.97));color:#fff;font-size:22px;font-weight:700;text-align:center;animation:rkFade .4s ease-out}',
     '.rkpromo .rkb{animation:rkPop 1.4s cubic-bezier(.2,1.4,.4,1)}',
@@ -150,7 +189,17 @@ function rkCss() {
     '@keyframes rkLine{from{transform:scaleX(0);opacity:0}}',
     '.rkpromo.up .hint{position:relative;margin-top:14px;font-size:13px;font-weight:400;opacity:.65;animation:rkUp .6s ease-out calc(var(--td) + .9s) both}',
     '@keyframes rkUp{from{opacity:0;transform:translateY(10px)}}',
-    '@media (prefers-reduced-motion:reduce){.rkpromo.up,.rkpromo.up *,.rkpromo.up *:before,.rkpromo.up *:after{animation:none!important}.rkpromo.up .rays{opacity:.6}.rkpromo.up .halo{opacity:var(--ho)}.rkpromo.up .orbit{opacity:.6}.rkpromo.up .ring,.rkpromo.up .glint,.rkpromo.up .mote{display:none}}',
+    '.rkpromo.up .pillar{position:absolute;left:50%;top:0;width:240px;height:100%;margin-left:-120px;background:linear-gradient(90deg,rgba(255,226,150,0),rgba(255,226,150,.14) 28%,rgba(255,248,226,.5) 50%,rgba(255,226,150,.14) 72%,rgba(255,226,150,0));-webkit-mask:linear-gradient(transparent,#000 12%,#000 50%,transparent 88%);mask:linear-gradient(transparent,#000 12%,#000 50%,transparent 88%);transform-origin:50% 0;opacity:0;pointer-events:none;animation:rkPillar 1.6s ease-out forwards,rkPillarB 4s ease-in-out 1.6s infinite}',
+    '@keyframes rkPillar{0%{opacity:0;transform:scaleY(0) scaleX(.2)}30%{opacity:1;transform:scaleY(1) scaleX(.25)}55%{opacity:1;transform:scaleY(1) scaleX(1)}100%{opacity:.5;transform:scaleY(1) scaleX(1)}}',
+    '@keyframes rkPillarB{0%,100%{opacity:.5}50%{opacity:.32}}',
+    '.rkpromo.up .conv{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px 3px rgba(255,214,120,.9);opacity:0;animation:rkConv .6s cubic-bezier(.55,0,.9,.5) forwards}',
+    '@keyframes rkConv{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}25%{opacity:1}88%{opacity:1;transform:translate(0,0) scale(1.1)}100%{opacity:0;transform:translate(0,0) scale(2)}}',
+    '.rkpromo.up .flare{position:absolute;left:50%;top:50%;width:250%;height:8px;margin:-4px 0 0 -125%;border-radius:50%;background:linear-gradient(90deg,rgba(255,226,160,0),rgba(255,226,160,.45) 30%,#fff 50%,rgba(255,226,160,.45) 70%,rgba(255,226,160,0));opacity:0;pointer-events:none;animation:rkFlareS 1.2s ease-out var(--fd) forwards}',
+    '.rkpromo.up .flare:before{content:"";position:absolute;left:50%;top:50%;width:5px;height:6000%;margin:-3000% 0 0 -2.5px;border-radius:50%;background:linear-gradient(rgba(255,226,160,0),#fff 50%,rgba(255,226,160,0))}',
+    '@keyframes rkFlareS{0%{opacity:0;transform:scaleX(.1)}18%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.3)}}',
+    '.rkpromo.up .crown{position:absolute;left:50%;top:50%;width:150%;height:150%;margin:-75% 0 0 -75%;border-radius:50%;background:repeating-conic-gradient(rgba(255,236,180,.5) 0 .6deg,rgba(255,226,150,0) 1.6deg 12deg);-webkit-mask:radial-gradient(circle closest-side,transparent 52%,#000 60%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 52%,#000 60%,transparent 100%);opacity:0;pointer-events:none;animation:rkCrownIn 1.4s ease-out var(--fd) forwards,rkSpin 60s linear infinite}',
+    '@keyframes rkCrownIn{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:.55;transform:scale(1)}}',
+    '@media (prefers-reduced-motion:reduce){.rkpromo.up,.rkpromo.up *,.rkpromo.up *:before,.rkpromo.up *:after{animation:none!important}.rkpromo.up .rays{opacity:.6}.rkpromo.up .halo{opacity:var(--ho)}.rkpromo.up .orbit{opacity:.6}.rkpromo.up .pillar{opacity:.4}.rkpromo.up .crown{opacity:.5}.rkpromo.up .ring,.rkpromo.up .glint,.rkpromo.up .mote,.rkpromo.up .conv,.rkpromo.up .flare{display:none}}',
     '.rkpromo.down{background:radial-gradient(circle,rgba(25,30,45,.92),rgba(5,5,10,.97))}',
     '.rkpromo .old{animation:rkDrop 1.6s ease-in forwards}',
     '@keyframes rkDrop{0%{transform:none;filter:none}35%{transform:translate(-3px,0) rotate(-3deg);filter:grayscale(.6)}45%{transform:translate(3px,0) rotate(3deg)}100%{transform:translateY(60px) scale(.6);opacity:0;filter:grayscale(1)}}',
@@ -190,13 +239,27 @@ function rkBadge(tier, size, opt) {
   var w = rkMk('div', 'rkb', 'width:' + size + 'px;height:' + size + 'px');
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!full || reduce || tier === 0 || tier === 2) {
+  if (!full || reduce || tier === 0) {
     w.appendChild(rkImg(B + (tier === 1 ? 'b2n' : tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
-    if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly'));
-    if (full && tier === 2) {
-      w.insertBefore(rkMk('div', 'breath fxonly'), w.firstChild);
-      [[22, 20, 0], [70, 26, -.8], [48, 72, -1.6]].forEach(function (p) { w.appendChild(rkMk('div', 'tw fxonly', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
-    }
+    if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly', tier === 2 ? 'left:28%;top:24%;width:44%;height:44%' : ''));
+    return w;
+  }
+  if (tier === 2) { /* 熠星（美術監督 11/29 加強）：中央亮星脈動＋星芒旋轉放射、兩顆光點沿綠色環軌繞行（拖光尾）、每 3.5～5 秒亮星爆閃＋綠色衝擊波、星塵往外飄、柔邊綠光呼吸。
+     比流光多環軌光點與定時爆閃，比曜日少（不用 SVG 濾鏡、不流動）。座標依 b3：亮星在 (50%,46.2%)，環軌中心 (52%,48.2%)、半長軸 21.5%、傾斜 -25 度 */
+    w.appendChild(rkMk('div', 's3glow'));
+    w.appendChild(rkImg(B + 'b3.webp'));
+    w.appendChild(rkMk('div', 's3rays'));
+    w.appendChild(rkMk('div', 's3x'));
+    w.appendChild(rkMk('div', 's3core'));
+    var r3 = Math.round(size * .215);
+    [[0, 5.2], [-2.6, 5.2]].forEach(function (d) { /* 兩顆光點，各帶兩顆漸淡光尾 */
+      for (var g = 2; g >= 0; g--) w.appendChild(rkMk('div', 's3dot', '--r:' + r3 + 'px;--t:' + d[1] + 's;animation-delay:' + (d[0] - g * .09).toFixed(2) + 's' + (g ? ';opacity:' + (.6 - g * .2).toFixed(2) + ';width:' + (9 - g * 2) + '%;height:' + (9 - g * 2) + '%;margin:-' + (4.5 - g) + '%' : '')));
+    });
+    for (var m3 = 0; m3 < 8; m3++) { var a3 = m3 / 8 * 6.283 + .4; w.appendChild(rkMk('div', 's3mote', 'left:' + (50 + Math.cos(a3) * 8).toFixed(1) + '%;top:' + (46.2 + Math.sin(a3) * 8).toFixed(1) + '%;--dx:' + Math.round(Math.cos(a3) * size * .34) + 'px;--dy:' + Math.round(Math.sin(a3) * size * .34) + 'px;animation-delay:' + (-m3 * .58).toFixed(2) + 's')); }
+    [[31, 30, 0], [69, 27, -.8], [38, 67, -1.6], [66, 63, -2.1]].forEach(function (p) { w.appendChild(rkMk('div', 'tw', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
+    var fl3 = rkMk('div', 's3flash'), wv3 = rkMk('div', 's3wave'); w.appendChild(fl3); w.appendChild(wv3);
+    w.appendChild(rkMk('div', 'sheen', 'left:28%;top:24%;width:44%;height:44%')); /* 反光只掃在玻璃面上，不超出框 */
+    rkTimer(w, function () { fl3.className = 's3flash'; wv3.className = 's3wave'; void fl3.offsetWidth; fl3.className = 's3flash on'; wv3.className = 's3wave on'; }, 3500, 5000);
     return w;
   }
   if (tier === 1) { /* 流光（老師 11/29 選 C 原稿浮誇 A「玻璃爆裂」）：光球脈動、速度線旋轉、衝擊波一圈圈擴散、玻璃碎片往外噴、反光 */
@@ -255,34 +318,86 @@ function rkBadge(tier, size, opt) {
     rkTimer(w, function () { jet.className = 'g5jet'; void jet.offsetWidth; jet.className = 'g5jet blast'; }, 3000, 5000);
     return w;
   }
-  /* 星律 */
-  w.appendChild(rkMk('div', 'halo'));
-  w.appendChild(rkImg(B + 'f6.webp'));
-  var ch = rkMk('div', 'chase'); [0, 90, 180, 270].forEach(function (d) { var r = d / 180 * Math.PI; ch.appendChild(rkMk('b', null, 'left:' + (47.5 + Math.cos(r) * 47) + '%;top:' + (47.5 + Math.sin(r) * 47) + '%')); }); w.appendChild(ch);
-  var orb = rkMk('div', 'orb');
-  var R = Math.round(size * .5);
-  var m1 = rkMk('div', 'moon', 'width:' + Math.round(size * .17) + 'px;height:' + Math.round(size * .17) + 'px;margin:-' + Math.round(size * .085) + 'px;background-image:url(' + B + 'm6a.webp);background-size:100% 100%;--r:' + R + 'px;--t:9s');
-  var m2 = rkMk('div', 'moon', 'width:' + Math.round(size * .13) + 'px;height:' + Math.round(size * .13) + 'px;margin:-' + Math.round(size * .065) + 'px;background-image:url(' + B + 'm6b.webp);background-size:100% 100%;--r:' + Math.round(R * .82) + 'px;--t:14s;animation-delay:-6s');
-  orb.appendChild(m1); orb.appendChild(m2);
-  var back = rkMk('div', null, 'left:0;top:0;width:100%;height:100%;z-index:1'); w.appendChild(back);
-  var pl = rkMk('div', 'planet', 'z-index:2'); pl.appendChild(rkImg(B + 'p6.webp', null, 'left:-12%;top:-12%;width:124%;height:124%')); var tx = rkMk('i'); tx.style.backgroundImage = 'url(' + B + 't6.webp)'; pl.appendChild(tx); w.appendChild(pl);
-  var rg = rkMk('div', 'ring', 'z-index:2'); rg.appendChild(rkImg(B + 'r6.webp')); w.appendChild(rg);
-  orb.style.zIndex = 'auto'; w.appendChild(orb);
-  var sh = rkMk('div', 'sheen', 'z-index:4'); w.appendChild(sh);
-  for (var j = 0; j < 10; j++) { var t = j / 10 * 6.283; w.appendChild(rkMk('div', 'dust g', 'z-index:5;left:50%;top:50%;--dx:' + Math.round(Math.cos(t) * size * .6) + 'px;--dy:' + Math.round(Math.sin(t) * size * .6) + 'px;animation-delay:' + (-j * .5) + 's;animation-duration:6s')); }
-  var bolt = rkMk('div', 'bolt', 'z-index:6');
-  bolt.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><polyline fill="none" stroke="#fff6c8" stroke-width="1.6" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px #ffd56b)" points=""/></svg>';
-  w.appendChild(bolt);
-  function zap() {
-    var x = 30 + Math.random() * 40, pts = [x + ',4'], y = 4;
-    while (y < 92) { y += 10 + Math.random() * 10; x += (Math.random() - .5) * 18; pts.push(x.toFixed(1) + ',' + Math.min(96, y).toFixed(1)); }
-    bolt.querySelector('polyline').setAttribute('points', pts.join(' '));
-    bolt.className = 'bolt'; void bolt.offsetWidth; bolt.className = 'bolt on';
+  /* 星律（最高階，美術監督 11/29 加強版）：老師定的月光石行星、行星環、兩顆衛星、金色光暈、寶石跑馬燈、金色星塵、星光閃電、流星、點擊加速都保留，再往上加一層：
+     金色光冕（兩層反向旋轉的細光芒）＋星律刻度環（星座連線）；行星放大到 50%、外圈大氣光脈動；行星環前後分層（後半在行星後面）、環上有光流跑；
+     衛星不再被框擋住並拖金色光尾；閃電改成帶分岔的金色雷擊、打中行星時行星亮起＋衝擊波＋光冕爆亮（約 4.5～6.5 秒一次）；流星約 9～13 秒一次、方向隨機、偶爾雙流星。
+     圖層高度：光冕／刻度環 → 框 1 → 環後半、衛星在後 2 → 行星 3 → 環前半 4 → 衛星在前 5 → 閃光、星塵 6 → 閃電、流星 7 */
+  w.style.isolation = 'isolate';
+  w.appendChild(rkMk('div', 's6rays b'));
+  w.appendChild(rkMk('div', 's6rays'));
+  w.appendChild(rkMk('div', 's6halo'));
+  var flare = rkMk('div', 's6flare'); w.appendChild(flare);
+  var dial = rkMk('div', 's6dial'), ds = '', da = [12, 58, 101, 147, 196, 238, 283, 329], k;
+  for (k = 0; k < da.length; k++) {
+    var dr = da[k] * Math.PI / 180, x1 = (54 * Math.cos(dr)).toFixed(1), y1 = (54 * Math.sin(dr)).toFixed(1), dr2 = dr + (k % 2 ? .1 : -.08), x2 = (60.5 * Math.cos(dr2)).toFixed(1), y2 = (60.5 * Math.sin(dr2)).toFixed(1);
+    ds += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(255,226,160,.55)" stroke-width=".3"/>' +
+      '<circle cx="' + x2 + '" cy="' + y2 + '" r=".7" fill="#fff3cf"/>' +
+      '<circle' + (k % 3 === 0 ? ' class="k" style="animation-delay:' + (-k * .45).toFixed(2) + 's"' : '') + ' cx="' + x1 + '" cy="' + y1 + '" r="' + (k % 3 === 0 ? 1.5 : 1) + '" fill="#fff8e0"/>';
   }
-  var met = rkMk('div', 'meteor', 'z-index:6'); w.appendChild(met);
-  function shoot() { met.className = 'meteor'; void met.offsetWidth; met.className = 'meteor on'; }
-  rkTimer(w, zap, 6000, 8000);
-  setTimeout(function () { rkTimer(w, shoot, 18000, 22000); }, 3000); /* 跟閃電錯開 */
+  dial.innerHTML = '<svg viewBox="-66 -66 132 132" width="100%" height="100%"><circle r="52.6" fill="none" stroke="rgba(255,226,160,.35)" stroke-width=".25"/>' +
+    '<circle r="54" fill="none" stroke="rgba(255,226,160,.5)" stroke-width="1.4" stroke-dasharray=".3 4.412"/>' + ds + '</svg>';
+  w.appendChild(dial);
+  w.appendChild(rkImg(B + 'f6.webp', null, 'z-index:1'));
+  var ch = rkMk('div', 'chase', 'z-index:1'); [0, 90, 180, 270].forEach(function (d) { var r = d / 180 * Math.PI; ch.appendChild(rkMk('b', null, 'left:' + (47.5 + Math.cos(r) * 47) + '%;top:' + (47.5 + Math.sin(r) * 47) + '%')); }); w.appendChild(ch);
+  function orbHalf(front, z) { /* 衛星軌道（細金色虛線），前半在行星前面、後半在後面 */
+    var s = rkMk('div', 's6orb', 'z-index:' + z);
+    s.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible"><path transform="rotate(-14 50 48)" d="M' + (front ? '100 48A50 16 0 0 1 0 48' : '0 48A50 16 0 0 1 100 48') + '" fill="none" stroke="rgba(255,226,160,' + (front ? '.5' : '.3') + ')" stroke-width=".35" stroke-dasharray=".8 1.6"/></svg>';
+    return s;
+  }
+  function ringHalf(front, z) { /* 行星環：前後兩半各一份，環上有金色／月光色光流繞行 */
+    var r = rkMk('div', 's6ring' + (front ? ' f' : ''), 'z-index:' + z); r.appendChild(rkImg(B + 'r6.webp'));
+    var fl = rkMk('div', 'fl'); fl.style.webkitMaskImage = fl.style.maskImage = 'url(' + B + 'r6.webp)'; fl.appendChild(rkMk('i')); r.appendChild(fl);
+    return r;
+  }
+  w.appendChild(orbHalf(false, 2));
+  w.appendChild(ringHalf(false, 2));
+  var R = Math.round(size * .5);
+  function moon(img, d, r, t, dl) { /* 衛星＋三顆漸淡的光尾 */
+    for (var g = 3; g >= 0; g--) {
+      var md = Math.round(d * (g ? 1 - g * .2 : 1));
+      w.appendChild(rkMk('div', 's6m' + (g ? ' gh' : ''), 'width:' + md + 'px;height:' + md + 'px;margin:-' + Math.round(md / 2) + 'px;--r:' + r + 'px;--t:' + t + 's;animation-delay:' + (dl - g * t * .012).toFixed(2) + 's' + (g ? ';opacity:' + (.62 - g * .16).toFixed(2) : ';background-image:url(' + B + img + ')')));
+    }
+  }
+  moon('m6a.webp', Math.round(size * .15), R, 9, 0);
+  moon('m6b.webp', Math.round(size * .115), Math.round(R * .84), 14, -6);
+  w.appendChild(rkMk('div', 's6atm', 'z-index:3'));
+  var pl = rkMk('div', 's6pl', 'z-index:3'); pl.appendChild(rkImg(B + 'p6.webp')); var tx = rkMk('i'); tx.style.backgroundImage = 'url(' + B + 't6.webp)'; pl.appendChild(tx); pl.appendChild(rkMk('b')); w.appendChild(pl);
+  var hit = rkMk('div', 's6hit', 'z-index:3'); w.appendChild(hit);
+  w.appendChild(rkMk('div', 'sheen', 'z-index:3;left:25%;top:23%;width:50%;height:50%'));
+  w.appendChild(ringHalf(true, 4));
+  w.appendChild(orbHalf(true, 4));
+  var shock = rkMk('div', 's6shock', 'z-index:6'); w.appendChild(shock);
+  [[50, 3, 0], [91, 47, -.9], [9, 47, -1.8], [50, 93, -2.5], [80, 16, -1.3]].forEach(function (p) { w.appendChild(rkMk('div', 'tw s6g', 'z-index:6;left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
+  for (var j = 0; j < 10; j++) { var t = j / 10 * 6.283 + .3; w.appendChild(rkMk('div', 'dust g', 'z-index:6;width:2.2%;height:2.2%;margin:-1.1%;left:' + (50 + Math.cos(t) * 30).toFixed(1) + '%;top:' + (48 + Math.sin(t) * 30).toFixed(1) + '%;--dx:' + Math.round(Math.cos(t) * size * .32) + 'px;--dy:' + Math.round(Math.sin(t) * size * .32) + 'px;animation-delay:' + (-j * .6) + 's;animation-duration:6s')); } /* 金色星塵：從行星外圈往外飄，不蓋住行星 */
+  var bolt = rkMk('div', 's6bolt', 'z-index:7'); w.appendChild(bolt);
+  function strike(x, y, ex, ey) { /* 一道主閃電（帶一條分岔），三層粗細疊出光暈，不用濾鏡 */
+    var pts = [x.toFixed(1) + ',' + y.toFixed(1)], br = [], n = 6, i, px, py;
+    for (i = 1; i <= n; i++) {
+      var f = i / n; px = x + (ex - x) * f + (i < n ? (Math.random() - .5) * 14 * (1 - f * .6) : 0); py = y + (ey - y) * f + (i < n ? (Math.random() - .5) * 4 : 0);
+      pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+      if (i === 2) { var bx = px, by = py, sd = Math.random() < .5 ? -1 : 1; br.push(bx.toFixed(1) + ',' + by.toFixed(1)); for (var q = 1; q <= 3; q++) { bx += sd * (5 + Math.random() * 4); by += (ey > y ? 1 : -1) * (4 + Math.random() * 4); br.push(bx.toFixed(1) + ',' + by.toFixed(1)); } }
+    }
+    var P = pts.join(' '), Q = br.join(' '), s = '';
+    [['rgba(255,206,100,.3)', 5, P], ['rgba(255,206,100,.25)', 3, Q], ['#ffe39a', 2, P], ['#ffe39a', 1.1, Q], ['#fff', .9, P]].forEach(function (L) { s += '<polyline fill="none" stroke="' + L[0] + '" stroke-width="' + L[1] + '" stroke-linejoin="round" stroke-linecap="round" points="' + L[2] + '"/>'; });
+    return s;
+  }
+  function pulse(el, c) { el.className = c; void el.offsetWidth; el.className = c + ' on'; }
+  function zap() {
+    var s = strike(25 + Math.random() * 50, -8, 47 + Math.random() * 6, 27);
+    if (Math.random() < .45) s += strike(25 + Math.random() * 50, 106, 47 + Math.random() * 6, 69); /* 偶爾上下雙擊 */
+    bolt.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible">' + s + '</svg>';
+    pulse(bolt, 's6bolt'); setTimeout(function () { pulse(hit, 's6hit'); pulse(shock, 's6shock'); pulse(flare, 's6flare'); }, 60);
+  }
+  var mets = [rkMk('div', 's6met', 'z-index:7'), rkMk('div', 's6met', 'z-index:7')]; w.appendChild(mets[0]); w.appendChild(mets[1]);
+  function shoot1(m) {
+    var sd = Math.random() < .5 ? 1 : -1, sx = sd > 0 ? -12 + Math.random() * 30 : 82 + Math.random() * 30, sy = -14 + Math.random() * 26, a = sd > 0 ? 18 + Math.random() * 24 : 138 + Math.random() * 24;
+    m.style.left = (sx - 36).toFixed(1) + '%'; m.style.top = sy.toFixed(1) + '%'; m.style.setProperty('--a', a.toFixed(0) + 'deg'); m.style.setProperty('--d', Math.round(size * 1.15) + 'px');
+    pulse(m, 's6met');
+  }
+  function shoot() { shoot1(mets[0]); if (Math.random() < .35) setTimeout(function () { shoot1(mets[1]); }, 280); }
+  setTimeout(function () { if (document.body.contains(w)) zap(); }, 1600);
+  rkTimer(w, zap, 4500, 6500);
+  setTimeout(function () { if (!document.body.contains(w)) return; shoot(); rkTimer(w, shoot, 9000, 13000); }, 4200); /* 跟閃電錯開 */
   w.style.pointerEvents = 'auto'; w.style.cursor = 'pointer';
   w.onclick = function () {
     w.classList.add('fast'); zap();
@@ -293,9 +408,28 @@ function rkBadge(tier, size, opt) {
   };
   return w;
 }
+/* 沿傾斜橢圓繞行的關鍵影格（熠星環軌光點用）：ang 傾斜角度、ry 短軸比例、sb 後方縮小量 */
+function rkEllKf(name, ang, ry, sb) {
+  var s = '@keyframes ' + name + '{', a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  for (var i = 0; i <= 16; i++) {
+    var p = i / 16 * 2 * Math.PI, x = -Math.cos(p), y = ry * Math.sin(p);
+    s += (i * 100 / 16).toFixed(2) + '%{transform:translate(calc(var(--r)*' + (x * ca - y * sa).toFixed(3) + '),calc(var(--r)*' + (x * sa + y * ca).toFixed(3) + ')) scale(' + (1 - sb / 2 + sb / 2 * Math.sin(p)).toFixed(2) + ')}';
+  }
+  return s + '}';
+}
+/* 星律衛星公轉：沿傾斜 -14 度的橢圓走（不用外層旋轉，才能讓衛星在行星前後正確穿插），前面大、後面小 */
+function rkOrbKf() {
+  var s = '@keyframes rkOrb6{', a = -14 * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  for (var i = 0; i <= 24; i++) {
+    var p = i / 24 * 2 * Math.PI, x = -Math.cos(p), y = .32 * Math.sin(p), sn = Math.sin(p);
+    s += (i * 100 / 24).toFixed(2) + '%{transform:translate(calc(var(--r)*' + (x * ca - y * sa).toFixed(3) + '),calc(var(--r)*' + (x * sa + y * ca).toFixed(3) + ')) scale(' + (.8 + .24 * sn).toFixed(2) + ');z-index:' + (sn > 0 ? 5 : 2) + '}';
+  }
+  return s + '}';
+}
 /* 晉級專屬動畫（美術監督版 11/29，以原版「光芒＋徽章彈出＋文字」為基底）：全螢幕播一次，點一下關閉。
    六階共用同一套結構，越高階多一層：0 星塵 光芒＋光暈；1 流光 ＋光環一圈；2 熠星 ＋星芒閃爍；
-   3 曜日 ＋第二層細光芒；4 星河 ＋兩圈光環、緩升星點；5 星律 ＋先聚光再登場、金色環軌、金色字。
+   3 曜日 ＋第二層細光芒；4 星河 ＋兩圈光環、緩升星點；5 星律 ＋先聚光再登場、金色環軌、金色字；
+   11/29 加強星律：神聖光柱降臨、金色星點向中心聚集、登場瞬間橫向星芒、金色光冕環、緩升星點 16 顆。
    不用白閃、震動；減少動態效果時只淡入靜態畫面。 */
 var RK_PROMO = [
   { c: 'rgba(160,110,255,.55)', c2: '#c8a8ff', ray: 'rgba(190,160,255,.10)', bg: 'rgba(70,40,130,.45)' },
@@ -311,17 +445,20 @@ function rkPromo(tier, sub, onDone) {
   var bd = [.1, .12, .15, .2, .25, .55][tier], pd = [.9, .95, 1, 1.1, 1.2, 1.3][tier];
   var td = bd + pd * .65, rd = bd + pd * .45;
   var o = rkMk('div', 'rkpromo up t' + tier, '--c:' + P.c + ';--c2:' + P.c2 + ';--ray:' + P.ray + ';--ray2:' + (P.ray2 || P.ray) + ';--bg:' + P.bg +
-    ';--bd:' + bd + 's;--pd:' + pd + 's;--td:' + td.toFixed(2) + 's;--hd:' + (tier === 5 ? 0 : bd) + 's' +
+    ';--bd:' + bd + 's;--pd:' + pd + 's;--td:' + td.toFixed(2) + 's;--hd:' + (tier === 5 ? 0 : bd) + 's;--fd:' + rd.toFixed(2) + 's' +
     ';--hp:' + [.5, .6, .65, .8, .85, .95][tier] + ';--ho:' + [.3, .35, .4, .5, .55, .6][tier]);
   o.appendChild(rkMk('div', 'rays'));
   if (tier >= 3) o.appendChild(rkMk('div', 'rays r2'));
+  if (tier === 5) o.appendChild(rkMk('div', 'pillar')); /* 星律：神聖光柱由上往下降臨 */
   var k, sz = Math.min(300, Math.round(window.innerWidth * .7));
-  if (tier >= 4) for (k = 0; k < (tier === 5 ? 12 : 8); k++) o.appendChild(rkMk('div', 'mote', 'left:' + (6 + (k * 37) % 88) + '%;animation-delay:' + (1 + k * .55).toFixed(2) + 's;animation-duration:' + (6 + (k % 4)) + 's'));
+  if (tier >= 4) for (k = 0; k < (tier === 5 ? 16 : 8); k++) o.appendChild(rkMk('div', 'mote', 'left:' + (6 + (k * 37) % 88) + '%;animation-delay:' + (1 + k * .55).toFixed(2) + 's;animation-duration:' + (6 + (k % 4)) + 's'));
   var st = rkMk('div', 'stage', 'width:' + sz + 'px;height:' + sz + 'px');
   st.appendChild(rkMk('div', 'halo'));
-  if (tier === 5) st.appendChild(rkMk('div', 'orbit'));
+  if (tier === 5) { st.appendChild(rkMk('div', 'crown')); st.appendChild(rkMk('div', 'orbit')); /* 金色光冕＋環軌 */
+    for (k = 0; k < 14; k++) { var ca = k / 14 * 6.283; st.appendChild(rkMk('div', 'conv', '--dx:' + Math.round(Math.cos(ca) * sz * (.8 + (k % 3) * .15)) + 'px;--dy:' + Math.round(Math.sin(ca) * sz * (.8 + (k % 3) * .15)) + 'px;animation-delay:' + ((k % 4) * .04).toFixed(2) + 's')); } } /* 金色星點先往中心聚集 */
   for (k = 0; k < [0, 1, 1, 1, 2, 2][tier]; k++) st.appendChild(rkMk('div', 'ring', '--rd:' + (rd + k * .35).toFixed(2) + 's'));
   st.appendChild(rkBadge(tier, sz, { full: true }));
+  if (tier === 5) st.appendChild(rkMk('div', 'flare')); /* 登場瞬間一道橫向星芒 */
   var G = [[8, 22], [92, 30], [16, 84], [86, 80], [50, -4]];
   if (tier >= 2) for (k = 0; k < [0, 0, 3, 3, 4, 5][tier]; k++) st.appendChild(rkMk('div', 'glint', 'left:' + G[k][0] + '%;top:' + G[k][1] + '%;animation-delay:' + (td + .2 + k * .55).toFixed(2) + 's'));
   o.appendChild(st);
