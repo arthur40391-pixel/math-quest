@@ -75,6 +75,7 @@ function rkCss() {
     '@keyframes rkWave2{0%{transform:scale(.4);opacity:1}70%{opacity:.5}100%{transform:scale(2.3);opacity:0}}',
     '.rkb .shard{width:4.2%;height:6.4%;margin:-3.2% -2.1%;background:linear-gradient(135deg,#e9fcff,#5fd0ff 45%,#2f7dff);clip-path:polygon(50% 0,100% 45%,55% 100%,0 55%);filter:drop-shadow(0 0 4px #6fd6ff);opacity:0;animation:rkShard 2.4s ease-out infinite}',
     '@keyframes rkShard{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}8%,70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}',
+    '.rkb .y4pulse>img,.rkb .y4flow>div,.rkb .y4fr>div{position:absolute}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
