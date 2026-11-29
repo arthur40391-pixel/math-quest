@@ -26,6 +26,11 @@ function rkCss() {
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
     '.rkb .heat{left:12%;top:12%;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,40,.55),rgba(255,90,0,0) 70%);animation:rkBreath 2.2s ease-in-out infinite}',
+    '.rkb .sun{left:20%;top:20%;width:60%;height:60%;border-radius:50%;overflow:hidden}',
+    '.rkb .sun img{left:-6%;top:-6%;width:112%;height:112%}',
+    '.rkb .sun .lv1{filter:url(#rkLava);animation:rkSpin 80s linear infinite}',
+    '.rkb .sun .lv2{filter:url(#rkLava2) brightness(1.35) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 3.4s ease-in-out infinite,rkSpin 120s linear infinite reverse}',
+    '.rkb .corona{left:15%;top:15%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(255,120,0,0) 50%,rgba(255,150,30,.95) 62%,rgba(255,90,0,.55) 70%,rgba(255,60,0,0) 78%);filter:url(#rkCorona) blur(1px);animation:rkBreath 1.8s ease-in-out infinite}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
     '.rkb .fire{-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
     '.rkb .fire2{opacity:0;animation:rkX 2.6s ease-in-out infinite;-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
@@ -85,6 +90,9 @@ function rkFireDefs() {
   d.innerHTML = '<svg width="0" height="0"><defs>' +
     '<filter id="rkFire" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="3.2s" values="0.018 0.045;0.022 0.06;0.018 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>' +
     '<filter id="rkFire2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.024 0.05" numOctaves="2" seed="9" result="n"><animate attributeName="baseFrequency" dur="2.4s" values="0.024 0.05;0.02 0.07;0.024 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="rkLava" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="9s" values="0.012;0.017;0.012" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="B"/></filter>' +
+    '<filter id="rkLava2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.02;0.014;0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="G" yChannelSelector="R"/></filter>' +
+    '<filter id="rkCorona" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"><animate attributeName="baseFrequency" dur="1.4s" values="0.06;0.09;0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>' +
     '</defs></svg>';
   document.body.appendChild(d);
 }
@@ -99,7 +107,7 @@ function rkBadge(tier, size, opt) {
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!full || reduce || tier < 3) {
-    w.appendChild(rkImg(B + 'b' + (tier + 1) + '.webp'));
+    w.appendChild(rkImg(B + (tier === 3 ? 'b4n' : 'b' + (tier + 1)) + '.webp'));
     if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly'));
     if (full && tier === 2) {
       w.insertBefore(rkMk('div', 'breath fxonly'), w.firstChild);
@@ -107,13 +115,15 @@ function rkBadge(tier, size, opt) {
     }
     return w;
   }
-  if (tier === 3) { /* 曜日：用定稿整枚徽章；外圈火焰套 SVG 擾動濾鏡持續流動，內圈太陽岩漿脈動、熱光、反光 */
+  if (tier === 3) { /* 曜日（老師 11/29：不要外圍火舌）：太陽本體岩漿流動＋邊緣火焰晃動＋熱光脈動，外框固定 */
     rkFireDefs();
     w.appendChild(rkMk('div', 'heat'));
-    w.appendChild(rkImg(B + 'b4.webp', 'fire', 'filter:url(#rkFire)'));
-    w.appendChild(rkImg(B + 'b4.webp', 'fire2', 'filter:url(#rkFire2)'));
-    w.appendChild(rkImg(B + 'b4.webp', 'core'));
-    w.appendChild(rkImg(B + 's4.webp', 'lava', 'left:30%;top:30%;width:40%;height:40%;opacity:.55;mix-blend-mode:screen'));
+    w.appendChild(rkMk('div', 'corona'));
+    var sun = rkMk('div', 'sun');
+    sun.appendChild(rkImg(B + 's4c.webp', 'lv1'));
+    sun.appendChild(rkImg(B + 's4c.webp', 'lv2'));
+    w.appendChild(sun);
+    w.appendChild(rkImg(B + 'f4c.webp'));
     w.appendChild(rkMk('div', 'sheen'));
     return w;
   }
