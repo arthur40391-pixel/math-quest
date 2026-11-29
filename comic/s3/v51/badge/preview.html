@@ -16,7 +16,7 @@ button{font-size:16px;padding:8px 14px;border-radius:10px;border:0;background:#6
 <div style="text-align:center" id="btns"></div>
 <script src="fx.js"></script>
 <script>
-var base='';
+var base='./';
 for(var t=0;t<6;t++){var c=document.createElement('div');c.className='cell';c.appendChild(rkBadge(t,180,{full:true,base:base}));var n=document.createElement('div');n.className='n';n.textContent=RK_NAMES[t];c.appendChild(n);document.getElementById('big').appendChild(c);
 document.getElementById('small').appendChild(rkBadge(t,44,{base:base}));
 (function(tt){var b=document.createElement('button');b.textContent='晉級 '+RK_NAMES[tt];b.onclick=function(){RK_BASE='';rkPromo(tt,'III');};document.getElementById('btns').appendChild(b);if(tt>0){var d=document.createElement('button');d.style.background='#555';d.textContent='降階 '+RK_NAMES[tt]+'→'+RK_NAMES[tt-1];d.onclick=function(){RK_BASE='';rkDemote(tt,tt-1,'I');};document.getElementById('btns').appendChild(d);}})(t);}
