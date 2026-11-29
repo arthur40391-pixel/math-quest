@@ -117,6 +117,23 @@ function rkCss() {
     '.rkpromo .rays{position:absolute;width:140vmin;height:140vmin;background:repeating-conic-gradient(rgba(255,230,150,.16) 0 8deg,transparent 8deg 22deg);animation:rkSpin 18s linear infinite;pointer-events:none}',
     '@keyframes rkPop{0%{transform:scale(.1) rotate(-200deg);opacity:0}60%{transform:scale(1.15) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}',
     '@keyframes rkFade{from{opacity:0}}',
+    '.rkpromo .pw{position:relative}',
+    '.rkpromo .pw .pp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}',
+    '.rkpromo .pp i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:rkBurst 1.3s cubic-bezier(.1,.7,.3,1) forwards}',
+    '.rkpromo .pp u{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 18px var(--c);opacity:0;animation:rkPw 1.4s ease-out forwards}',
+    '@keyframes rkPw{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.2);opacity:0}}',
+    '.rkpromo .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:rkPf .7s ease-out forwards;pointer-events:none}',
+    '@keyframes rkPf{0%{opacity:.95}100%{opacity:0}}',
+    '.rkpromo .rays2{position:absolute;width:160vmin;height:160vmin;background:repeating-conic-gradient(var(--c2) 0 3deg,transparent 3deg 15deg);opacity:.35;animation:rkSpin 26s linear infinite reverse;pointer-events:none}',
+    '.rkpromo.shake{animation:rkFade .4s ease-out,rkShake .6s .25s linear}',
+    '@keyframes rkShake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}',
+    '.rkpromo .rain{position:absolute;top:-10vh;width:3px;height:14vh;background:linear-gradient(transparent,var(--c));border-radius:3px;opacity:0;animation:rkRain 1.6s linear infinite;pointer-events:none}',
+    '@keyframes rkRain{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(125vh)}}',
+    '.rkpromo .cf{position:absolute;top:-5vh;width:9px;height:14px;border-radius:2px;opacity:0;animation:rkCf 2.6s linear infinite;pointer-events:none}',
+    '@keyframes rkCf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(112vh) rotate(720deg)}}',
+    '.rkpromo .ttl{margin-top:18px;position:relative;font-size:26px;letter-spacing:2px;opacity:0;animation:rkTtl .7s ease-out .9s forwards}',
+    '@keyframes rkTtl{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}',
+    '.rkpromo .bolt2{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(255,250,220,.0) 20%,rgba(255,240,180,.55) 21%,transparent 23%)}',
     '.rkpromo.down{background:radial-gradient(circle,rgba(25,30,45,.92),rgba(5,5,10,.97))}',
     '.rkpromo .old{animation:rkDrop 1.6s ease-in forwards}',
     '@keyframes rkDrop{0%{transform:none;filter:none}35%{transform:translate(-3px,0) rotate(-3deg);filter:grayscale(.6)}45%{transform:translate(3px,0) rotate(3deg)}100%{transform:translateY(60px) scale(.6);opacity:0;filter:grayscale(1)}}',
@@ -260,11 +277,28 @@ function rkBadge(tier, size, opt) {
   return w;
 }
 /* 晉級專屬動畫：全螢幕播一次，點一下關閉 */
+/* 晉級動畫（老師 11/29：依階級遞增）：
+   流光＝閃光＋碎粒；熠星＋衝擊波；曜日＋畫面震動、反向光芒；星河＋流星雨、三道衝擊波；星律＋金色彩帶、閃電、更多碎粒 */
+var RK_COL = ['#c9b6ff', '#7fd8ff', '#5dffb0', '#ffb347', '#e07bff', '#ffe08a'];
 function rkPromo(tier, sub, onDone) {
   rkCss();
-  var o = rkMk('div', 'rkpromo'); o.appendChild(rkMk('div', 'rays'));
-  var b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true }); o.appendChild(b);
-  var t = rkMk('div', null, 'margin-top:18px;position:relative'); t.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(t);
+  var c = RK_COL[tier] || '#fff', o = rkMk('div', 'rkpromo' + (tier >= 3 ? ' shake' : ''), '--c:' + c + ';--c2:' + c + '55');
+  o.appendChild(rkMk('div', 'rays', 'background:repeating-conic-gradient(' + c + '30 0 8deg,transparent 8deg 22deg)'));
+  if (tier >= 3) o.appendChild(rkMk('div', 'rays2'));
+  var k, n;
+  if (tier >= 4) for (k = 0; k < (tier >= 5 ? 26 : 16); k++) o.appendChild(rkMk('div', 'rain', 'left:' + Math.round(Math.random() * 100) + '%;animation-delay:' + (Math.random() * 1.6).toFixed(2) + 's;animation-duration:' + (1.1 + Math.random() * .8).toFixed(2) + 's'));
+  if (tier >= 5) { var cc = ['#ffe08a', '#fff4c9', '#c9a2ff', '#9be6ff', '#ffb6e1']; for (k = 0; k < 40; k++) o.appendChild(rkMk('div', 'cf', 'left:' + Math.round(Math.random() * 100) + '%;background:' + cc[k % 5] + ';animation-delay:' + (Math.random() * 2.6).toFixed(2) + 's;animation-duration:' + (2 + Math.random() * 1.4).toFixed(2) + 's')); }
+  var pw = rkMk('div', 'pw'), b = rkBadge(tier, Math.min(300, Math.round(window.innerWidth * .7)), { full: true });
+  pw.appendChild(b);
+  var pp = rkMk('div', 'pp');
+  n = 10 + tier * 7;
+  for (k = 0; k < n; k++) { var t = k / n * 6.283, d = 110 + Math.random() * (90 + tier * 30); pp.appendChild(rkMk('i', '', '--dx:' + Math.round(Math.cos(t) * d) + 'px;--dy:' + Math.round(Math.sin(t) * d) + 'px;animation-delay:' + (.35 + Math.random() * .2).toFixed(2) + 's')); }
+  var waves = tier >= 4 ? 3 : tier >= 2 ? 1 : 0;
+  for (k = 0; k < waves; k++) pp.appendChild(rkMk('u', '', 'animation-delay:' + (.4 + k * .3) + 's'));
+  pw.appendChild(pp); o.appendChild(pw);
+  if (tier >= 1) o.appendChild(rkMk('div', 'fl', 'animation-delay:.3s'));
+  if (tier >= 5) { var bo = rkMk('div', 'bolt2'); o.appendChild(bo); [700, 1500, 2600].forEach(function (ms) { setTimeout(function () { bo.style.animation = 'none'; void bo.offsetWidth; bo.style.animation = 'rkBolt .5s'; }, ms); }); }
+  var tt = rkMk('div', 'ttl', 'text-shadow:0 0 12px ' + c + ',0 0 24px ' + c); tt.textContent = '晉級！' + RK_NAMES[tier] + (sub ? ' ' + sub : ''); o.appendChild(tt);
   var h = rkMk('div', null, 'margin-top:8px;font-size:14px;opacity:.8;position:relative'); h.textContent = '點一下繼續'; o.appendChild(h);
   o.onclick = function (e) { if (e.target.closest && e.target.closest('.rkb')) return; o.parentNode.removeChild(o); if (onDone) onDone(); };
   document.body.appendChild(o);
