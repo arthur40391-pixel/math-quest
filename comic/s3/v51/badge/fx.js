@@ -25,7 +25,7 @@ function rkCss() {
     '@keyframes rkSpin{to{transform:rotate(360deg)}}',
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
-    '.rkb .y4heat{left:-8%;top:-12%;width:125%;height:125%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,210,80,.9),rgba(255,120,0,.5) 38%,rgba(255,80,0,0) 58%);animation:rkBreath 1.8s ease-in-out infinite}',
+    '.rkb .y4heat{left:6%;top:2%;width:96%;height:96%;border-radius:50%;background:radial-gradient(circle at 54% 44%,rgba(255,190,60,.75),rgba(255,110,0,.35) 45%,rgba(255,80,0,0) 62%);animation:rkBreath 1.8s ease-in-out infinite}',
     '.rkb .y4c{transform-origin:49.75% 48.9%;filter:url(#rkFlow);animation:rkSpin 20s linear infinite}',
     '.rkb .y4g{transform-origin:49.75% 48.9%;mix-blend-mode:screen;opacity:.55;animation:rkSpin 7s linear infinite}',
     '.rkb .y4s{filter:url(#rkLava3)}',
@@ -152,10 +152,9 @@ function rkBadge(tier, size, opt) {
     }
     return w;
   }
-  if (tier === 3) { /* 曜日（老師 11/29 選 A＋C 第1版）：破框熔岩太陽＋環間岩漿槽。
+  if (tier === 3) { /* 曜日（老師 11/29 選 A＋C 第1版，動畫定「火星版」：不要背景光芒）：破框熔岩太陽＋環間岩漿槽。
      圖層：b4n 底圖 → 岩漿槽 y4c 繞圈流動 → 槽內亮帶 y4g → 太陽 y4s 表面翻滾、邊緣熱氣晃動 → 尖角 y4p 固定；後面熱光脈動 */
     rkFireDefs();
-    w.appendChild(rkMk('div', 'y4rays'));
     w.appendChild(rkMk('div', 'y4heat'));
     w.appendChild(rkImg(B + 'b4n.webp'));
     w.appendChild(rkImg(B + 'y4c.webp', 'y4c'));
