@@ -25,12 +25,13 @@ function rkCss() {
     '@keyframes rkSpin{to{transform:rotate(360deg)}}',
     '.rkb .lava{animation:rkLava 6s ease-in-out infinite,rkSpin 90s linear infinite}',
     '@keyframes rkLava{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.25) saturate(1.3) hue-rotate(-8deg)}}',
-    '.rkb .heat{left:12%;top:12%;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,40,.55),rgba(255,90,0,0) 70%);animation:rkBreath 2.2s ease-in-out infinite}',
-    '.rkb .sun{left:20%;top:20%;width:60%;height:60%;border-radius:50%;overflow:hidden}',
-    '.rkb .sun img{left:-6%;top:-6%;width:112%;height:112%}',
-    '.rkb .sun .lv1{filter:url(#rkLava);animation:rkSpin 80s linear infinite}',
-    '.rkb .sun .lv2{filter:url(#rkLava2) brightness(1.35) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 3.4s ease-in-out infinite,rkSpin 120s linear infinite reverse}',
-    '.rkb .corona{left:15%;top:15%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(255,120,0,0) 50%,rgba(255,150,30,.95) 62%,rgba(255,90,0,.55) 70%,rgba(255,60,0,0) 78%);filter:url(#rkCorona) blur(1px);animation:rkBreath 1.8s ease-in-out infinite}',
+    '.rkb .y4heat{left:6%;top:2%;width:96%;height:96%;border-radius:50%;background:radial-gradient(circle at 54% 44%,rgba(255,190,60,.75),rgba(255,110,0,.35) 45%,rgba(255,80,0,0) 62%);animation:rkBreath 2.6s ease-in-out infinite}',
+    '.rkb .y4c{transform-origin:49.75% 48.9%;filter:url(#rkFlow);animation:rkSpin 46s linear infinite}',
+    '.rkb .y4g{transform-origin:49.75% 48.9%;mix-blend-mode:screen;opacity:.5;animation:rkSpin 13s linear infinite}',
+    '.rkb .y4s{filter:url(#rkLava3)}',
+    '.rkb .y4s2{filter:url(#rkLava4) brightness(1.3) saturate(1.2);mix-blend-mode:screen;opacity:0;animation:rkX 3.6s ease-in-out infinite}',
+    '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
+    '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
     '.rkb .fire{-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
     '.rkb .fire2{opacity:0;animation:rkX 2.6s ease-in-out infinite;-webkit-mask:radial-gradient(circle,transparent 40%,#000 48%);mask:radial-gradient(circle,transparent 40%,#000 48%)}',
@@ -93,6 +94,9 @@ function rkFireDefs() {
     '<filter id="rkLava" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="9s" values="0.012;0.017;0.012" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="B"/></filter>' +
     '<filter id="rkLava2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.02;0.014;0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="G" yChannelSelector="R"/></filter>' +
     '<filter id="rkCorona" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"><animate attributeName="baseFrequency" dur="1.4s" values="0.06;0.09;0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="rkFlow" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.05;0.07;0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="rkLava3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="n"><animate attributeName="baseFrequency" dur="8s" values="0.022;0.03;0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="B"/></filter>' +
+    '<filter id="rkLava4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"><animate attributeName="baseFrequency" dur="5.5s" values="0.03;0.022;0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="G" yChannelSelector="R"/></filter>' +
     '</defs></svg>';
   document.body.appendChild(d);
 }
@@ -115,16 +119,18 @@ function rkBadge(tier, size, opt) {
     }
     return w;
   }
-  if (tier === 3) { /* 曜日（老師 11/29：不要外圍火舌）：太陽本體岩漿流動＋邊緣火焰晃動＋熱光脈動，外框固定 */
+  if (tier === 3) { /* 曜日（老師 11/29 選 A＋C 第1版）：破框熔岩太陽＋環間岩漿槽。
+     圖層：b4n 底圖 → 岩漿槽 y4c 繞圈流動 → 槽內亮帶 y4g → 太陽 y4s 表面翻滾、邊緣熱氣晃動 → 尖角 y4p 固定；後面熱光脈動 */
     rkFireDefs();
-    w.appendChild(rkMk('div', 'heat'));
-    w.appendChild(rkMk('div', 'corona'));
-    var sun = rkMk('div', 'sun');
-    sun.appendChild(rkImg(B + 's4c.webp', 'lv1'));
-    sun.appendChild(rkImg(B + 's4c.webp', 'lv2'));
+    w.appendChild(rkMk('div', 'y4heat'));
+    w.appendChild(rkImg(B + 'b4n.webp'));
+    w.appendChild(rkImg(B + 'y4c.webp', 'y4c'));
+    w.appendChild(rkImg(B + 'y4g.webp', 'y4g'));
+    var sun = rkMk('div', 'y4pulse', 'left:0;top:0;width:100%;height:100%');
+    sun.appendChild(rkImg(B + 'y4s.webp', 'y4s'));
+    sun.appendChild(rkImg(B + 'y4s.webp', 'y4s2'));
     w.appendChild(sun);
-    w.appendChild(rkImg(B + 'f4c.webp'));
-    w.appendChild(rkMk('div', 'sheen'));
+    w.appendChild(rkImg(B + 'y4p.webp'));
     return w;
   }
   if (tier === 4) { /* 星河：外框在下、銀河旋轉衝出框、星點、星屑、反光 */
