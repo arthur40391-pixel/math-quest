@@ -45,6 +45,24 @@ function rkCss() {
     '@keyframes rkWave{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.2);opacity:0}}',
     '.rkb .y4pulse.y4hot{animation:rkHot .9s ease-out,rkPulse 2.6s ease-in-out .9s infinite}',
     '@keyframes rkHot{0%{filter:brightness(1)}20%{filter:brightness(1.45) saturate(1.3)}100%{filter:brightness(1)}}',
+    '.rkb .g5core{left:29.4%;top:26.9%;width:40%;height:40%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,240,180,.95) 12%,rgba(255,190,90,.5) 32%,rgba(255,120,200,0) 62%);mix-blend-mode:screen;animation:rkCore 2.4s ease-in-out infinite}',
+    '@keyframes rkCore{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}',
+    '.rkb .g5rays{left:9.4%;top:6.9%;width:80%;height:80%;border-radius:50%;background:repeating-conic-gradient(rgba(255,235,170,.85) 0 2deg,rgba(255,200,120,0) 4deg 11deg);-webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 50%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 50%);mix-blend-mode:screen;animation:rkSpin 18s linear infinite,rkBreath 2.4s ease-in-out infinite}',
+    '.rkb .g5band{left:0;top:42.75%;width:100%;height:10%;transform:rotate(-14.4deg);overflow:hidden;mix-blend-mode:screen;opacity:.85;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%)}',
+    '.rkb .g5band i{position:absolute;left:-50%;width:200%;height:50%;background-repeat:repeat;background-size:12.5% auto}',
+    '.rkb .g5band i.u{top:0;animation:rkBandR 2.2s linear infinite}',
+    '.rkb .g5band i.d{top:50%;animation:rkBandL 2.2s linear infinite}',
+    '@keyframes rkBandR{from{transform:translateX(0)}to{transform:translateX(12.5%)}}',
+    '@keyframes rkBandL{from{transform:translateX(0)}to{transform:translateX(-12.5%)}}',
+    '.rkb .g5jet{left:-0.6%;top:45.4%;width:100%;height:3%;transform:rotate(-53.7deg);mix-blend-mode:screen}',
+    '.rkb .g5jet .h{position:absolute;left:50%;top:0;width:50%;height:100%;overflow:hidden}',
+    '.rkb .g5jet .h.l{left:0;transform:scaleX(-1)}',
+    '.rkb .g5jet .h b{position:absolute;left:0;top:0;width:22%;height:100%;border-radius:50%;background:radial-gradient(ellipse,#fff 0,rgba(170,225,255,.95) 35%,rgba(90,160,255,0) 70%);animation:rkJet 1.3s linear infinite}',
+    '.rkb .g5jet .h b+b{animation-delay:-.65s}',
+    '@keyframes rkJet{0%{transform:translateX(-30%);opacity:0}15%{opacity:1}100%{transform:translateX(470%);opacity:0}}',
+    '.rkb .g5jet .glow{position:absolute;left:0;top:-40%;width:100%;height:180%;background:linear-gradient(90deg,transparent,rgba(160,215,255,.9) 20%,#fff 50%,rgba(160,215,255,.9) 80%,transparent);border-radius:50%;opacity:0}',
+    '.rkb .g5jet.blast .glow{animation:rkBlast 1s ease-out}',
+    '@keyframes rkBlast{0%{opacity:0;transform:scaleX(.2)}25%{opacity:1;transform:scaleX(1.05)}100%{opacity:0;transform:scaleX(1.1)}}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
@@ -126,7 +144,7 @@ function rkBadge(tier, size, opt) {
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!full || reduce || tier < 3) {
-    w.appendChild(rkImg(B + (tier === 3 ? 'b4n' : 'b' + (tier + 1)) + '.webp'));
+    w.appendChild(rkImg(B + (tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
     if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly'));
     if (full && tier === 2) {
       w.insertBefore(rkMk('div', 'breath fxonly'), w.firstChild);
@@ -164,12 +182,19 @@ function rkBadge(tier, size, opt) {
     }, 4000, 6000);
     return w;
   }
-  if (tier === 4) { /* 星河：外框在下、銀河旋轉衝出框、星點、星屑、反光 */
-    w.appendChild(rkImg(B + 'g5.webp', 'spin', 'left:-8%;top:-8%;width:116%;height:116%'));
-    w.appendChild(rkImg(B + 'f5.webp', null, 'opacity:.92'));
-    w.appendChild(rkMk('div', 'sheen'));
-    [[18, 30, 0], [76, 22, -.7], [64, 78, -1.3], [28, 70, -1.9]].forEach(function (p) { w.appendChild(rkMk('div', 'tw', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
-    for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283; w.appendChild(rkMk('div', 'dust', 'left:50%;top:50%;--dx:' + Math.round(Math.cos(a) * size * .55) + 'px;--dy:' + Math.round(Math.sin(a) * size * .55) + 'px;animation-delay:' + (-i * .62) + 's')); }
+  if (tier === 4) { /* 星河（老師 11/29 選「光芒爆發＋雙噴流」合併 2）：核心光芒呼吸＋旋轉光束、星盤上下兩半反向流動（看起來在轉）、雙噴流光團往外射、每 3～5 秒噴流爆亮、星點閃爍、星屑 */
+    w.appendChild(rkImg(B + 'b5n.webp'));
+    w.appendChild(rkMk('div', 'g5rays'));
+    var band = rkMk('div', 'g5band');
+    ['u', 'd'].forEach(function (c) { var t = rkMk('i', c); t.style.backgroundImage = 'url(' + B + 'g5f.png)'; band.appendChild(t); });
+    w.appendChild(band);
+    var jet = rkMk('div', 'g5jet'); jet.appendChild(rkMk('div', 'glow'));
+    ['r', 'l'].forEach(function (c) { var h = rkMk('div', 'h ' + c); h.appendChild(rkMk('b')); h.appendChild(rkMk('b')); jet.appendChild(h); });
+    w.appendChild(jet);
+    w.appendChild(rkMk('div', 'g5core'));
+    [[22, 30, 0], [78, 70, -.5], [30, 78, -1.1], [70, 22, -1.6], [12, 55, -.8], [88, 42, -1.9], [50, 10, -2.2], [50, 88, -1.4]].forEach(function (p) { w.appendChild(rkMk('div', 'tw', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
+    for (var i = 0; i < 10; i++) { var a = i / 10 * 6.283; w.appendChild(rkMk('div', 'dust', 'left:49%;top:47%;--dx:' + Math.round(Math.cos(a) * size * .55) + 'px;--dy:' + Math.round(Math.sin(a) * size * .55) + 'px;animation-delay:' + (-i * .5) + 's')); }
+    rkTimer(w, function () { jet.className = 'g5jet'; void jet.offsetWidth; jet.className = 'g5jet blast'; }, 3000, 5000);
     return w;
   }
   /* 星律 */
