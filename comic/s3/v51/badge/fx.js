@@ -69,6 +69,12 @@ function rkCss() {
     '.rkb .g5jet .glow{position:absolute;left:0;top:-40%;width:100%;height:180%;background:linear-gradient(90deg,transparent,rgba(160,215,255,.9) 20%,#fff 50%,rgba(160,215,255,.9) 80%,transparent);border-radius:50%;opacity:0}',
     '.rkb .g5jet.blast .glow{animation:rkBlast 1s ease-out}',
     '@keyframes rkBlast{0%{opacity:0;transform:scaleX(.2)}25%{opacity:1;transform:scaleX(1.05)}100%{opacity:0;transform:scaleX(1.1)}}',
+    '.rkb .l2rays{left:0;top:7.5%;width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(190,240,255,.8) 0 1.5deg,rgba(80,170,255,0) 3deg 9deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 16%,rgba(0,0,0,.5) 28%,transparent 34%);mask:radial-gradient(circle,transparent 9%,#000 16%,rgba(0,0,0,.5) 28%,transparent 34%);mix-blend-mode:screen;animation:rkSpin 9s linear infinite,rkBreath 1.6s ease-in-out infinite}',
+    '.rkb .l2head{left:32%;top:39.5%;width:36%;height:36%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(210,250,255,.95) 18%,rgba(90,190,255,.45) 40%,rgba(60,140,255,0) 66%);mix-blend-mode:screen;animation:rkCore 1.6s ease-in-out infinite}',
+    '.rkb .l2wave{left:35%;top:42.5%;width:30%;height:30%;border-radius:50%;border:2px solid rgba(200,245,255,.95);box-shadow:0 0 10px rgba(120,210,255,.9),inset 0 0 10px rgba(120,210,255,.7);mix-blend-mode:screen;opacity:0;animation:rkWave2 2.2s ease-out infinite}',
+    '@keyframes rkWave2{0%{transform:scale(.4);opacity:1}70%{opacity:.5}100%{transform:scale(2.3);opacity:0}}',
+    '.rkb .shard{width:4.2%;height:6.4%;margin:-3.2% -2.1%;background:linear-gradient(135deg,#e9fcff,#5fd0ff 45%,#2f7dff);clip-path:polygon(50% 0,100% 45%,55% 100%,0 55%);filter:drop-shadow(0 0 4px #6fd6ff);opacity:0;animation:rkShard 2.4s ease-out infinite}',
+    '@keyframes rkShard{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}8%,70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}',
     '.rkb .y4pulse{animation:rkPulse 2.6s ease-in-out infinite}',
     '@keyframes rkPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}',
     '.rkb .core{-webkit-mask:radial-gradient(circle,#000 46%,transparent 51%);mask:radial-gradient(circle,#000 46%,transparent 51%)}',
@@ -150,13 +156,23 @@ function rkBadge(tier, size, opt) {
   var w = rkMk('div', 'rkb', 'width:' + size + 'px;height:' + size + 'px');
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', RK_NAMES[tier] + '牌位徽章');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!full || reduce || tier < 3) {
-    w.appendChild(rkImg(B + (tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
+  if (!full || reduce || tier === 0 || tier === 2) {
+    w.appendChild(rkImg(B + (tier === 1 ? 'b2n' : tier === 3 ? 'b4n' : tier === 4 ? 'b5n' : 'b' + (tier + 1)) + '.webp'));
     if (tier >= 1) w.appendChild(rkMk('div', 'sheen fxonly'));
     if (full && tier === 2) {
       w.insertBefore(rkMk('div', 'breath fxonly'), w.firstChild);
       [[22, 20, 0], [70, 26, -.8], [48, 72, -1.6]].forEach(function (p) { w.appendChild(rkMk('div', 'tw fxonly', 'left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + p[2] + 's')); });
     }
+    return w;
+  }
+  if (tier === 1) { /* 流光（老師 11/29 選 C 原稿浮誇 A「玻璃爆裂」）：光球脈動、速度線旋轉、衝擊波一圈圈擴散、玻璃碎片往外噴、反光 */
+    w.appendChild(rkImg(B + 'b2n.webp'));
+    w.appendChild(rkMk('div', 'l2rays'));
+    w.appendChild(rkMk('div', 'l2wave'));
+    w.appendChild(rkMk('div', 'l2wave', 'animation-delay:-1.1s'));
+    w.appendChild(rkMk('div', 'l2head'));
+    for (var k = 0; k < 14; k++) { var t = k / 14 * 6.283 + .2, d = size * (.42 + (k % 3) * .08); w.appendChild(rkMk('div', 'shard', 'left:50%;top:57.5%;--dx:' + Math.round(Math.cos(t) * d) + 'px;--dy:' + Math.round(Math.sin(t) * d) + 'px;--r:' + (k % 2 ? 260 : -220) + 'deg;animation-delay:' + (-k * .17).toFixed(2) + 's')); }
+    w.appendChild(rkMk('div', 'sheen'));
     return w;
   }
   if (tier === 3) { /* 曜日（老師 11/29 選 A＋C 第1版，動畫定「火星版」：不要背景光芒）：破框熔岩太陽＋環間岩漿槽。
