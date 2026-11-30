@@ -48,11 +48,11 @@
   var css=document.createElement('style');
   css.textContent='html,body{background:transparent!important;margin:0;overflow:hidden}.lb{display:none!important}.st{margin:0!important;border-radius:0!important;transform-origin:0 0}';
   document.head.appendChild(css);
-  /* 縮放：寬度填滿，上方天空最多切掉 30px（地面不切）；視窗比舞台寬時，把舞台和全幅特效（紅光、白閃）往兩側延伸，不留邊條 */
+  /* 縮放：整個 200 高的舞台都放進來、上方再留 8px（12/1 老師：怪獸頭不可被切），寬度不夠時兩側延伸；視窗比舞台寬時，把舞台和全幅特效（紅光、白閃）往兩側延伸，不留邊條 */
   var IN0=st&&st.querySelector('.in'),FULL=null;
   function fitStage(){
     if(!st)return;var w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;
-    var k=Math.min(w/360,h/170),W2=Math.max(360,w/k),off=(W2-360)/2;
+    var k=Math.min(w/360,h/208),W2=Math.max(360,w/k),off=(W2-360)/2;
     if(IN0){
       if(!FULL){FULL=[];Array.prototype.forEach.call(IN0.children,function(c){if(c.style.inset==='0px'||/inset:\s*0/.test(c.getAttribute('style')||''))FULL.push(c);});}
       st.style.width=W2.toFixed(1)+'px';IN0.style.left=off.toFixed(1)+'px';IN0.style.right='auto';IN0.style.width='360px';
