@@ -21,7 +21,7 @@
     '04':'0,2,1,0|0,0,0,0|0,0,0,0|27,26,27,25|28,24,27,25','05':'33,22,35,24|35,24,38,24|4,2,4,17|37,23,40,24|37,23,40,24',
     '06':'0,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0','07':'0,0,0,0|0,0,0,0|0,0,0,0|25,36,21,36|24,41,24,41',
     '08':'0,0,0,0|0,0,0,0|0,0,0,0|30,25,24,25|30,22,27,25','09':'0,0,0,0|44,22,33,25|6,27,6,26|0,0,0,0|0,0,0,0',
-    '10':'0,0,0,0|5,2,5,5|0,0,0,0|23,24,22,27|22,27,25,27','11':'0,0,0,0|0,0,0,0|0,0,0,0|26,37,22,35|25,33,22,40',
+    '10':'8,2,9,0|5,2,5,5|0,0,0,0|23,24,22,27|22,27,25,27','11':'0,0,0,0|0,0,0,0|0,0,0,0|26,37,22,35|25,33,22,40',
     '12':'0,0,0,0|1,0,0,0|1,1,0,0|0,0,0,0|0,0,0,0','13':'0,0,0,0|64,13,34,25|7,17,35,22|0,0,0,0|0,0,0,0'};
   /* 個別微調：flip＝這些姿勢左右翻面（原圖朝右的；圖上有字或符號的不翻，要重畫） */
   var TUNE={};
@@ -61,17 +61,16 @@
   function anims(){return document.getAnimations?document.getAnimations():[];}
   function main(a){var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return Math.abs((+t.duration||0)-D)<5;}
   function seek(ms,run){anims().forEach(function(a){if(!main(a)){a.play();return;}a.currentTime=ms;if(run)a.play();else a.pause();});}
-  /* 只回給開這頁的 App：帶回一次性代碼 t，指定父頁 origin（拿不到才用 '*'，內容沒有個資） */
+  /* 協定 v1：只回給開這頁的 App，帶回一次性代碼 t、指定父頁 origin；origin 或代碼不合就整個停用（App 收不到 ready，自動改走原本動畫） */
   var TO=/^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(Q.o||'')?Q.o:'',OK=!!(TO&&Q.t&&parent!==window);
-  /* origin 或代碼不合就不開訊息協定（App 收不到 ready，自動改走原本動畫） */
-  function post(o){if(!OK)return;o.t=Q.t;try{parent.postMessage(o,TO);}catch(e){}}
+  function post(o){if(!OK)return;o.v=1;o.t=Q.t;try{parent.postMessage(o,TO);}catch(e){}}
   function play(){
     fitStage();clearTimeout(timer);seek(0,true);
     if(Q.loop==='1')return;
     timer=setTimeout(function(){seek(D-20,false);post({ev:'end',id:ID});},D-20);
   }
   window.addEventListener('message',function(e){
-    var d=e.data;if(!OK||e.origin!==TO||e.source!==parent||!d||typeof d!=='object'||d.t!==Q.t)return;
+    var d=e.data;if(!OK||e.origin!==TO||e.source!==parent||!d||typeof d!=='object'||d.v!==1||d.t!==Q.t||(d.cmd!=='play'&&d.cmd!=='stop'))return;
     if(d.cmd==='play')play();else if(d.cmd==='stop'){clearTimeout(timer);seek(0,false);}
   });
   function ready(){if(Q.loop==='1')play();else seek(0,false);post({ev:'ready',id:ID});}
