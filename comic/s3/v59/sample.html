@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+/* 登入待機 4 秒循環：呼吸＋閉眼＋劍光 */
+@keyframes b0{0.00%{opacity:1} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:1}}
+.idle .b0{left:116px;height:170px;animation:b0 4.2s steps(1) infinite}
+@keyframes b1{0.00%{opacity:0} 8.33%{opacity:1} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:1} 100%{opacity:0}}
+.idle .b1{left:116px;height:170px;animation:b1 4.2s steps(1) infinite}
+@keyframes b2{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:1} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:1} 91.67%{opacity:0} 100%{opacity:0}}
+.idle .b2{left:116px;height:170px;animation:b2 4.2s steps(1) infinite}
+@keyframes b3{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:1} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:1} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
+.idle .b3{left:116px;height:170px;animation:b3 4.2s steps(1) infinite}
+@keyframes b4{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:1} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:1} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
+.idle .b4{left:116px;height:170px;animation:b4 4.2s steps(1) infinite}
+@keyframes b5{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:1} 50.00%{opacity:0} 58.33%{opacity:1} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
+.idle .b5{left:116px;height:170px;animation:b5 4.2s steps(1) infinite}
+@keyframes b6{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:1} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
+.idle .b6{left:116px;height:170px;animation:b6 4.2s steps(1) infinite}
+.idle .bk{left:115px;height:170px;z-index:2;animation:bl 8.4s steps(1) infinite}
+.idle .gl{position:absolute;left:150px;top:120px;width:10px;height:60px;background:linear-gradient(transparent,#fff,transparent);transform:rotate(10deg);opacity:0;filter:blur(1px);animation:gl 8.4s ease-in-out infinite}
+.idle .cape{position:absolute;inset:0;background:radial-gradient(circle at 50% 95%,rgba(196,181,253,.35),transparent 55%);animation:au 4.2s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015) translateY(-1px)}}
+@keyframes bl{0%,95%{opacity:0}96%,98.5%{opacity:1}99%,100%{opacity:0}}
+@keyframes gl{0%,20%{opacity:0;transform:translateY(-40px) rotate(10deg)}26%{opacity:.9}34%,100%{opacity:0;transform:translateY(40px) rotate(10deg)}}
+@keyframes au{0%,100%{opacity:.5}50%{opacity:1}}
+/* 答對斬擊 1.6 秒（樣片循環播放，App 內只播一次） */
+.ok .f0{left:120px;height:170px;animation:f0 1.6s steps(1) infinite}
+.ok .f1{left:96px;height:166px;animation:f1 1.6s steps(1) infinite}
+.ok .f2{left:70px;height:142px;animation:f2 1.6s steps(1) infinite}
+.ok .sl{left:120px;bottom:30px;height:150px;transform:rotate(-20deg);animation:sl 1.6s ease-out infinite}
+.ok .hit{left:230px;bottom:70px;height:70px;animation:hit 1.6s ease-out infinite}
+.ok .s{height:22px;animation:sp 1.6s ease-out infinite}
+@keyframes f0{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes f1{0%{opacity:0}25%{opacity:1}40%,100%{opacity:0}}
+@keyframes f2{0%,39.9%{opacity:0}40%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes sl{0%,38%{opacity:0;clip-path:inset(0 100% 0 0)}42%{opacity:1;clip-path:inset(0 40% 0 0)}48%{opacity:1;clip-path:inset(0 0 0 0)}75%,100%{opacity:0}}
+@keyframes hit{0%,44%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}70%,100%{opacity:0;transform:scale(1.5) rotate(40deg)}}
+@keyframes sp{0%,46%{opacity:0;transform:translate(0,0) scale(.4)}55%{opacity:1}85%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(180deg)}}
+.ok{animation:sh 1.6s infinite}@keyframes sh{0%,44%,60%,100%{transform:none}47%{transform:translate(-4px,2px)}51%{transform:translate(4px,-2px)}55%{transform:translate(-2px,1px)}}
+</style></head><body>
+<div class="st idle" id="idle"><div class="lb">1 登入待機</div><div class="cape"></div><img class="b0" src="idle_0.webp"><img class="b1" src="idle_1.webp"><img class="b2" src="idle_2.webp"><img class="b3" src="idle_3.webp"><img class="b4" src="idle_4.webp"><img class="b5" src="idle_5.webp"><img class="b6" src="idle_6.webp"><img class="bk" src="idle_blink.webp"><div class="gl"></div></div>
+<div class="st ok" id="ok"><div class="lb">2 答對斬擊</div><img class="f0" src="../v46/hero_idle.webp"><img class="f1" src="slash_windup.webp"><img class="f2" src="slash_follow.webp"><img class="sl" src="../v46/fx_slash.webp"><img class="hit" src="../v46/fx_hit.webp">
+<img class="s" src="../v46/fx_star.webp" style="left:250px;bottom:100px;--x:-50px;--y:-50px"><img class="s" src="../v46/fx_star.webp" style="left:260px;bottom:90px;--x:40px;--y:-60px"><img class="s" src="../v46/fx_star.webp" style="left:240px;bottom:80px;--x:50px;--y:30px"></div>
+<script src="scale.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+/* 8 Boss 最後一擊 3.0s：架式蓄力（劍身光焰）→躍起→新月劍氣由上劈下→落地衝擊波→Boss 浮現裂痕→碎裂成水晶碎片 */
+.b8 .boss{left:196px;height:176px;opacity:1;animation:bs 3s infinite}
+.b8 .h0{left:40px;height:170px;animation:h0 3s steps(1) infinite}
+.b8 .chg{left:70px;bottom:20px;height:150px;animation:chg 3s infinite;z-index:3;mix-blend-mode:screen}
+.b8 .h1{left:40px;height:150px;animation:h1 3s infinite;z-index:4}
+.b8 .h2{left:150px;height:120px;animation:h2 3s steps(1) infinite;z-index:4}
+.b8 .ds{left:190px;bottom:20px;height:220px;animation:ds 3s ease-in infinite;z-index:5;mix-blend-mode:screen}
+.b8 .shk{left:90px;bottom:0;height:46px;animation:sk 3s ease-out infinite;z-index:3;mix-blend-mode:screen}
+.b8 .crk{left:206px;bottom:36px;height:140px;animation:ck 3s infinite;z-index:5;mix-blend-mode:screen}
+.b8 .shd{left:180px;bottom:10px;height:190px;animation:sd 3s ease-out infinite;z-index:6;mix-blend-mode:screen}
+.b8 .fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:7;animation:fl 3s infinite}
+.b8 .tx{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:26px;font-weight:900;color:#fde68a;text-shadow:0 0 8px #a855f7,0 2px 0 #4c1d95;opacity:0;z-index:8;animation:tx 3s infinite}
+.b8{animation:sh 3s infinite}
+@keyframes h0{0%{opacity:1}30%,100%{opacity:0}}
+@keyframes chg{0%,4%{opacity:0;transform:scaleY(.5)}14%{opacity:1;transform:scaleY(1)}26%{opacity:1;filter:brightness(1.5)}30%,100%{opacity:0}}
+@keyframes h1{0%,29.9%{opacity:0;transform:none}30%{opacity:1;transform:translate(0,0)}38%{transform:translate(70px,-60px)}44%{opacity:1;transform:translate(110px,-50px)}44.1%,100%{opacity:0}}
+@keyframes h2{0%,43.9%{opacity:0}44%,97%{opacity:1}98%,100%{opacity:0}}
+@keyframes ds{0%,38%{opacity:0;transform:translateY(-200px) scaleY(.6)}44%{opacity:1;transform:translateY(0) scaleY(1)}52%{opacity:.8}60%,100%{opacity:0;transform:translateY(10px)}}
+@keyframes sk{0%,44%{opacity:0;transform:scaleX(.3)}48%{opacity:1;transform:scaleX(1)}66%,100%{opacity:0;transform:scaleX(1.25)}}
+@keyframes bs{0%,43%{opacity:1;filter:none;transform:none}45%{filter:brightness(3)}50%{filter:brightness(1.2);transform:translateX(6px)}66%{opacity:1;filter:brightness(1.5);transform:translateX(6px)}70%,100%{opacity:0;transform:translateX(6px) scale(.95)}}
+@keyframes ck{0%,48%{opacity:0;transform:scale(.3)}54%{opacity:1;transform:scale(.9)}66%{opacity:1;transform:scale(1.05);filter:brightness(1.6)}70%,100%{opacity:0}}
+@keyframes sd{0%,66%{opacity:0;transform:scale(.4)}71%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes fl{0%,43%{opacity:0}45%{opacity:.7}50%{opacity:0}66%{opacity:0}68%{opacity:.6}74%,100%{opacity:0}}
+@keyframes tx{0%,72%{opacity:0;transform:scale(2)}78%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sh{0%,44%,56%,66%,76%,100%{transform:none}46%{transform:translate(0,7px)}50%{transform:translate(0,-4px)}53%{transform:translate(0,2px)}68%{transform:translate(-5px,3px)}71%{transform:translate(5px,-3px)}74%{transform:translate(-2px,1px)}}
+</style></head><body>
+<div class="st b8" id="b8"><div class="lb">8 Boss 最後一擊</div>
+<img class="boss" src="../v46/boss_hurt.webp"><img class="h0" src="guard.webp"><img class="chg" src="fx_charge.webp"><img class="h1" src="jump_air.webp"><img class="h2" src="land_slash.webp">
+<img class="ds" src="fx_down_slash.webp"><img class="shk" src="fx_shock.webp"><img class="crk" src="fx_crack.webp"><img class="shd" src="fx_shards.webp"><div class="fl"></div><div class="tx">最後一擊！</div></div>
+</body></html>

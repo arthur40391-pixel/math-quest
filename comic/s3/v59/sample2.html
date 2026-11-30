@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+.tx{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fde68a;text-shadow:0 0 8px #a855f7,0 2px 0 #4c1d95;opacity:0;z-index:8}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:7;pointer-events:none}
+.s{height:22px}
+@keyframes sp{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(180deg)}}
+/* 3 連擊 1.8s */
+.c3 .a{left:96px;height:166px;animation:c3a 1.8s steps(1) infinite}
+.c3 .b{left:70px;height:142px;animation:c3b 1.8s steps(1) infinite}
+.c3 .c{left:40px;height:140px;animation:c3c 1.8s steps(1) infinite}
+.c3 .d{left:100px;height:170px;animation:c3d 1.8s steps(1) infinite}
+.c3 .m{left:236px;height:150px;opacity:1;animation:c3m 1.8s infinite}
+.c3 .sl1{left:150px;bottom:40px;height:130px;transform:rotate(-20deg);animation:c3s1 1.8s ease-out infinite}
+.c3 .sl2{left:150px;bottom:60px;height:110px;transform:rotate(80deg) scaleX(1.3);animation:c3s2 1.8s ease-out infinite}
+.c3 .h1{left:240px;bottom:70px;height:70px;animation:c3h1 1.8s ease-out infinite}
+.c3 .h2{left:250px;bottom:80px;height:80px;animation:c3h2 1.8s ease-out infinite}
+.c3 .tx{top:20px;font-size:30px;animation:c3t 1.8s ease-out infinite}
+.c3{animation:sh3 1.8s infinite}
+@keyframes c3a{0%{opacity:1}12%,100%{opacity:0}}
+@keyframes c3b{0%,11.9%{opacity:0}12%,34%{opacity:1}34.1%,100%{opacity:0}}
+@keyframes c3c{0%,33.9%{opacity:0}34%,58%{opacity:1}58.1%,100%{opacity:0}}
+@keyframes c3d{0%,57.9%{opacity:0}58%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes c3m{0%,14%{transform:none;filter:none}17%{transform:translateX(10px);filter:brightness(2.2)}22%,36%{transform:none;filter:none}39%{transform:translateX(16px) rotate(4deg);filter:brightness(2.4)}50%,100%{transform:none;filter:none}}
+@keyframes c3s1{0%,12%{opacity:0;clip-path:inset(0 100% 0 0)}16%{opacity:1;clip-path:inset(0 0 0 0)}30%,100%{opacity:0}}
+@keyframes c3s2{0%,34%{opacity:0;clip-path:inset(0 100% 0 0)}38%{opacity:1;clip-path:inset(0 0 0 0)}54%,100%{opacity:0}}
+@keyframes c3h1{0%,15%{opacity:0;transform:scale(.3)}19%{opacity:1;transform:scale(1.1)}30%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes c3h2{0%,37%{opacity:0;transform:scale(.3)}41%{opacity:1;transform:scale(1.4) rotate(30deg)}58%,100%{opacity:0;transform:scale(1.8) rotate(50deg)}}
+@keyframes c3t{0%,40%{opacity:0;transform:scale(2.4)}46%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+@keyframes sh3{0%,15%,22%,37%,50%,100%{transform:none}17%{transform:translate(-3px,1px)}39%{transform:translate(5px,-2px)}43%{transform:translate(-4px,2px)}46%{transform:translate(2px,-1px)}}
+/* 4 答錯踉蹌 1.4s */
+.w4 .a{left:120px;height:170px;animation:w4a 1.4s steps(1) infinite}
+.w4 .b{left:70px;height:168px;animation:w4b 1.4s infinite}
+.w4 .c{left:66px;height:160px;animation:w4c 1.4s steps(1) infinite}
+.w4 .m{left:236px;height:150px;opacity:1;animation:w4m 1.4s infinite}
+.w4 .red{position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(220,38,38,.55));opacity:0;animation:w4r 1.4s infinite}
+.w4{animation:sh4 1.4s infinite}
+@keyframes w4a{0%{opacity:1}16%,100%{opacity:0}}
+@keyframes w4b{0%,15.9%{opacity:0;transform:none}16%{opacity:1;transform:translateX(30px)}26%{transform:translateX(-6px)}40%{opacity:1;transform:none}40.1%,100%{opacity:0}}
+@keyframes w4c{0%,39.9%{opacity:0}40%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes w4m{0%,4%{transform:none}14%{transform:translateX(-70px) scale(1.08)}24%,100%{transform:none}}
+@keyframes w4r{0%,14%{opacity:0}18%{opacity:1}45%,100%{opacity:0}}
+@keyframes sh4{0%,15%,32%,100%{transform:none}18%{transform:translate(6px,2px)}22%{transform:translate(-5px,-2px)}27%{transform:translate(3px,1px)}}
+/* 5 打倒怪獸 2.4s */
+.k5 .a{left:70px;height:142px;animation:k5a 2.4s steps(1) infinite}
+.k5 .b{left:96px;height:160px;animation:k5b 2.4s steps(1) infinite}
+.k5 .m1{left:226px;height:150px;animation:k5m1 2.4s infinite}
+.k5 .m2{left:230px;height:150px;animation:k5m2 2.4s infinite}
+.k5 .ko{left:206px;bottom:30px;height:150px;animation:k5k 2.4s ease-out infinite}
+.k5 .tx{top:22px;font-size:24px;animation:k5t 2.4s ease-out infinite}
+.k5 .fl{animation:k5f 2.4s infinite}
+.k5 .s{animation:sp 2.4s ease-out infinite}
+@keyframes k5a{0%{opacity:1}40%,100%{opacity:0}}
+@keyframes k5b{0%,39.9%{opacity:0}40%,98%{opacity:1}99%,100%{opacity:0}}
+@keyframes k5m1{0%{opacity:1;filter:brightness(1)}12%{filter:brightness(2.5)}30%{opacity:1;filter:brightness(3) blur(1px);transform:scale(1.05)}42%,100%{opacity:0;filter:brightness(4) blur(4px);transform:scale(.9)}}
+@keyframes k5m2{0%,38%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(-14px)}60%{transform:translateY(0)}68%{transform:translateY(-6px)}76%,96%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes k5k{0%,6%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.1)}36%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes k5f{0%,30%{opacity:0}36%{opacity:.8}46%,100%{opacity:0}}
+@keyframes k5t{0%,50%{opacity:0;transform:translateY(10px)}58%,90%{opacity:1;transform:none}100%{opacity:0}}
+/* 6 完美評等 2.4s */
+.p6 .a{left:60px;bottom:-30px;height:260px;opacity:1}
+.p6 .st1,.p6 .st2,.p6 .st3{height:46px;bottom:auto;top:-60px}
+.p6 .st1{left:96px;animation:p6s 2.4s infinite;animation-delay:0s}
+.p6 .st2{left:156px;animation:p6s 2.4s infinite;animation-delay:.25s}
+.p6 .st3{left:216px;animation:p6s 2.4s infinite;animation-delay:.5s}
+.p6 .stp{left:220px;bottom:20px;height:70px;animation:p6p 2.4s infinite}
+.p6 .ray{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(253,230,138,.22) 0 8deg,transparent 8deg 20deg);border-radius:50%;animation:p6r 2.4s linear infinite}
+@keyframes p6s{0%{opacity:0;transform:translateY(0) scale(.6)}18%{opacity:1;transform:translateY(80px) scale(1.15)}24%{transform:translateY(74px) scale(1)}80%{opacity:1;transform:translateY(74px)}100%{opacity:0;transform:translateY(74px)}}
+@keyframes p6p{0%,55%{opacity:0;transform:scale(2.2) rotate(-12deg)}62%{opacity:1;transform:scale(1) rotate(-12deg)}92%{opacity:1}100%{opacity:0}}
+@keyframes p6r{0%{opacity:0;transform:rotate(0)}25%{opacity:1}100%{opacity:.6;transform:rotate(40deg)}}
+/* 7 牌位晉級 2.8s */
+.r7 .a{left:96px;height:150px;animation:r7a 2.8s infinite;z-index:2}
+.r7 .bd{left:236px;bottom:56px;height:96px;animation:r7b 2.8s infinite;z-index:1}
+.r7 .beam{position:absolute;left:90px;bottom:0;width:100px;height:200px;background:linear-gradient(90deg,transparent,rgba(253,230,138,.85),transparent);opacity:0;animation:r7m 2.8s infinite;filter:blur(2px)}
+.r7 .ring{position:absolute;left:138px;bottom:14px;width:10px;height:4px;border:2px solid #fde68a;border-radius:50%;opacity:0;animation:r7r 2.8s infinite}
+.r7 .tx{top:12px;left:auto;right:16px;text-align:right;font-size:22px;animation:r7t 2.8s infinite}
+@keyframes r7a{0%{opacity:1;transform:none}30%{transform:translateY(-6px)}100%{opacity:1;transform:translateY(-6px)}}
+@keyframes r7m{0%,8%{opacity:0;transform:scaleX(.1)}22%{opacity:1;transform:scaleX(1)}60%{opacity:.7}90%,100%{opacity:0}}
+@keyframes r7r{0%,10%{opacity:0;transform:scale(1)}14%{opacity:1}40%,100%{opacity:0;transform:scale(26,8)}}
+@keyframes r7b{0%,26%{opacity:0;transform:translate(0,60px) scale(.3)}44%{opacity:1;transform:translate(0,0) scale(1.2)}52%{transform:translate(0,4px) scale(1)}92%{opacity:1;transform:translate(0,4px)}100%{opacity:0}}
+@keyframes r7t{0%,46%{opacity:0;transform:scale(1.8)}54%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* 8 Boss 最後一擊 2.4s */
+.b8 .boss{left:200px;height:176px;animation:b8b 2.4s infinite}
+.b8 .bh{left:196px;height:176px;animation:b8h 2.4s infinite}
+.b8 .a{left:40px;height:170px;animation:b8a 2.4s steps(1) infinite}
+.b8 .j{left:40px;height:150px;animation:b8j 2.4s infinite}
+.b8 .l{left:150px;height:120px;animation:b8l 2.4s steps(1) infinite}
+.b8 .ko{left:190px;bottom:30px;height:160px;animation:b8k 2.4s ease-out infinite}
+.b8 .fl{animation:b8f 2.4s infinite}
+.b8 .tx{top:20px;font-size:26px;animation:b8t 2.4s infinite}
+.b8 .s{animation:sp 2.4s ease-out infinite;animation-delay:.9s}
+.b8{animation:sh8 2.4s infinite}
+@keyframes b8a{0%{opacity:1}14%,100%{opacity:0}}
+@keyframes b8j{0%,13.9%{opacity:0;transform:none}14%{opacity:1;transform:translate(0,0)}26%{transform:translate(70px,-60px)}34%{opacity:1;transform:translate(110px,-40px)}34.1%,100%{opacity:0}}
+@keyframes b8l{0%,33.9%{opacity:0}34%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes b8b{0%,33%{opacity:1;filter:none}33.1%,100%{opacity:0}}
+@keyframes b8h{0%,32.9%{opacity:0;transform:none;filter:none}33%{opacity:1;filter:brightness(3)}45%{opacity:1;filter:brightness(1.4);transform:translateX(8px)}60%{opacity:.7;transform:translateX(20px) rotate(6deg) scale(.92);filter:brightness(2) blur(1px)}75%,100%{opacity:0;transform:translateX(30px) rotate(10deg) scale(.6);filter:brightness(4) blur(6px)}}
+@keyframes b8k{0%,34%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(1.15)}62%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes b8f{0%,32%{opacity:0}35%{opacity:.9}44%,100%{opacity:0}}
+@keyframes b8t{0%,62%{opacity:0;transform:scale(2)}70%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sh8{0%,34%,52%,100%{transform:none}36%{transform:translate(0,6px)}40%{transform:translate(0,-4px)}44%{transform:translate(0,3px)}48%{transform:translate(0,-1px)}}
+/* 9 挑戰失敗 2.6s */
+.f9 .a{left:70px;height:168px;animation:f9a 2.6s steps(1) infinite}
+.f9 .k{left:110px;height:126px;animation:f9k 2.6s steps(1) infinite}
+.f9 .r{left:100px;height:146px;animation:f9r 2.6s steps(1) infinite}
+.f9 .dim{position:absolute;inset:0;background:rgba(10,6,20,.55);opacity:0;animation:f9d 2.6s infinite}
+.f9 .glow{position:absolute;left:120px;bottom:10px;width:120px;height:40px;border-radius:50%;background:radial-gradient(rgba(196,181,253,.8),transparent 70%);opacity:0;animation:f9g 2.6s infinite}
+.f9 .tx{top:24px;font-size:24px;animation:f9t 2.6s infinite}
+@keyframes f9a{0%{opacity:1}14%,100%{opacity:0}}
+@keyframes f9k{0%,13.9%{opacity:0}14%,54%{opacity:1}54.1%,100%{opacity:0}}
+@keyframes f9r{0%,53.9%{opacity:0}54%,97%{opacity:1}98%,100%{opacity:0}}
+@keyframes f9d{0%,10%{opacity:0}20%,50%{opacity:1}65%,100%{opacity:0}}
+@keyframes f9g{0%,48%{opacity:0}58%{opacity:1}100%{opacity:0}}
+@keyframes f9t{0%,62%{opacity:0;transform:translateY(10px)}70%,94%{opacity:1;transform:none}100%{opacity:0}}
+</style></head><body>
+<div class="st c3" id="c3"><div class="lb">3 連擊</div><img class="m" src="../v46/m01_idle.webp"><img class="a" src="slash_windup.webp"><img class="b" src="slash_follow.webp"><img class="c" src="combo_back.webp"><img class="d" src="guard.webp"><img class="sl1" src="../v46/fx_slash.webp"><img class="sl2" src="../v46/fx_slash.webp"><img class="h1" src="../v46/fx_hit.webp"><img class="h2" src="../v46/fx_hit.webp"><div class="tx">連擊 ×3！</div></div>
+<div class="st w4" id="w4"><div class="lb">4 答錯踉蹌</div><img class="m" src="../v46/m01_attack.webp"><img class="a" src="../v46/hero_idle.webp"><img class="b" src="../v46/hero_hurt.webp"><img class="c" src="brace.webp"><div class="red"></div></div>
+<div class="st k5" id="k5"><div class="lb">5 打倒怪獸</div><img class="m1" src="../v46/m01_hurt.webp"><img class="m2" src="../v46/m01_tamed.webp"><img class="a" src="slash_follow.webp"><img class="b" src="../v46/ult_sheathe.webp"><img class="ko" src="../v46/fx_ko.webp"><img class="s" src="../v46/fx_star.webp" style="left:260px;bottom:90px;--x:-60px;--y:-60px"><img class="s" src="../v46/fx_star.webp" style="left:270px;bottom:100px;--x:50px;--y:-70px"><img class="s" src="../v46/fx_star.webp" style="left:250px;bottom:70px;--x:60px;--y:20px"><div class="fl"></div><div class="tx">怪獸恢復清醒了！</div></div>
+<div class="st p6" id="p6"><div class="lb">6 完美評等</div><div class="ray"></div><img class="a" src="https://arthur40391-pixel.github.io/math-quest/comic/img/s3_guide_cheer.webp"><img class="st1" src="../v46/star_on.webp"><img class="st2" src="../v46/star_on.webp"><img class="st3" src="../v46/star_on.webp"><img class="stp" src="../v46/stamp_3.webp"></div>
+<div class="st r7" id="r7"><div class="lb">7 牌位晉級</div><div class="beam"></div><div class="ring"></div><img class="bd" src="../v51/badge/b2m.webp"><img class="a" src="power_up.webp"><div class="tx">晉級：流光！</div></div>
+<div class="st b8" id="b8"><div class="lb">8 Boss 最後一擊</div><img class="boss" src="../v46/boss_idle.webp"><img class="bh" src="../v46/boss_hurt.webp"><img class="a" src="guard.webp"><img class="j" src="jump_air.webp"><img class="l" src="land_slash.webp"><img class="ko" src="../v46/fx_ko.webp"><img class="s" src="../v46/fx_star.webp" style="left:250px;bottom:110px;--x:-70px;--y:-50px"><img class="s" src="../v46/fx_star.webp" style="left:270px;bottom:90px;--x:60px;--y:-60px"><div class="fl"></div><div class="tx">最後一擊！</div></div>
+<div class="st f9" id="f9"><div class="lb">9 挑戰失敗</div><div class="dim"></div><div class="glow"></div><img class="a" src="../v46/hero_hurt.webp"><img class="k" src="kneel.webp"><img class="r" src="rise.webp"><div class="tx">再來一次！</div></div>
+<script src="scale.js"></script>
+</body></html>
