@@ -27,7 +27,9 @@
   var css=document.createElement('style');
   css.textContent='html,body{background:transparent!important;margin:0;overflow:hidden}.lb{display:none!important}.st{margin:0!important;border-radius:0!important;transform-origin:0 0}';
   document.head.appendChild(css);
-  function fitStage(){if(st)st.style.transform='scale('+(window.innerWidth/360)+')';}
+  function fitStage(){ /* 等比縮放塞進視窗：寬或高先滿，置中、貼底（地面不被切掉） */
+    if(!st)return;var w=window.innerWidth,h=window.innerHeight,k=Math.min(w/360,h/200);
+    st.style.position='absolute';st.style.left=((w-360*k)/2).toFixed(1)+'px';st.style.top=(h-200*k).toFixed(1)+'px';st.style.transform='scale('+k+')';}
   fitStage();window.addEventListener('resize',fitStage);
   function anims(){return document.getAnimations?document.getAnimations():[];}
   function main(a){var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return Math.abs((+t.duration||0)-D)<5;}
