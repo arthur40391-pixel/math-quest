@@ -5,9 +5,9 @@
    - 換圖用 vis(t0,t1)：steps(1,end)，不會淡入淡出疊影。最後一格留到 100%，結尾不會空白。
    - 震動加在舞台內層 .in，不動到外框。 */
 var SCALE={hero_idle:170,idle_blink:170,slash_windup:170,slash_follow:128,combo_back:142,guard:162,brace:146,hero_hurt:168,ult_sheathe:172,power_up:174,jump_air:145,land_slash:94,kneel:116,rise:128,cheer_crouch:114,cheer_jump:172,cheer_pose:184,rank_look:162,rank_reach:176,rank_hold:168,
-  ult_crouch:122,ult_s1:110,ult_s2:166,ult_s3:168,ult_s4:166,hero_attack:164,slash_smear:138,combo_finish:180,stand_up:124};
+  ult_crouch:122,ult_s1:110,ult_s2:166,ult_s3:168,ult_s4:166,hero_attack:164,slash_smear:138,combo_finish:180,stand_up:124,rise_low:132,rise_slash:168};
 var FOOT={hero_idle:.567,idle_blink:.578,slash_windup:.538,slash_follow:.474,combo_back:.414,guard:.482,brace:.525,hero_hurt:.447,ult_sheathe:.661,power_up:.609,jump_air:.335,land_slash:.512,kneel:0.514,rise:.509,cheer_crouch:.571,cheer_jump:.318,cheer_pose:.375,rank_look:0.575,rank_reach:.411,rank_hold:0.54,
-  ult_crouch:.554,ult_s1:.407,ult_s2:.599,ult_s3:.672,ult_s4:.644,hero_attack:.41,slash_smear:0.284,combo_finish:0.522,stand_up:0.511};
+  ult_crouch:.554,ult_s1:.407,ult_s2:.599,ult_s3:.672,ult_s4:.644,hero_attack:.41,slash_smear:0.284,combo_finish:0.522,stand_up:0.511,rise_low:.518,rise_slash:.32};
 function stage(id,D){
   var W=document.getElementById(id),css='',P=id+'_',n=0;
   var IN=document.createElement('div');IN.className='in';IN.style.cssText='position:absolute;inset:0';W.appendChild(IN);
