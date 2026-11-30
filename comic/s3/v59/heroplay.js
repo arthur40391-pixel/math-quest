@@ -54,9 +54,20 @@
   var css=document.createElement('style');
   css.textContent='html,body{background:transparent!important;margin:0;overflow:hidden}.lb{display:none!important}.st{margin:0!important;border-radius:0!important;transform-origin:0 0}';
   document.head.appendChild(css);
-  function fitStage(){ /* 等比縮放塞進視窗：寬或高先滿，置中、貼底（地面不被切掉） */
-    if(!st)return;var w=window.innerWidth,h=window.innerHeight,k=Math.min(w/360,h/200);
-    st.style.position='absolute';st.style.left=((w-360*k)/2).toFixed(1)+'px';st.style.top=(h-200*k).toFixed(1)+'px';st.style.transform='scale('+k+')';}
+  /* 縮放：寬度填滿，上方天空最多切掉 30px（地面不切）；視窗比舞台寬時，把舞台和全幅特效（紅光、白閃）往兩側延伸，不留邊條 */
+  var IN0=st&&st.querySelector('.in'),FULL=null;
+  function fitStage(){
+    if(!st)return;var w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;
+    var k=Math.min(w/360,h/170),W2=Math.max(360,w/k),off=(W2-360)/2;
+    if(IN0){
+      if(!FULL){FULL=[];Array.prototype.forEach.call(IN0.children,function(c){if(c.style.inset==='0px'||/inset:\s*0/.test(c.getAttribute('style')||''))FULL.push(c);});}
+      st.style.width=W2.toFixed(1)+'px';IN0.style.left=off.toFixed(1)+'px';IN0.style.right='auto';IN0.style.width='360px';
+      FULL.forEach(function(c){c.style.left=(-off).toFixed(1)+'px';c.style.right=(-off).toFixed(1)+'px';
+        if(/at\s+-?[0-9.]+px/.test(c.style.backgroundImage||''))c.style.backgroundPosition=off.toFixed(1)+'px 0'; /* 白閃中心以舞台座標算，跟著平移 */
+      });
+      st.style.left='0px';
+    }else st.style.left=((w-360*k)/2).toFixed(1)+'px';
+    st.style.position='absolute';st.style.top=(h-200*k).toFixed(1)+'px';st.style.transform='scale('+k+')';}
   fitStage();window.addEventListener('resize',fitStage);
   function anims(){return document.getAnimations?document.getAnimations():[];}
   function main(a){var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return Math.abs((+t.duration||0)-D)<5;}
