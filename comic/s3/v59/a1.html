@@ -19,7 +19,7 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 @keyframes b6{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:1} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
 .idle .b6{left:116px;height:170px;animation:b6 4.2s steps(1) infinite}
 /* idle_1_blink 有誤：原本睜開的眼睛還在，閉眼線畫在眼睛下方（像臉頰污痕）。重畫前先不顯示 */
-.idle .bk{display:none;left:116px;height:170px;z-index:2;animation:bl 8.4s steps(1) infinite}
+.idle .bk{left:116px;height:170px;z-index:2;animation:bl 8.4s steps(1) infinite}
 .idle .gl{position:absolute;left:143px;top:96px;width:9px;height:28px;border-radius:5px;background:linear-gradient(transparent,#fde68a 30%,#fff 50%,#fde68a 70%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;opacity:0;filter:blur(.5px);animation:gl 8.4s ease-in-out infinite;z-index:3}
 .idle .tw{position:absolute;left:139px;top:154px;width:16px;height:16px;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;z-index:3;animation:tw 8.4s ease-out infinite}
 @keyframes tw{0%,30%{opacity:0;transform:scale(0)}32%{opacity:1;transform:scale(1.2) rotate(45deg)}35%,100%{opacity:0;transform:scale(0) rotate(90deg)}}
