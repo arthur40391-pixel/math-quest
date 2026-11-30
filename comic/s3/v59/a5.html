@@ -13,9 +13,9 @@ var ring=S.div('left:216px;bottom:4px;width:120px;height:26px;border-radius:50%;
 ring.style.animation=S.K('ring',[[0,'opacity:0'],[1250,'opacity:0'],[1500,'opacity:1'],['100%','opacity:.7']]);
 var c1=S.img('fx_curse_1.webp','left:214px;bottom:6px;height:180px;z-index:0;transform-origin:50% 100%');
 c1.style.animation=S.K('c1',[[0,'opacity:.6;transform:none'],[200,'opacity:.6;transform:scale(1.04,.97) skewX(3deg)'],[400,'opacity:.6;transform:scale(.97,1.03) skewX(-3deg)'],[449,'opacity:.6;transform:none'],[450,'opacity:0'],['100%','opacity:0']],'ease-in-out');
-var md=S.img('../v46/m01_dark.webp','left:220px;height:150px;transform-origin:50% 100%');
+var md=S.img('../v46/m01_dark.webp','left:208px;height:184px;transform-origin:50% 100%');
 md.style.animation=S.K('md',[[0,'opacity:1;filter:none;transform:none'],[449,'opacity:1;filter:none;transform:none'],[450,'opacity:1;filter:brightness(3) saturate(0);transform:none'],[600,'opacity:1;filter:brightness(3) saturate(0);transform:none'],[601,'opacity:1;filter:none;transform:translateX(10px)'],[700,'opacity:1;filter:none;transform:translateX(6px) rotate(2deg)'],[800,'opacity:1;transform:translateX(8px) rotate(-2deg)'],[900,'opacity:1;transform:translateX(6px)'],[1250,'opacity:1;filter:brightness(1.3);transform:translateX(6px)'],[1400,'opacity:0;filter:brightness(2.5);transform:translateX(6px)'],['100%','opacity:0']]);
-var mt=S.img('../v46/m01_tamed.webp','left:224px;height:150px');
+var mt=S.img('../v46/m01_tamed.webp','left:209px;height:184px');
 mt.style.animation=S.K('mt',[[0,'opacity:0;filter:brightness(2.2)'],[1250,'opacity:0;filter:brightness(2.2)'],[1450,'opacity:1;filter:brightness(1.4)'],[1700,'opacity:1;filter:none'],['100%','opacity:1;filter:none']]);
 // 黑霧被劈開：左右兩半往外、往上飄散
 [['inset(0 50% 0 0)',-20],['inset(0 0 0 50%)',20]].forEach(function(c,i){var e=S.img('fx_curse_2.webp','left:216px;bottom:10px;height:170px;z-index:3;clip-path:'+c[0]);
@@ -43,7 +43,7 @@ band('height:2px;margin-top:2.5px;background:linear-gradient(90deg,transparent,#
 S.burst(10,290,100,600,1000,30,70,'width:6px;height:6px;background:#fde68a;box-shadow:0 0 6px #fde68a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)');
 S.flash(450,.5,280,100,100);
 S.dust(3,X+20,450,1);
-S.text('咒語解開，<br>怪獸清醒了！','right:10px;top:6px;font-size:17px;line-height:1.15;text-align:right',2000,null,'translateY(8px)');
+S.text('咒語解開，怪獸清醒了！','left:0;right:0;bottom:0;padding:6px 0 5px;text-align:center;font-size:17px;background:linear-gradient(transparent,rgba(20,10,40,.75) 40%)',2000,null,'translateY(8px)');
 S.shake([[0,'transform:none'],[600,'transform:none'],[630,'transform:translate(-4px,2px)'],[680,'transform:translate(4px,-2px)'],[730,'transform:translate(-2px,1px)'],[780,'transform:none'],['100%','transform:none']]);
 S.done();
 </script></body></html>
