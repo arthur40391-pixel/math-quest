@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+/* 6 完美評等 3.0s：站→蹲低蓄力→跳起握拳→落地勝利姿勢（舉劍比 V 眨眼）；落地時三顆星依序落下、蓋完美章 */
+.p6 .h0{left:126px;height:146px;animation:h0 3s steps(1) infinite}
+.p6 .h1{left:112px;height:100px;animation:h1 3s steps(1) infinite}
+.p6 .h2{left:96px;bottom:4px;height:184px;animation:h2 3s infinite}
+.p6 .h3{left:80px;bottom:4px;height:194px;transform-origin:50% 100%;animation:h3 3s infinite}
+.p6 .sh{position:absolute;left:118px;bottom:8px;width:110px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);animation:shd 3s infinite}
+.p6 .s1,.p6 .s2,.p6 .s3{height:40px;bottom:auto;top:-50px;z-index:3}
+.p6 .s1{left:244px;animation:st 3s infinite;animation-delay:.05s}
+.p6 .s2{left:282px;animation:st 3s infinite;animation-delay:.25s}
+.p6 .s3{left:320px;animation:st 3s infinite;animation-delay:.45s}
+.p6 .stp{position:absolute;left:226px;bottom:40px;font-size:34px;font-weight:900;color:#fde68a;text-shadow:0 0 10px #f59e0b,0 3px 0 #7c2d12;opacity:0;animation:stp 3s infinite;z-index:3}
+.p6 .ray{position:absolute;left:170px;top:110px;width:440px;height:440px;margin:-220px 0 0 -220px;background:repeating-conic-gradient(rgba(253,230,138,.2) 0 8deg,transparent 8deg 20deg);border-radius:50%;opacity:0;animation:ray 3s linear infinite}
+.p6 .sp{position:absolute;width:6px;height:6px;border-radius:50%;background:#fde68a;box-shadow:0 0 8px #fde68a;opacity:0;animation:spk 3s ease-out infinite}
+@keyframes h0{0%{opacity:1}8%,100%{opacity:0}}
+@keyframes h1{0%,7.9%{opacity:0}8%,19.8%{opacity:1}19.9%,100%{opacity:0}}
+@keyframes h2{0%,19.9%{opacity:0;transform:translateY(0)}20%{opacity:1;transform:translateY(0)}28%{transform:translateY(-16px)}33%{transform:translateY(-20px)}38%{opacity:1;transform:translateY(-6px)}38.1%,100%{opacity:0}}
+@keyframes h3{0%,37.9%{opacity:0;transform:none}38%{opacity:1;transform:scale(1.06,.9)}42%{transform:scale(.97,1.04)}46%{transform:none}70%{transform:translateY(0)}73%{transform:translateY(-4px)}76%,100%{opacity:1;transform:none}}
+@keyframes shd{0%,20%{transform:scale(1);opacity:1}30%{transform:scale(.6);opacity:.5}38%,100%{transform:scale(1);opacity:1}}
+@keyframes st{0%,36%{opacity:0;transform:translateY(0) scale(.6)}48%{opacity:1;transform:translateY(114px) scale(1.15)}52%{transform:translateY(108px) scale(1)}100%{opacity:1;transform:translateY(108px)}}
+@keyframes stp{0%,64%{opacity:0;transform:scale(2.2) rotate(-12deg)}70%,100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+@keyframes ray{0%,36%{opacity:0;transform:rotate(0)}46%{opacity:1}100%{opacity:.5;transform:rotate(40deg)}}
+@keyframes spk{0%,38%{opacity:0;transform:translate(0,0) scale(.5)}44%{opacity:1}70%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.p6{animation:shk 3s infinite}@keyframes shk{0%,37%,44%,100%{transform:none}39%{transform:translateY(3px)}41%{transform:translateY(-2px)}}
+</style></head><body>
+<div class="st p6" id="p6"><div class="lb">6 完美評等</div><div class="ray"></div><div class="sh"></div>
+<img class="h0" src="../v46/hero_idle.webp"><img class="h1" src="cheer_crouch.webp"><img class="h2" src="cheer_jump.webp"><img class="h3" src="cheer_pose.webp">
+<img class="s1" src="../v46/star_on.webp"><img class="s2" src="../v46/star_on.webp"><img class="s3" src="../v46/star_on.webp"><div class="stp">完美！</div></div>
+<script>var w=document.getElementById('p6');for(var i=0;i<14;i++){var d=document.createElement('i');d.className='sp';var a=Math.random()*Math.PI*2,r=50+Math.random()*60;d.style.left='170px';d.style.bottom='60px';d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+'px');d.style.animationDelay=(Math.random()*.15)+'s';w.appendChild(d);}</script>
+<script src="scale.js"></script>
+</body></html>

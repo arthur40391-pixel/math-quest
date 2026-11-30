@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+.i{position:absolute;display:block;pointer-events:none}
+</style></head><body>
+<div class="st" id="b8"><div class="lb">8 Boss 最後一擊</div></div>
+<script>
+/* 8 Boss 最後一擊 3.6s 加細節版：
+   0～30% 蓄力：腳下魔法陣轉動、光點往劍身聚集、劍身光焰；Boss 待機→怒吼（attack）
+   30～44% 躍起：殘影三層、速度線
+   44% 劈下：新月劍氣、白閃、震動；Boss 換成受傷圖、往後退
+   44～60% 劍氣軌跡停留、地面衝擊波、塵土
+   52～72% 裂痕由中心逐步蔓延、Boss 閃爍
+   72% 碎裂：Boss 消失，水晶碎片一片片旋轉飛散、白閃
+   76～100% 星屑落下、文字 */
+var W=document.getElementById('b8'),css='';
+function img(src,st){var e=document.createElement('img');e.src=src;e.style.cssText=st;W.appendChild(e);return e;}
+function div(st){var e=document.createElement('i');e.className='i';e.style.cssText=st;W.appendChild(e);return e;}
+function kf(n,b){css+='@keyframes '+n+'{'+b+'}';}
+var D=' 3.6s infinite';
+// Boss：待機 → 怒吼 → 受傷 → 碎裂
+img('../v46/boss_idle.webp','left:200px;height:160px;animation:bi'+D);kf('bi','0%,17.9%{opacity:1}18%,100%{opacity:0}');
+img('../v46/boss_attack.webp','left:168px;height:150px;animation:ba'+D);kf('ba','0%,17.9%{opacity:0}18%{opacity:1;transform:none}24%{transform:translateX(-4px) scale(1.02)}30%{transform:translateX(-2px)}43.9%{opacity:1}44%,100%{opacity:0}');
+img('../v46/boss_hurt.webp','left:196px;height:160px;animation:bh'+D);kf('bh','0%,43.9%{opacity:0;filter:none;transform:none}44%{opacity:1;filter:brightness(3) saturate(0);transform:translateX(0)}47%{opacity:1;filter:brightness(3) saturate(0);transform:translateX(0)}52%{filter:brightness(1.1);transform:translateX(24px)}58%{filter:brightness(1.6)}62%{filter:brightness(1)}66%{filter:brightness(1.9)}70%{opacity:1;filter:brightness(2.6);transform:translateX(24px) scale(1.02)}72%,100%{opacity:0;transform:translateX(24px)}');
+// 魔法陣（兩圈反向轉）
+var mc='left:20px;bottom:-53px;width:150px;height:150px;border-radius:50%;z-index:1;opacity:0;';
+div(mc+'border:2px solid rgba(253,230,138,.85);box-shadow:0 0 12px #c084fc,inset 0 0 10px #fde68a;animation:mc1'+D);
+div(mc+'left:40px;width:110px;height:110px;bottom:-33px;border:2px dashed rgba(196,181,253,.9);animation:mc2'+D);
+kf('mc1','0%{opacity:0;transform:scaleY(.24) scale(.4) rotate(0)}8%{opacity:1;transform:scaleY(.24) scale(1) rotate(16deg)}30%{opacity:1;transform:scaleY(.24) scale(1) rotate(60deg)}34%,100%{opacity:0;transform:scaleY(.24) scale(1.3) rotate(70deg)}');
+kf('mc2','0%,4%{opacity:0;transform:scaleY(.24) rotate(0)}10%{opacity:1;transform:scaleY(.24) rotate(-18deg)}30%{opacity:1;transform:scaleY(.24) rotate(-90deg)}34%,100%{opacity:0;transform:scaleY(.24) rotate(-100deg)}');
+// 光點聚集到劍身
+for(var k=0;k<16;k++){var a=Math.random()*Math.PI*2,r=60+Math.random()*50;div('left:118px;top:60px;width:4px;height:4px;border-radius:50%;background:#fde68a;box-shadow:0 0 6px #c084fc;z-index:4;opacity:0;animation:gather'+D+';animation-delay:'+(Math.random()*.12).toFixed(2)+'s;--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px');}
+kf('gather','0%{opacity:0;transform:translate(var(--x),var(--y))}6%{opacity:1}24%{opacity:1;transform:translate(0,0)}26%,100%{opacity:0;transform:translate(0,0)}');
+// 勇者：架式 → 躍起（殘影）→ 落地劈
+img('guard.webp','left:40px;height:170px;transform-origin:50% 100%;animation:h0'+D+',hp'+D);kf('hp','0%{transform:none}8%{transform:scale(1.02,.97)}12%{transform:scale(1.02,.97) translateX(1px)}16%{transform:scale(1.02,.97) translateX(-1px)}20%{transform:scale(1.02,.97) translateX(1px)}24%{transform:scale(1.02,.97) translateX(-1px)}28%,100%{transform:scale(1.02,.97)}');kf('h0','0%,29.9%{opacity:1}30%,100%{opacity:0}');
+img('fx_charge.webp','left:66px;bottom:20px;height:150px;z-index:0;opacity:0;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent,#000 18%);mask-image:linear-gradient(transparent,#000 18%);animation:chg'+D);kf('chg','0%,6%{opacity:0;transform:scaleY(.4)}16%{opacity:.7;transform:scaleY(1)}22%{filter:brightness(1)}28%{opacity:.7;filter:brightness(1.8)}30%,100%{opacity:0}');
+['1','.4','.2'].forEach(function(o,j){img('jump_air.webp','left:40px;height:150px;z-index:'+(4-j)+';--o:'+o+';animation:h1'+D+';animation-delay:'+(.05*j).toFixed(2)+'s;'+(j>0?'filter:brightness(1.6) hue-rotate(20deg) blur(1px)':''));});
+kf('h1','0%,29.9%{opacity:0;transform:none}30%{opacity:var(--o);transform:translate(0,0)}38%{transform:translate(70px,-34px)}43.9%{opacity:var(--o);transform:translate(110px,-20px)}44%,100%{opacity:0}');
+for(var k=0;k<7;k++){div('left:'+(40+k*22)+'px;top:'+(20+Math.random()*120).toFixed(0)+'px;width:'+(40+Math.random()*50).toFixed(0)+'px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8));transform:rotate(-38deg);z-index:2;opacity:0;animation:spd'+D+';animation-delay:'+(Math.random()*.15).toFixed(2)+'s');}
+kf('spd','0%,30%{opacity:0;transform:rotate(-38deg) translateX(-30px)}34%{opacity:.9}44%,100%{opacity:0;transform:rotate(-38deg) translateX(40px)}');
+img('land_slash.webp','left:105px;height:120px;z-index:4;animation:h2'+D);kf('h2','0%,43.9%{opacity:0}44%,81.9%{opacity:1}82%,100%{opacity:0}');img('rise.webp','left:105px;height:120px;z-index:4;animation:h3'+D);kf('h3','0%,81.9%{opacity:0}82%,87.9%{opacity:1}88%,100%{opacity:0}');img('../v46/ult_s2.webp','left:105px;height:120px;z-index:4;animation:h4'+D);kf('h4','0%,87.9%{opacity:0}88%,90.9%{opacity:1}91%,100%{opacity:0}');img('../v46/ult_s3.webp','left:105px;height:120px;z-index:4;animation:h5'+D);kf('h5','0%,90.9%{opacity:0}91%,93.9%{opacity:1}94%,100%{opacity:0}');img('../v46/ult_s4.webp','left:105px;height:120px;z-index:4;animation:h6'+D);kf('h6','0%,93.9%{opacity:0}94%,100%{opacity:1}');
+// 新月劍氣（劈下後停留、慢慢淡出）＋殘留光痕
+img('fx_down_slash.webp','left:150px;bottom:20px;height:220px;z-index:5;mix-blend-mode:screen;animation:ds'+D);
+kf('ds','0%,38%{opacity:0;transform:translateY(-200px) scaleY(.6)}44%{opacity:1;transform:translateY(0) scaleY(1)}47%{opacity:1;transform:translateY(0) scaleY(1)}50%{opacity:1;filter:brightness(1.4)}62%{opacity:.5}70%,100%{opacity:0;transform:translateY(6px)}');
+div('left:222px;top:0;width:6px;height:190px;background:linear-gradient(transparent,#fff,#fde68a,transparent);box-shadow:0 0 14px #fde68a,0 0 30px #c084fc;z-index:5;opacity:0;animation:trail'+D);
+kf('trail','0%,44%{opacity:0;transform:scaleX(1)}46%{opacity:1;transform:scaleX(2)}60%{opacity:.7;transform:scaleX(.6)}70%,100%{opacity:0;transform:scaleX(.2)}');
+// 衝擊波＋塵土
+img('fx_shock.webp','left:60px;bottom:0;height:46px;z-index:3;mix-blend-mode:screen;animation:sk'+D);kf('sk','0%,44%{opacity:0;transform:scaleX(.3)}48%{opacity:1;transform:scaleX(1)}66%,100%{opacity:0;transform:scaleX(1.3)}');
+for(var k=0;k<10;k++){var dx=(Math.random()<.5?-1:1)*(30+Math.random()*90);div('left:250px;bottom:12px;width:'+(8+Math.random()*10).toFixed(0)+'px;height:'+(8+Math.random()*10).toFixed(0)+'px;border-radius:50%;background:rgba(196,181,253,.45);filter:blur(2px);z-index:3;opacity:0;animation:dust'+D+';--x:'+dx.toFixed(0)+'px;--y:'+(-10-Math.random()*30).toFixed(0)+'px');}
+kf('dust','0%,45%{opacity:0;transform:translate(0,0) scale(.5)}50%{opacity:1}68%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}');
+// 裂痕逐步蔓延（由中心往外的圓形遮罩）
+img('fx_crack.webp','left:220px;bottom:36px;height:130px;z-index:5;animation:ck'+D);
+kf('ck','0%,50%{opacity:0;clip-path:circle(0% at 50% 50%)}53%{opacity:1;clip-path:circle(12% at 50% 50%)}60%{clip-path:circle(30% at 50% 50%)}66%{clip-path:circle(48% at 50% 50%)}70%{opacity:1;clip-path:circle(75% at 50% 50%)}72%,100%{opacity:0}');
+// 碎裂：整張碎片圖＋十幾片單獨旋轉的碎片
+img('fx_shards.webp','left:180px;bottom:10px;height:190px;z-index:6;mix-blend-mode:screen;animation:sd'+D);kf('sd','0%,71%{opacity:0;transform:scale(.4)}74%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.5)}');
+for(var k=0;k<14;k++){var a=Math.random()*Math.PI*2,r=70+Math.random()*90;div('left:270px;top:100px;width:'+(6+Math.random()*8).toFixed(0)+'px;height:'+(14+Math.random()*16).toFixed(0)+'px;background:linear-gradient(135deg,#f5d0fe,#a855f7 60%,#581c87);clip-path:polygon(50% 0,100% 40%,60% 100%,0 60%);box-shadow:0 0 6px #e9d5ff;z-index:6;opacity:0;animation:sh'+D+';--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--r:'+(Math.random()*720-360).toFixed(0)+'deg');}
+kf('sh','0%,71%{opacity:0;transform:translate(0,0) rotate(0)}73%{opacity:1}92%,100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}');
+// 星屑落下
+for(var k=0;k<16;k++){div('left:'+(170+Math.random()*180).toFixed(0)+'px;top:-6px;width:3px;height:3px;border-radius:50%;background:#fff7c2;box-shadow:0 0 6px #fde68a;z-index:6;opacity:0;animation:fall'+D+';animation-delay:'+(Math.random()*.4).toFixed(2)+'s');}
+kf('fall','0%,74%{opacity:0;transform:translateY(0)}78%{opacity:1}100%{opacity:0;transform:translateY(170px)}');
+// 白閃兩次
+div('left:0;top:0;right:0;bottom:0;mix-blend-mode:screen;background:radial-gradient(circle at 75% 50%,#fff,rgba(255,240,200,.6) 30%,transparent 70%);z-index:7;opacity:0;animation:fl'+D);kf('fl','0%,43.9%{opacity:0}44%{opacity:.6}48%{opacity:0}71.9%{opacity:0}72%{opacity:.9}74%{opacity:.9}78%,100%{opacity:0}');
+var t=div('left:0;right:0;top:18px;text-align:center;font-size:26px;font-weight:900;color:#fde68a;text-shadow:0 0 8px #a855f7,0 2px 0 #4c1d95;z-index:8;opacity:0;animation:tx'+D);t.textContent='最後一擊！';
+kf('tx','0%,76%{opacity:0;transform:scale(2)}82%,100%{opacity:1;transform:none}');
+kf('shake','0%,47%,58%,71%,80%,100%{transform:none}49%{transform:translate(0,7px)}52%{transform:translate(0,-4px)}55%{transform:translate(0,2px)}73%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}77%{transform:translate(-2px,1px)}');var IN=document.createElement('div');IN.style.cssText='position:absolute;inset:0;animation:shake'+D;while(W.children.length>1)IN.appendChild(W.children[1]);W.appendChild(IN);
+var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+</script>
+<script src="scale.js"></script>
+</body></html>

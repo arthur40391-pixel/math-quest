@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+.i{position:absolute;display:block;pointer-events:none}
+</style><script src="anim.js"></script></head><body>
+<div class="st" id="f9"><div class="lb">9 挑戰失敗</div></div>
+<script>
+/* 9 挑戰失敗 3.2 秒：受擊踉蹌→腿軟→單膝跪地（下壓、塵土、劍尖火花）→喘氣漸慢、畫面變暗→一顆星光飛到劍柄、劍身亮起→抬頭→站起→握劍站穩發光；「再來一次！」 */
+var S=stage('f9',3200),X=128;
+var dim=S.div('inset:0;background:rgba(10,6,20,.55);z-index:0;opacity:0');
+dim.style.animation=S.K('dim',[[0,'opacity:0'],[300,'opacity:0'],[700,'opacity:1'],[1500,'opacity:1'],[2200,'opacity:0'],['100%','opacity:0']]);
+var glow=S.div('left:'+(X-70)+'px;bottom:4px;width:140px;height:40px;border-radius:50%;background:radial-gradient(rgba(196,181,253,.8),transparent 70%);z-index:0;opacity:0');
+glow.style.animation=S.K('gw',[[0,'opacity:0'],[2400,'opacity:0'],[2600,'opacity:1'],[3000,'opacity:.7'],['100%','opacity:.7']]);
+S.pose('../v46/hero_hurt.webp',X,S.vis(0,350)+','+S.K('a',[[0,'transform:none'],[350,'transform:translateX(-14px) rotate(-3deg)'],['100%','transform:translateX(-14px) rotate(-3deg)']],'ease-out'));
+S.pose('brace.webp',X-14,S.vis(350,500));
+S.pose('kneel.webp',X-14,S.vis(500,600)+','+S.K('k',[[0,'transform:scale(1.04,.94)'],[500,'transform:scale(1.04,.94)'],[600,'transform:none'],['100%','transform:none']],'ease-out'));
+// 喘氣：前段快（0.5 秒）、後段慢（0.8 秒）
+S.breathe('kneel.webp',X-14,600,1100,.5);
+S.breathe('kneel.webp',X-14,1100,1800,.8);
+S.breathe('rise.webp',X-14,1800,2200,.8);
+S.pose('stand_up.webp',X-14,S.vis(2200,2500)+','+S.K('su',[[0,'transform:none'],[2200,'transform:translateY(2px)'],[2500,'transform:translateY(-2px)'],['100%','transform:translateY(-2px)']],'ease-out'));
+S.breathe('guard.webp',X-14,2500);
+S.dust(4,X-14,500);
+S.burst(5,X+40,180,520,800,10,24,'width:3px;height:3px;background:#fde68a;box-shadow:0 0 4px #fde68a');
+// 星光飛到劍柄、劍身由下往上亮
+var star=S.div('left:330px;top:10px;width:12px;height:12px;z-index:6;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);box-shadow:0 0 10px #fde68a;opacity:0');
+star.style.animation=S.K('star',[[0,'opacity:0;transform:translate(0,0)'],[1500,'opacity:0;transform:translate(0,0) scale(1)'],[1550,'opacity:1'],[1800,'opacity:1;transform:translate('+(X+38-330)+'px,98px) scale(1.4) rotate(180deg)'],[1900,'opacity:0;transform:translate('+(X+38-330)+'px,98px) scale(2.2) rotate(220deg)'],['100%','opacity:0']],'ease-in');
+var sw=S.div('left:'+(X+40)+'px;bottom:14px;width:6px;height:80px;border-radius:3px;background:linear-gradient(0deg,#fff,#fde68a 50%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;transform-origin:50% 100%;z-index:5;opacity:0');
+sw.style.animation=S.K('sw',[[0,'opacity:0;transform:scaleY(0)'],[1800,'opacity:0;transform:scaleY(0)'],[1820,'opacity:.9;transform:scaleY(.1)'],[2100,'opacity:.9;transform:scaleY(1)'],[2300,'opacity:0;transform:scaleY(1)'],['100%','opacity:0']],'ease-out');
+S.text('再來一次！','right:18px;top:40px;font-size:26px',2400,null,'translateY(10px)');
+S.shake([[0,'transform:none'],[500,'transform:none'],[530,'transform:translate(0,3px)'],[570,'transform:translate(0,-1px)'],[610,'transform:none'],['100%','transform:none']]);
+S.done();
+</script></body></html>

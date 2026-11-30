@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+.i{position:absolute;display:block;pointer-events:none}
+</style><script src="anim.js"></script></head><body>
+<div class="st" id="w4"><div class="lb">4 答錯踉蹌</div></div>
+<script>
+/* 4 答錯踉蹌 1.8 秒：怪獸後仰預備→撲擊（不蓋住人）→接觸停頓（爪痕＋白閃）→星律被往左擊退、回彈→喘氣→重新握劍 */
+var S=stage('w4',1800),X=112;
+var red=S.div('inset:0;background:radial-gradient(circle,transparent 40%,rgba(220,38,38,.55));z-index:7;opacity:0');
+red.style.animation=S.K('red',[[0,'opacity:0'],[330,'opacity:0'],[380,'opacity:1'],[500,'opacity:.4'],[600,'opacity:.9'],[750,'opacity:0'],['100%','opacity:0']]);
+var m=S.img('../v46/m01_attack.webp','left:214px;height:150px;opacity:1;transform-origin:50% 100%');
+m.style.animation=S.K('m',[[0,'transform:none'],[250,'transform:translateX(12px) rotate(4deg)'],[330,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[430,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[700,'transform:none'],['100%','transform:none']],'ease-in');
+// 勇者
+S.pose('../v46/hero_idle.webp',X,S.vis(0,330)+','+S.K('a',[[0,'transform:none'],[150,'transform:none'],[330,'transform:scale(1,.98)'],['100%','transform:scale(1,.98)']]));
+S.pose('../v46/hero_hurt.webp',X,S.vis(330,900)+','+S.K('b',[[0,'transform:translateX(0)'],[430,'transform:translateX(0)'],[580,'transform:translateX(-24px)'],[700,'transform:translateX(-20px)'],['100%','transform:translateX(-20px)']],'ease-out'));
+S.breathe('brace.webp',X-20,900,1500,.6);
+S.breathe('guard.webp',X-20,1500);
+// 接觸點爪痕
+var cl=S.img('../v46/fx_claw.webp','left:122px;bottom:62px;height:96px;z-index:6;mix-blend-mode:screen');
+cl.style.animation=S.K('cl',[[0,'opacity:0;transform:scale(.3)'],[330,'opacity:0;transform:scale(.3)'],[380,'opacity:1;transform:scale(1.1)'],[430,'opacity:1;transform:scale(1.2)'],[650,'opacity:0;transform:scale(1.3)'],['100%','opacity:0']],'ease-out');
+S.flash(330,.35,150,100,60);
+S.dust(4,X-10,430,-1);
+var tr=S.div('left:'+(X-34)+'px;bottom:13px;width:30px;height:2px;background:linear-gradient(90deg,transparent,rgba(196,181,253,.8));z-index:2;opacity:0');
+tr.style.animation=S.K('tr',[[0,'opacity:0'],[430,'opacity:0;transform:scaleX(.2)'],[580,'opacity:1;transform:scaleX(1)'],[900,'opacity:0;transform:scaleX(1)'],['100%','opacity:0']]);
+S.shake([[0,'transform:none'],[330,'transform:none'],[360,'transform:translate(-6px,2px)'],[400,'transform:translate(5px,-2px)'],[450,'transform:translate(-3px,1px)'],[500,'transform:none'],['100%','transform:none']]);
+S.done();
+</script></body></html>

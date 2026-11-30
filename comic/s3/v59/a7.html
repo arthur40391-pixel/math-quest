@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f3eefe;font-family:sans-serif}
+.st{position:relative;width:360px;height:200px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#543868,#1a1228);margin:10px}
+.st img{position:absolute;bottom:14px;opacity:0}
+.lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
+.i{position:absolute;display:block;pointer-events:none}
+</style></head><body>
+<div class="st" id="r7"><div class="lb">7 牌位晉級</div></div>
+<script>
+/* 7 牌位晉級 4.0s，加細節版：呼吸待機→光柱斜照、星塵落下、抬頭遮光（呼吸）→伸手、徽章拖光尾旋轉落下→接住瞬間光爆＋回彈→捧在胸前呼吸、徽章脈動放光、光環擴散、文字依序出現 */
+var T=4000,W=document.getElementById('r7'),css='';
+function img(src,st){var e=document.createElement('img');e.src=src;e.style.cssText=st;W.appendChild(e);return e;}
+function div(st){var e=document.createElement('i');e.className='i';e.style.cssText=st;W.appendChild(e);return e;}
+function kf(name,body){css+='@keyframes '+name+'{'+body+'}';}
+function seq(prefix,frames,t0,t1,left,h,step){ /* 在 t0～t1（%）之間依序循環播放呼吸影格 */
+  var n=frames.length,per=step||4,slots=[];for(var t=t0;t<t1;t+=per)slots.push(t);
+  frames.forEach(function(f,k){var b='0%{opacity:0}';slots.forEach(function(s,j){var ping=(j%(2*n-2));var idx=ping<n?ping:2*n-2-ping;if(idx===k){var e=(s+per>=t1)?t1:s+per;b+=s+'%{opacity:1}'+(e>=100?'100%{opacity:1}':e+'%{opacity:0}');}});if(b.indexOf('100%{opacity:1}')<0&&t1<100)b+='100%{opacity:0}';
+    kf(prefix+k,b);img(f,'left:'+left+'px;height:'+h+'px;animation:'+prefix+k+' 4s steps(1,end) infinite');});
+}
+var I=[0,1,2,3,4,5,6];
+// 背景：光柱（兩層）、光柱裡的星塵
+var beam=div('left:190px;top:-60px;width:110px;height:320px;background:linear-gradient(90deg,transparent,rgba(253,230,138,.5),transparent);transform:rotate(22deg);transform-origin:50% 0;filter:blur(4px);opacity:0;animation:bm 4s infinite');
+var beam2=div('left:215px;top:-60px;width:40px;height:320px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(22deg);transform-origin:50% 0;filter:blur(2px);opacity:0;animation:bm2 4s infinite');
+kf('bm','0%,8%{opacity:0}18%,60%{opacity:1}85%,100%{opacity:0}');kf('bm2','0%,10%{opacity:0}20%{opacity:1}40%{opacity:.5}55%{opacity:1}80%,100%{opacity:0}');
+for(var k=0;k<18;k++){var x=230+Math.random()*80,dl=(Math.random()*1.6).toFixed(2);div('left:'+x+'px;top:-6px;width:3px;height:3px;border-radius:50%;background:#fff7c2;box-shadow:0 0 6px #fde68a;opacity:0;animation:dust 4s linear infinite;animation-delay:'+dl+'s;--x:'+(-40-Math.random()*50)+'px');}
+kf('dust','0%,8%{opacity:0;transform:translate(0,0)}14%{opacity:1}50%{opacity:.8}62%,100%{opacity:0;transform:translate(var(--x),170px)}');
+// 人物：呼吸待機 0～10%、抬頭（呼吸）10～38%、伸手 38～56%、捧著（呼吸）56～97%
+seq('a',I.map(function(i){return 'idle_'+i+'.webp';}),0,10,120,170,2.5);
+seq('l',I.map(function(i){return 'look_'+i+'.webp';}),10,38,112,170,3);
+img('rank_reach.webp','left:104px;height:170px;transform-origin:50% 100%;animation:rc 4s infinite');
+kf('rc','0%,37.9%{opacity:0;transform:none}38%{opacity:1;transform:translateY(2px)}44%{transform:translateY(-4px)}52%{transform:translateY(-3px)}55.9%{opacity:1;transform:none}56%,100%{opacity:0}');
+seq('h',I.map(function(i){return 'hold_'+i+'.webp';}),56,100,108,170,4);
+// 徽章：拖光尾旋轉落下（三個殘影）→接住
+['.18','.35','.6','1'].forEach(function(o,j){img('../v51/badge/b2m.webp','top:0;left:0;bottom:auto;height:56px;z-index:4;opacity:0;animation:bd 4s infinite;animation-delay:'+(-.04*(3-j))+'s;--o:'+o+';filter:'+(j<3?'blur(1px) brightness(1.6)':'none'));});
+kf('bd','0%,20%{opacity:0;transform:translate(300px,4px) rotate(0) scale(.6)}24%{opacity:var(--o)}32%{transform:translate(268px,6px) rotate(200deg) scale(.8)}48%{opacity:var(--o);transform:translate(226px,22px) rotate(380deg) scale(.9);animation-timing-function:cubic-bezier(.2,.8,.3,1)}56%{opacity:var(--o);transform:translate(164px,52px) rotate(540deg) scale(.9)}60%{transform:translate(164px,52px) rotate(540deg) scale(1.2)}64%,100%{opacity:var(--o);transform:translate(164px,52px) rotate(540deg) scale(1)}');
+// 接住瞬間光爆、光環擴散、徽章脈動
+div('left:150px;top:36px;width:90px;height:90px;border-radius:50%;background:radial-gradient(rgba(255,250,220,.95),rgba(253,230,138,.5) 40%,transparent 68%);z-index:3;opacity:0;animation:gl 4s infinite');
+kf('gl','0%,55%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.5)}66%{opacity:.6;transform:scale(1)}72%{opacity:.85;transform:scale(1.1)}80%{opacity:.55;transform:scale(1)}88%{opacity:.85;transform:scale(1.1)}96%,100%{opacity:.6}');
+[0,1,2].forEach(function(j){div('left:188px;top:74px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(253,230,138,.9);z-index:3;opacity:0;animation:ring 4s infinite;animation-delay:'+(j*.35)+'s');});
+kf('ring','0%,57%{opacity:0;transform:scale(1)}59%{opacity:1}75%,100%{opacity:0;transform:scale(9)}');
+for(var k=0;k<20;k++){var a=Math.random()*Math.PI*2,r=40+Math.random()*80;div('left:193px;top:80px;width:4px;height:4px;border-radius:50%;background:#fde68a;box-shadow:0 0 6px #fde68a;z-index:5;opacity:0;animation:sp 4s ease-out infinite;animation-delay:'+(Math.random()*.15).toFixed(2)+'s;--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px');}
+kf('sp','0%,57%{opacity:0;transform:translate(0,0)}60%{opacity:1}82%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}');
+div('left:0;top:0;right:0;bottom:0;z-index:7;mix-blend-mode:screen;background:radial-gradient(circle at 192px 80px,#fff,rgba(255,240,200,.6) 30%,transparent 70%);opacity:0;animation:cf 4s infinite');kf('cf','0%,55.9%{opacity:0}56%{opacity:.5}59%,100%{opacity:0}');
+// 文字依序：「晉級！」→「流光」
+var t1=div('right:16px;top:12px;font-size:20px;font-weight:900;color:#fde68a;text-shadow:0 0 8px #a855f7,0 2px 0 #4c1d95;z-index:8;opacity:0;animation:t1 4s infinite');t1.textContent='晉級！';
+var t2=div('right:16px;top:40px;font-size:30px;font-weight:900;color:transparent;background:linear-gradient(100deg,#fff 40%,#fde68a 48%,#fffbe6 50%,#fde68a 52%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px #60a5fa) drop-shadow(0 0 8px #a855f7) drop-shadow(0 2px 0 #1e3a8a);z-index:8;opacity:0;animation:t2 4s infinite,t2s 4s infinite');t2.textContent='流光';
+kf('t1','0%,60%{opacity:0;transform:translateY(8px)}66%,100%{opacity:1;transform:none}');kf('t2','0%,66%{opacity:0;transform:scale(1.8)}72%{opacity:1;transform:scale(.95)}75%,100%{opacity:1;transform:none}');kf('t2s','0%,76%{background-position:120% 0}90%,100%{background-position:-20% 0}');
+// 接住時輕微下壓震動
+kf('shk','0%,56%,64%,100%{transform:none}58%{transform:translateY(3px)}61%{transform:translateY(-1px)}');W.style.animation='shk 4s infinite';
+var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+</script>
+<script src="scale.js"></script>
+</body></html>
