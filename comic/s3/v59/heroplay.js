@@ -60,14 +60,17 @@
   function anims(){return document.getAnimations?document.getAnimations():[];}
   function main(a){var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return Math.abs((+t.duration||0)-D)<5;}
   function seek(ms,run){anims().forEach(function(a){if(!main(a)){a.play();return;}a.currentTime=ms;if(run)a.play();else a.pause();});}
-  function post(o){try{parent.postMessage(o,'*');}catch(e){}}
+  /* 只回給開這頁的 App：帶回一次性代碼 t，指定父頁 origin（拿不到才用 '*'，內容沒有個資） */
+  var TO=/^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(Q.o||'')?Q.o:'*';
+  function post(o){o.t=Q.t||'';try{parent.postMessage(o,TO);}catch(e){}}
   function play(){
     fitStage();clearTimeout(timer);seek(0,true);
     if(Q.loop==='1')return;
     timer=setTimeout(function(){seek(D-20,false);post({ev:'end',id:ID});},D-20);
   }
   window.addEventListener('message',function(e){
-    var d=e.data||{};if(d.cmd==='play')play();else if(d.cmd==='stop'){clearTimeout(timer);seek(0,false);}
+    var d=e.data||{};if(e.source!==parent||!Q.t||d.t!==Q.t)return;
+    if(d.cmd==='play')play();else if(d.cmd==='stop'){clearTimeout(timer);seek(0,false);}
   });
   function ready(){if(Q.loop==='1')play();else seek(0,false);post({ev:'ready',id:ID});}
   if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
