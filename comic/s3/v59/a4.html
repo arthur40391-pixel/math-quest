@@ -12,7 +12,7 @@ var S=stage('w4',1800),X=112;
 var red=S.div('inset:0;background:radial-gradient(circle,transparent 40%,rgba(220,38,38,.55));z-index:7;opacity:0');
 red.style.animation=S.K('red',[[0,'opacity:0'],[330,'opacity:0'],[380,'opacity:1'],[500,'opacity:.4'],[600,'opacity:.9'],[750,'opacity:0'],['100%','opacity:0']]);
 var m=S.img('../v46/m01_attack.webp','left:214px;height:150px;opacity:1;transform-origin:50% 100%');
-m.style.animation=S.K('m',[[0,'transform:none'],[250,'transform:translateX(12px) rotate(4deg)'],[330,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[430,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[700,'transform:none'],['100%','transform:none']],'ease-in');
+m.style.animation=S.K('m',[[0,'transform:none'],[250,'transform:translateX(-4px) rotate(3deg)'],[330,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[430,'transform:translateX(-50px) rotate(-4deg) scale(1.05)'],[700,'transform:none'],['100%','transform:none']],'ease-in');
 // 勇者
 S.pose('../v46/hero_idle.webp',X,S.vis(0,330)+','+S.K('a',[[0,'transform:none'],[150,'transform:none'],[330,'transform:scale(1,.98)'],['100%','transform:scale(1,.98)']]));
 S.pose('../v46/hero_hurt.webp',X,S.vis(330,900)+','+S.K('b',[[0,'transform:translateX(0)'],[430,'transform:translateX(0)'],[580,'transform:translateX(-24px)'],[700,'transform:translateX(-20px)'],['100%','transform:translateX(-20px)']],'ease-out'));

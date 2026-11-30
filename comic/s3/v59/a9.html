@@ -26,9 +26,9 @@ S.dust(4,X-14,500);
 S.burst(5,X+40,180,520,800,10,24,'width:3px;height:3px;background:#fde68a;box-shadow:0 0 4px #fde68a');
 // 星光飛到劍柄、劍身由下往上亮
 var star=S.div('left:330px;top:10px;width:12px;height:12px;z-index:6;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);box-shadow:0 0 10px #fde68a;opacity:0');
-star.style.animation=S.K('star',[[0,'opacity:0;transform:translate(0,0)'],[1500,'opacity:0;transform:translate(0,0) scale(1)'],[1550,'opacity:1'],[1800,'opacity:1;transform:translate('+(X+38-330)+'px,98px) scale(1.4) rotate(180deg)'],[1900,'opacity:0;transform:translate('+(X+38-330)+'px,98px) scale(2.2) rotate(220deg)'],['100%','opacity:0']],'ease-in');
-var sw=S.div('left:'+(X+40)+'px;bottom:14px;width:6px;height:80px;border-radius:3px;background:linear-gradient(0deg,#fff,#fde68a 50%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;transform-origin:50% 100%;z-index:5;opacity:0');
-sw.style.animation=S.K('sw',[[0,'opacity:0;transform:scaleY(0)'],[1800,'opacity:0;transform:scaleY(0)'],[1820,'opacity:.9;transform:scaleY(.1)'],[2100,'opacity:.9;transform:scaleY(1)'],[2300,'opacity:0;transform:scaleY(1)'],['100%','opacity:0']],'ease-out');
+star.style.animation=S.K('star',[[0,'opacity:0;transform:translate(0,0)'],[1500,'opacity:0;transform:translate(0,0) scale(1)'],[1550,'opacity:1'],[1800,'opacity:1;transform:translate('+(X+38-330)+'px,84px) scale(1.4) rotate(180deg)'],[1900,'opacity:0;transform:translate('+(X+38-330)+'px,84px) scale(2.2) rotate(220deg)'],['100%','opacity:0']],'ease-in');
+var sw=S.div('left:'+(X+36)+'px;bottom:14px;width:6px;height:80px;border-radius:3px;background:linear-gradient(0deg,#fff,#fde68a 50%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;transform-origin:50% 100%;z-index:5;opacity:0');
+sw.style.animation=S.K('sw',[[0,'opacity:0;transform:scaleY(0)'],[1800,'opacity:0;transform:scaleY(0)'],[1820,'opacity:.9;transform:scaleY(.1)'],[2080,'opacity:.9;transform:scaleY(1)'],[2199,'opacity:0;transform:scaleY(1)'],['100%','opacity:0']],'ease-out');
 S.text('再來一次！','right:18px;top:40px;font-size:26px',2400,null,'translateY(10px)');
 S.shake([[0,'transform:none'],[500,'transform:none'],[530,'transform:translate(0,3px)'],[570,'transform:translate(0,-1px)'],[610,'transform:none'],['100%','transform:none']]);
 S.done();

@@ -10,9 +10,9 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 /* 2 答對斬擊 1.9 秒：待機→預備（後退下壓、停住）→揮劍中間格→斬下＋打擊停頓→怪獸受擊後退→收刀四格→定格呼吸 */
 var S=stage('ok',1900),X=112;
 var mi=S.img('../v46/m01_idle.webp','left:236px;height:150px;opacity:1;transform-origin:50% 100%');
-mi.style.animation=S.K('mi',[[0,'opacity:1;transform:none;filter:none'],[649,'opacity:1;transform:none;filter:none'],[650,'opacity:1;transform:none;filter:brightness(3) saturate(0)'],[769,'opacity:0'],[1100,'opacity:0;transform:none'],[1101,'opacity:1;transform:translateX(12px);filter:none'],[1400,'opacity:1;transform:none;filter:none'],['100%','opacity:1;transform:none;filter:none']]);
+mi.style.animation=S.K('mi',[[0,'opacity:1;transform:none;filter:none'],[649,'opacity:1;transform:none;filter:none'],[650,'opacity:1;transform:none;filter:brightness(3) saturate(0)'],[768,'opacity:1;transform:none;filter:brightness(3) saturate(0)'],[769,'opacity:0'],[1100,'opacity:0;transform:none'],[1101,'opacity:1;transform:translateX(12px);filter:none'],[1400,'opacity:1;transform:none;filter:none'],['100%','opacity:1;transform:none;filter:none']]);
 var mh=S.img('../v46/m01_hurt.webp','left:232px;height:150px;transform-origin:50% 100%');
-mh.style.animation=S.vis(770,1101)+','+S.K('mhm',[[0,'transform:none'],[770,'transform:translateX(4px)'],[900,'transform:translateX(16px) rotate(4deg)'],[1100,'transform:translateX(12px)'],['100%','transform:translateX(12px)']],'ease-out');
+mh.style.animation=S.vis(770,1101)+','+S.K('mhm',[[0,'transform:none'],[770,'transform:translateX(4px)'],[900,'transform:translateX(8px) rotate(4deg)'],[1100,'transform:translateX(12px)'],['100%','transform:translateX(12px)']],'ease-out');
 // 勇者
 S.pose('../v46/hero_idle.webp',X,S.vis(0,250));
 S.pose('slash_windup.webp',X,S.vis(250,600)+','+S.K('wu',[[0,'transform:translateX(6px)'],[250,'transform:translateX(6px) scale(1,1)'],[450,'transform:translateX(0) scale(1.03,.96)'],['100%','transform:translateX(0) scale(1.03,.96)']],'ease-in'));
@@ -26,7 +26,7 @@ S.breathe('../v46/ult_s4.webp',X+12,1600);
 var tw=S.div('left:'+(X+12)+'px;top:92px;width:14px;height:14px;z-index:6;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0');
 tw.style.animation=S.K('tw',[[0,'opacity:0;transform:scale(0)'],[1600,'opacity:0;transform:scale(0)'],[1680,'opacity:1;transform:scale(1.4) rotate(45deg)'],[1800,'opacity:0;transform:scale(0) rotate(90deg)'],['100%','opacity:0']],'ease-out');
 // 劍氣三層：光暈、主體、白芯；100ms 展開、停 120ms（打擊停頓）、再淡出
-var slc='left:214px;bottom:24px;height:150px;z-index:5;';
+var slc='left:204px;bottom:24px;height:150px;z-index:5;';
 var sg=S.img('../v46/fx_slash.webp',slc+'filter:blur(4px) brightness(1.6);mix-blend-mode:screen');
 var sm=S.img('../v46/fx_slash.webp',slc);
 var kfs=[[0,'opacity:0;transform:rotate(-10deg) scale(.6)'],[600,'opacity:0;transform:rotate(-10deg) scale(.6)'],[650,'opacity:1;transform:rotate(-10deg) scale(1)'],[770,'opacity:1;transform:rotate(-10deg) scale(1)'],[1000,'opacity:0;transform:rotate(-10deg) scale(1.05)'],['100%','opacity:0']];

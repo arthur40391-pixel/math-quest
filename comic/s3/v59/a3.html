@@ -10,7 +10,7 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 /* 3 連擊 2.3 秒：預備→第 1 擊（輕）→第 2 擊（輕）→蹲低蓄力→第 3 擊（重，白閃＋長停頓）→護身收勢呼吸。每一步往前滑，怪獸一次比一次退得多 */
 var S=stage('c3',2300),X=96;
 // 怪獸：每擊換受傷圖、白色剪影停格，後退 10→16→36，第 3 擊後回彈
-var MV=[[0,'transform:none'],[200,'transform:none'],[300,'transform:translateX(8px)'],[450,'transform:translateX(8px)'],[560,'transform:translateX(18px)'],[850,'transform:translateX(18px)'],[1100,'transform:translateX(36px) rotate(4deg)'],[1500,'transform:translateX(36px)'],[1800,'transform:translateX(4px)'],['100%','transform:translateX(4px)']];
+var MV=[[0,'transform:none'],[200,'transform:none'],[300,'transform:translateX(8px)'],[450,'transform:translateX(8px)'],[560,'transform:translateX(18px)'],[850,'transform:translateX(18px)'],[1100,'transform:translateX(24px) rotate(4deg)'],[1500,'transform:translateX(24px)'],[1800,'transform:translateX(4px)'],['100%','transform:translateX(4px)']];
 var mi=S.img('../v46/m01_idle.webp','left:218px;height:150px;transform-origin:50% 100%');
 mi.style.animation=S.K('miv',[[0,'opacity:1'],[200,'opacity:0'],[320,'opacity:1'],[450,'opacity:0'],[580,'opacity:1'],[850,'opacity:0'],[1500,'opacity:1']],'steps(1,end)')+','+S.K('mim',MV,'ease-out');
 var mh=S.img('../v46/m01_hurt.webp','left:214px;height:150px;transform-origin:50% 100%');
@@ -35,7 +35,7 @@ function slash(t,hold,rot,sc,left,bottom,h,core){
 }
 slash(200,50,-10,.8,200,40,130);
 slash(450,60,170,.8,200,50,120);
-slash(850,120,-25,1.15,196,20,160,1);
+slash(850,120,-25,1,190,24,150,1);
 var core=S.div('left:262px;top:24px;width:5px;height:160px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff,0 0 20px #fde68a;z-index:6;opacity:0');
 core.style.animation=S.K('core',[[0,'opacity:0;transform:rotate(28deg) scaleX(2)'],[849,'opacity:0;transform:rotate(28deg) scaleX(2)'],[850,'opacity:1;transform:rotate(28deg) scaleX(2)'],[970,'opacity:1;transform:rotate(28deg) scaleX(1.4)'],[1150,'opacity:0;transform:rotate(28deg) scaleX(.3)'],['100%','opacity:0']]);
 S.flash(850,.6,288,96,120);
@@ -44,7 +44,7 @@ S.dust(3,X+20,250,1);S.dust(3,X+40,600,1);S.dust(4,X+50,850,1);
 // 擊數：怪獸頭上逐擊跳出 1、2、3，第 3 擊停頓後出大字
 [[200,'1'],[450,'2'],[850,'3']].forEach(function(c,i){var d=S.div('left:'+(282+i*8)+'px;top:20px;z-index:8;font-weight:900;font-size:'+(18+i*4)+'px;color:#fff;text-shadow:0 0 6px #a855f7,0 2px 0 #4c1d95;opacity:0');d.textContent=c[1];
   d.style.animation=S.K('n'+i,[[0,'opacity:0;transform:translateY(0) scale(1.4)'],[c[0],'opacity:0;transform:translateY(0) scale(1.4)'],[c[0]+40,'opacity:1;transform:translateY(-8px) scale(1.2)'],[c[0]+200,'opacity:1;transform:translateY(-16px) scale(1)'],[c[0]+380,'opacity:0;transform:translateY(-20px) scale(1)'],['100%','opacity:0']],'ease-out');});
-S.text('連擊 ×3！','right:10px;top:6px;font-size:20px',1000);
+S.text('連擊 ×3！','right:10px;top:6px;font-size:20px',1180);
 S.shake([[0,'transform:none'],[250,'transform:none'],[280,'transform:translate(2px,0)'],[320,'transform:none'],[510,'transform:none'],[540,'transform:translate(3px,1px)'],[580,'transform:translate(-2px,0)'],[620,'transform:none'],[970,'transform:none'],[1000,'transform:translate(6px,2px)'],[1040,'transform:translate(-5px,-1px)'],[1080,'transform:translate(3px,1px)'],[1120,'transform:translate(-1px,0)'],[1160,'transform:none'],['100%','transform:none']]);
 S.done();
 </script></body></html>
