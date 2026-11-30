@@ -2,7 +2,7 @@
    - ?app=1：隱藏標題、去邊框、舞台縮放成視窗寬，停在第 0 格等指令。
    - ?m=NN：把 m01 怪獸換成 mNN（寬的怪獸自動縮到框內、右側對齊）。
    - ?loop=1：載入後直接循環（待機用）。
-   - 父頁 postMessage({cmd:'play'}) 從頭播一次，播完停在最後一格並回傳 {ev:'end',id:...}；{cmd:'stop'} 回到第 0 格。
+   - 協定 v1（另需 &t=一次性代碼&o=父頁origin）：父頁送 {v:1,cmd:'play',t} 從頭播一次，播完停在最後一格並回傳 {v:1,ev:'end',id,t}；{v:1,cmd:'stop',t} 回到第 0 格。
    ES5，不用反引號。 */
 (function(){
   var Q={},qs=location.search.replace(/^\?/,'').split('&');
