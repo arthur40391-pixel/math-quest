@@ -8,6 +8,7 @@
   var Q={},qs=location.search.replace(/^\?/,'').split('&');
   qs.forEach(function(p){var a=p.split('=');if(a[0])Q[a[0]]=decodeURIComponent(a[1]||'');});
   var ID=(location.pathname.match(/(a[1-9])\.html/)||[])[1]||'';
+  /* 每段總長（毫秒），必須和各 aN.html 的 stage(id,D) 或 CSS 動畫秒數一致；用來分辨主動畫（呼吸等循環的週期都不同） */
   var DUR={a1:8400,a2:1900,a3:2300,a4:1800,a5:2800,a6:3000,a7:4000,a8:3600,a9:3200};
   var D=DUR[ID]||2000,mk=/^(0[2-9]|1[0-3])$/.test(Q.m||'')?Q.m:'';
   var st=document.querySelector('.st'),timer=null;
@@ -17,10 +18,10 @@
      3. TUNE 是個別微調：dx 往右移幾 px（負數往左）、h 高度倍率。 */
   var PAD={ /* 每張圖四邊透明留白（原圖 px）：左,上,右,下；順序 idle|hurt|attack|dark|tamed */
     '02':'1,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0','03':'0,0,0,0|0,0,0,0|0,0,0,0|24,36,22,42|25,40,21,42',
-    '04':'0,2,1,0|0,0,0,0|0,0,0,0|27,26,27,25|28,24,27,25','05':'1,0,1,0|0,0,0,0|4,2,4,17|37,24,34,25|38,22,37,25',
+    '04':'0,2,1,0|0,0,0,0|0,0,0,0|27,26,27,25|28,24,27,25','05':'33,22,35,24|35,24,38,24|4,2,4,17|37,23,40,24|37,23,40,24',
     '06':'0,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0|0,0,0,0','07':'0,0,0,0|0,0,0,0|0,0,0,0|25,36,21,36|24,41,24,41',
     '08':'0,0,0,0|0,0,0,0|0,0,0,0|30,25,24,25|30,22,27,25','09':'0,0,0,0|44,22,33,25|6,27,6,26|0,0,0,0|0,0,0,0',
-    '10':'0,0,0,0|0,0,0,0|0,0,0,0|23,24,22,27|22,27,25,27','11':'0,0,0,0|0,0,0,0|0,0,0,0|26,37,22,35|25,33,22,40',
+    '10':'0,0,0,0|5,2,5,5|0,0,0,0|23,24,22,27|22,27,25,27','11':'0,0,0,0|0,0,0,0|0,0,0,0|26,37,22,35|25,33,22,40',
     '12':'0,0,0,0|1,0,0,0|1,1,0,0|0,0,0,0|0,0,0,0','13':'0,0,0,0|64,13,34,25|7,17,35,22|0,0,0,0|0,0,0,0'};
   /* 個別微調：flip＝這些姿勢左右翻面（原圖朝右的；圖上有字或符號的不翻，要重畫） */
   var TUNE={};
@@ -61,15 +62,16 @@
   function main(a){var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return Math.abs((+t.duration||0)-D)<5;}
   function seek(ms,run){anims().forEach(function(a){if(!main(a)){a.play();return;}a.currentTime=ms;if(run)a.play();else a.pause();});}
   /* 只回給開這頁的 App：帶回一次性代碼 t，指定父頁 origin（拿不到才用 '*'，內容沒有個資） */
-  var TO=/^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(Q.o||'')?Q.o:'*';
-  function post(o){o.t=Q.t||'';try{parent.postMessage(o,TO);}catch(e){}}
+  var TO=/^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(Q.o||'')?Q.o:'',OK=!!(TO&&Q.t&&parent!==window);
+  /* origin 或代碼不合就不開訊息協定（App 收不到 ready，自動改走原本動畫） */
+  function post(o){if(!OK)return;o.t=Q.t;try{parent.postMessage(o,TO);}catch(e){}}
   function play(){
     fitStage();clearTimeout(timer);seek(0,true);
     if(Q.loop==='1')return;
     timer=setTimeout(function(){seek(D-20,false);post({ev:'end',id:ID});},D-20);
   }
   window.addEventListener('message',function(e){
-    var d=e.data||{};if(e.source!==parent||!Q.t||d.t!==Q.t)return;
+    var d=e.data;if(!OK||e.origin!==TO||e.source!==parent||!d||typeof d!=='object'||d.t!==Q.t)return;
     if(d.cmd==='play')play();else if(d.cmd==='stop'){clearTimeout(timer);seek(0,false);}
   });
   function ready(){if(Q.loop==='1')play();else seek(0,false);post({ev:'ready',id:ID});}
