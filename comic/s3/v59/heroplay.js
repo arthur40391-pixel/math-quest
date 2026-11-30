@@ -50,8 +50,12 @@
   document.head.appendChild(css);
   /* 縮放：整個 200 高的舞台都放進來、上方再留 8px（12/1 老師：怪獸頭不可被切），寬度不夠時兩側延伸；視窗比舞台寬時，把舞台和全幅特效（紅光、白閃）往兩側延伸，不留邊條 */
   var IN0=st&&st.querySelector('.in'),FULL=null;
+  /* ?crop=x,y,w,h（舞台座標）：只放大這一塊填滿視窗（v60 登入頁、首頁頭像用）；?bg=0：舞台底色透明 */
+  var CROP=(Q.crop||'').split(',').map(Number);if(CROP.length!==4||CROP.some(function(n){return isNaN(n);})||!(CROP[2]>0&&CROP[3]>0))CROP=null;
+  if(Q.bg==='0'){var cb=document.createElement('style');cb.textContent='.st{background:transparent!important;box-shadow:none!important}.cape{display:none!important}';document.head.appendChild(cb);}
   function fitStage(){
     if(!st)return;var w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;
+    if(CROP){var kc=Math.max(w/CROP[2],h/CROP[3]);st.style.position='absolute';st.style.left=((w-CROP[2]*kc)/2-CROP[0]*kc).toFixed(1)+'px';st.style.top=((h-CROP[3]*kc)/2-CROP[1]*kc).toFixed(1)+'px';st.style.transform='scale('+kc+')';return;}
     var k=Math.min(w/360,h/208),W2=Math.max(360,w/k),off=(W2-360)/2;
     if(IN0){
       if(!FULL){FULL=[];Array.prototype.forEach.call(IN0.children,function(c){if(c.style.inset==='0px'||/inset:\s*0/.test(c.getAttribute('style')||''))FULL.push(c);});}
