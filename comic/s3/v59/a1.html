@@ -5,7 +5,7 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 .lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
 /* 登入待機 4 秒循環：呼吸＋閉眼＋劍光 */
 /* v62（12/1 老師回報閃爍）：呼吸改成一張無損連續圖（11 格，每格左右各留 2px 透明），同一個元素來回播放，不再七張圖輪流換、也不再疊有誤的眨眼圖 */
-.idle .sp{position:absolute;left:114.67px;bottom:14px;width:87.03px;height:170px;background:url(idle_br.webp) 0 0/1100% 100% no-repeat;animation:sp 2.1s steps(11,jump-none) infinite alternate;z-index:1}
+.idle .sp{position:absolute;left:114.67px;bottom:14px;width:87.03px;height:170px;background:url(idle_br.webp?v=1202b) 0 0/1100% 100% no-repeat;animation:sp 2.1s steps(10) infinite alternate;animation:sp 2.1s steps(11,jump-none) infinite alternate;z-index:1}
 @keyframes sp{from{background-position:0 0}to{background-position:100% 0}}
 .idle .gl{position:absolute;left:143px;top:96px;width:9px;height:28px;border-radius:5px;background:linear-gradient(transparent,#fde68a 30%,#fff 50%,#fde68a 70%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;opacity:0;filter:blur(.5px);animation:gl 8.4s ease-in-out infinite;z-index:3}
 .idle .tw{position:absolute;left:139px;top:154px;width:16px;height:16px;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;z-index:3;animation:tw 8.4s ease-out infinite}
