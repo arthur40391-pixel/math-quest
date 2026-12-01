@@ -4,26 +4,13 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 .st img{position:absolute;bottom:14px;opacity:0}
 .lb{position:absolute;left:10px;top:8px;color:#fde68a;font-weight:800;font-size:14px;z-index:9}
 /* 登入待機 4 秒循環：呼吸＋閉眼＋劍光 */
-@keyframes b0{0.00%{opacity:1} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:1}}
-.idle .b0{left:116px;height:170px;animation:b0 4.2s steps(1) infinite}
-@keyframes b1{0.00%{opacity:0} 8.33%{opacity:1} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:1} 100%{opacity:0}}
-.idle .b1{left:116px;height:170px;animation:b1 4.2s steps(1) infinite}
-@keyframes b2{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:1} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:1} 91.67%{opacity:0} 100%{opacity:0}}
-.idle .b2{left:116px;height:170px;animation:b2 4.2s steps(1) infinite}
-@keyframes b3{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:1} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:1} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
-.idle .b3{left:116px;height:170px;animation:b3 4.2s steps(1) infinite}
-@keyframes b4{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:1} 41.67%{opacity:0} 50.00%{opacity:0} 58.33%{opacity:0} 66.67%{opacity:1} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
-.idle .b4{left:116px;height:170px;animation:b4 4.2s steps(1) infinite}
-@keyframes b5{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:1} 50.00%{opacity:0} 58.33%{opacity:1} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
-.idle .b5{left:116px;height:170px;animation:b5 4.2s steps(1) infinite}
-@keyframes b6{0.00%{opacity:0} 8.33%{opacity:0} 16.67%{opacity:0} 25.00%{opacity:0} 33.33%{opacity:0} 41.67%{opacity:0} 50.00%{opacity:1} 58.33%{opacity:0} 66.67%{opacity:0} 75.00%{opacity:0} 83.33%{opacity:0} 91.67%{opacity:0} 100%{opacity:0}}
-.idle .b6{left:116px;height:170px;animation:b6 4.2s steps(1) infinite}
-/* idle_1_blink 有誤：原本睜開的眼睛還在，閉眼線畫在眼睛下方（像臉頰污痕）。重畫前先不顯示 */
-.idle .bk{left:116px;height:170px;z-index:2;animation:bl 8.4s steps(1) infinite}
+/* v62（12/1 老師回報閃爍）：呼吸改成一張無損連續圖（11 格，每格左右各留 2px 透明），同一個元素來回播放，不再七張圖輪流換、也不再疊有誤的眨眼圖 */
+.idle .sp{position:absolute;left:114.67px;bottom:14px;width:87.03px;height:170px;background:url(idle_br.webp) 0 0/1100% 100% no-repeat;animation:sp 2.1s steps(11,jump-none) infinite alternate;z-index:1}
+@keyframes sp{from{background-position:0 0}to{background-position:100% 0}}
 .idle .gl{position:absolute;left:143px;top:96px;width:9px;height:28px;border-radius:5px;background:linear-gradient(transparent,#fde68a 30%,#fff 50%,#fde68a 70%,transparent);box-shadow:0 0 10px #fde68a;mix-blend-mode:screen;opacity:0;filter:blur(.5px);animation:gl 8.4s ease-in-out infinite;z-index:3}
 .idle .tw{position:absolute;left:139px;top:154px;width:16px;height:16px;background:radial-gradient(#fff,#fde68a 40%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;z-index:3;animation:tw 8.4s ease-out infinite}
 @keyframes tw{0%,30%{opacity:0;transform:scale(0)}32%{opacity:1;transform:scale(1.2) rotate(45deg)}35%,100%{opacity:0;transform:scale(0) rotate(90deg)}}
-.idle .sh{position:absolute;left:118px;bottom:8px;width:110px;height:12px;border-radius:50%;background:rgba(0,0,0,.35);animation:shd 4.2s ease-in-out infinite}
+.idle .sh{position:absolute;left:118px;bottom:8px;width:80px;height:12px;border-radius:50%;background:rgba(0,0,0,.35);animation:shd 4.2s ease-in-out infinite}
 @keyframes shd{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.97)}}
 .idle .du{position:absolute;bottom:16px;width:3px;height:3px;border-radius:50%;opacity:0;animation:du 4s ease-out infinite}
 @keyframes du{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-60px) translateX(var(--x))}}
@@ -33,6 +20,6 @@ body{margin:0;background:#f3eefe;font-family:sans-serif}
 @keyframes gl{0%,22%{opacity:0;transform:translateY(0)}24%{opacity:.95}31%{opacity:.95;transform:translateY(58px)}33%,100%{opacity:0;transform:translateY(62px)}}
 @keyframes au{0%,100%{opacity:.5}50%{opacity:1}}
 </style></head><body>
-<div class="st idle" id="idle"><div class="lb">1 登入待機</div><div class="cape"></div><div class="sh"></div><i class="du" style="left:120px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:-8px;animation-delay:0.0s;animation-duration:3.0s"></i><i class="du" style="left:136px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:-5px;animation-delay:0.6s;animation-duration:4.0s"></i><i class="du" style="left:152px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:-2px;animation-delay:1.2s;animation-duration:5.0s"></i><i class="du" style="left:168px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:1px;animation-delay:1.8s;animation-duration:3.0s"></i><i class="du" style="left:184px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:4px;animation-delay:2.4s;animation-duration:4.0s"></i><i class="du" style="left:200px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:7px;animation-delay:3.0s;animation-duration:5.0s"></i><i class="du" style="left:216px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:10px;animation-delay:3.6s;animation-duration:3.0s"></i><i class="du" style="left:232px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:13px;animation-delay:4.2s;animation-duration:4.0s"></i><img class="b0" src="idle_0.webp"><img class="b1" src="idle_1.webp"><img class="b2" src="idle_2.webp"><img class="b3" src="idle_3.webp"><img class="b4" src="idle_4.webp"><img class="b5" src="idle_5.webp"><img class="b6" src="idle_6.webp"><img class="bk" src="idle_1_blink.webp"><div class="gl"></div><div class="tw"></div></div>
+<div class="st idle" id="idle"><div class="lb">1 登入待機</div><div class="cape"></div><div class="sh"></div><i class="du" style="left:120px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:-8px;animation-delay:0.0s;animation-duration:3.0s"></i><i class="du" style="left:136px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:-5px;animation-delay:0.6s;animation-duration:4.0s"></i><i class="du" style="left:152px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:-2px;animation-delay:1.2s;animation-duration:5.0s"></i><i class="du" style="left:168px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:1px;animation-delay:1.8s;animation-duration:3.0s"></i><i class="du" style="left:184px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:4px;animation-delay:2.4s;animation-duration:4.0s"></i><i class="du" style="left:200px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:7px;animation-delay:3.0s;animation-duration:5.0s"></i><i class="du" style="left:216px;background:#fde68a;box-shadow:0 0 4px #fde68a;--x:10px;animation-delay:3.6s;animation-duration:3.0s"></i><i class="du" style="left:232px;background:#c4b5fd;box-shadow:0 0 4px #c4b5fd;--x:13px;animation-delay:4.2s;animation-duration:4.0s"></i><div class="sp"></div><div class="gl"></div><div class="tw"></div></div>
 <script src="scale.js"></script>
 <script src="heroplay.js"></script></body></html>
