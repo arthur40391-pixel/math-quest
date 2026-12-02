@@ -7,19 +7,14 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(70% 0.17 25); --color-success: oklch(82% 0.13 175);
-  --container: 1200px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --container: 1240px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10;
   /* 夜空靛紫為底，金色取自星律的劍與徽章；全部同一個色相族，不做漸層 */
-  --color-paper: oklch(19% 0.05 285); --color-paper-2: oklch(23% 0.06 285); --color-paper-3: oklch(28% 0.07 285);
-  --color-ink: oklch(95% 0.015 290); --color-ink-2: oklch(88% 0.02 290); --color-muted: oklch(74% 0.04 285);
-  --color-rule: oklch(36% 0.07 285);
-  --color-accent: oklch(83% 0.15 85); --color-accent-deep: oklch(70% 0.14 80); --color-accent-ink: oklch(20% 0.05 285);
-  --color-accent-2: oklch(82% 0.13 175); --color-accent-3: oklch(70% 0.17 25);
-  --color-focus: oklch(83% 0.15 85);
-  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --radius-card: 16px; --radius-input: 12px; --radius-pill: 999px;
-  --tracking-display: 0.01em; --display-weight: 900;
+  --color-paper: oklch(15% 0.05 285); --color-paper-2: oklch(19% 0.06 285); --color-paper-3: oklch(24% 0.07 285); --color-ink: oklch(95% 0.015 290); --color-ink-2: oklch(86% 0.02 290); --color-muted: oklch(73% 0.04 285); --color-rule: oklch(30% 0.07 285); --color-rule-2: oklch(58% 0.09 285); --color-accent: oklch(83% 0.15 85); --color-accent-deep: oklch(72% 0.14 80); --color-accent-ink: oklch(19% 0.05 285); --color-accent-3: oklch(70% 0.17 25); --color-mint: oklch(82% 0.13 175); --color-focus: oklch(83% 0.15 85); --font-display: "Geologica", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Geologica", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --radius-card: 4px; --radius-input: 4px; --radius-pill: 999px; --tick: 10px; --display-weight: 300;
+  --tracking-display: -0.02em;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+
 
