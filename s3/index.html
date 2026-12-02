@@ -38,9 +38,9 @@ a:active { opacity: .8; }
 .intro p { margin: 0 0 var(--space-sm); }
 
 /* plastic bands, one tint each */
-.wrap > section { --t: var(--p-sat); position: relative; margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card);
+.wrap > section { --t: var(--p-sat); color: var(--color-ink-2); background: var(--color-paper-2); position: relative; margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card);
   background: linear-gradient(color-mix(in oklab, var(--glint) 10%, transparent), transparent 14%), color-mix(in oklab, var(--t) 34%, var(--color-paper));
-  box-shadow: inset 0 1.5px 0 color-mix(in oklab, var(--glint) 40%, transparent), inset 0 -24px 36px -28px color-mix(in oklab, var(--t) 60%, var(--color-paper)), var(--shadow-card); }
+  box-shadow: 0 0 0 1px var(--color-rule); box-shadow: inset 0 1.5px 0 color-mix(in oklab, var(--glint) 40%, transparent), inset 0 -24px 36px -28px color-mix(in oklab, var(--t) 60%, var(--color-paper)), var(--shadow-card); }
 .wrap > section:nth-of-type(7n+1) { --t: var(--p-sat); } .wrap > section:nth-of-type(7n+2) { --t: var(--p-sun); } .wrap > section:nth-of-type(7n+3) { --t: var(--p-fri); }
 .wrap > section:nth-of-type(7n+4) { --t: var(--p-thu); } .wrap > section:nth-of-type(7n+5) { --t: var(--p-tue); } .wrap > section:nth-of-type(7n+6) { --t: var(--p-mon); } .wrap > section:nth-of-type(7n+7) { --t: var(--p-wed); }
 h2 { font-size: var(--text-section); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-md); max-width: none; }
@@ -49,7 +49,7 @@ h3 { font-size: var(--text-title); max-width: none; }
 .note { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-sm); max-width: 70ch; }
 
 /* cards sit inside bands as lighter plastic: one level only */
-.duo, .box, .feat, .mon, .boss, .evo figure, .mix div, ol.path li { background: color-mix(in oklab, var(--color-paper) 55%, transparent); border-radius: var(--radius-card); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glint) 14%, transparent), 0 0 0 1px color-mix(in oklab, var(--glint) 8%, transparent); }
+.duo, .box, .feat, .mon, .boss, .evo figure, .mix div, ol.path li { background: var(--color-paper); background: color-mix(in oklab, var(--color-paper) 55%, transparent); border-radius: var(--radius-card); box-shadow: 0 0 0 1px var(--color-rule); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glint) 14%, transparent), 0 0 0 1px color-mix(in oklab, var(--glint) 8%, transparent); }
 .duo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-lg); align-items: center; margin-top: var(--space-md); padding: var(--space-md); }
 .duo img { width: 100%; height: auto; } .duo p { margin: var(--space-2xs) 0; }
 .evo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-md); }
@@ -115,9 +115,43 @@ ol.path b { display: block; font-family: var(--font-display); font-size: var(--t
 .js .wrap > section { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .js .wrap > section.in { opacity: 1; transform: none; }
 
-@media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } .rules, ol.path { grid-template-columns: minmax(0, 1fr); } .evo.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wrap > section { padding: var(--space-lg); } }
+/* effects: all transform and opacity, all driven by the band entering view; no script, no effect */
+.st { display: inline-block; }
+.js .st { opacity: 0; transform: translateY(-14px) rotate(-8deg); transition: opacity var(--dur-short) var(--ease-out) .5s, transform var(--dur-long) var(--ease-spring) .5s; }
+.js .in .st { opacity: 1; transform: rotate(2deg); }
+.mb span, .hb span { transition: opacity var(--dur-long) var(--ease-out); }
+.js .in .mb span:nth-child(-n+3) { opacity: .2; }
+.js .in .mb span:nth-child(1) { transition-delay: .6s; } .js .in .mb span:nth-child(2) { transition-delay: 1s; } .js .in .mb span:nth-child(3) { transition-delay: 1.4s; }
+.js .evo figure { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js .in .evo figure { opacity: 1; transform: none; }
+.js .in .evo figure:nth-child(2) { transition-delay: .12s; } .js .in .evo figure:nth-child(3) { transition-delay: .24s; } .js .in .evo figure:nth-child(4) { transition-delay: .36s; } .js .in .evo figure:nth-child(5) { transition-delay: .48s; } .js .in .evo figure:nth-child(6) { transition-delay: .6s; } .js .in .evo figure:nth-child(7) { transition-delay: .72s; }
+@media (hover: hover) and (pointer: fine) { .js .evo.six figure:hover { transform: translateY(-4px) rotate(-3deg); transition-delay: 0s; } }
+.mon { transition: transform var(--dur-short) var(--ease-out); } @media (hover: hover) and (pointer: fine) { .mon:hover { transform: translateY(-4px); } }
+.ch-img { transition: transform 1.2s var(--ease-out); } @media (hover: hover) and (pointer: fine) { .ch-head:hover .ch-img { transform: scale(1.04); } }
+.static-q { margin: var(--space-md) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-md); }
+.static-q ul { list-style: none; padding: 0; margin: var(--space-xs) 0; display: grid; gap: var(--space-2xs); }
+.static-q summary { cursor: pointer; color: var(--color-accent); }
+.demo.demo-box { display: none; } .demo-ready .demo.demo-box { display: grid; } .demo-ready .static-q { display: none; }.demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl); margin-top: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper); background: color-mix(in oklab, var(--color-paper) 55%, transparent); box-shadow: 0 0 0 1px var(--color-rule); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glint) 14%, transparent); }
+.foe { text-align: center; } .foe img { width: 100%; max-width: 180px; margin-inline: auto; image-rendering: pixelated; } .foe b { display: block; margin-top: var(--space-xs); }
+.hp { display: flex; gap: var(--space-2xs); margin-top: var(--space-sm); } .hp span { flex: 1; height: 10px; border-radius: 3px; background: var(--color-danger); transition: opacity var(--dur-short) var(--ease-out); } .hp.me span { background: var(--color-mint); } .hp span.gone { opacity: .2; }
+.hp-l { display: block; margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-muted); }
+.q { font-size: var(--text-xl); max-width: none; } .q small { display: block; margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; border: 0; }
+.opt, .key { background: var(--color-paper-2); min-height: 52px; padding: var(--space-xs) var(--space-md); border: 0; border-radius: var(--radius-input); background: color-mix(in oklab, var(--glint) 8%, var(--color-paper-2)); color: var(--color-ink); font: 500 var(--text-md)/1.3 var(--font-body); text-align: left; cursor: pointer; box-shadow: 0 0 0 1px var(--color-rule); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glint) 30%, transparent), 0 0 0 1px var(--color-rule), 0 3px 0 var(--color-rule); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .opt:hover, .key:hover { transform: translateY(-1px); } } .opt:active, .key:active { transform: translateY(3px); box-shadow: 0 0 0 1px var(--color-rule); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glint) 30%, transparent), 0 0 0 1px var(--color-rule), 0 0 0 var(--color-rule); }
+.opt:focus-visible, .key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.opt.ok { box-shadow: 0 0 0 2px var(--color-mint), 0 3px 0 var(--color-mint); } .opt.no { box-shadow: 0 0 0 2px var(--color-danger), 0 3px 0 var(--color-danger); }
+.opt:disabled { cursor: default; transform: none; }
+.key { text-align: center; } .key--go { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 0 0 1px var(--color-accent-deep), 0 3px 0 var(--color-accent-deep); }
+.fb { min-height: 3.2em; margin-top: var(--space-md); color: var(--color-ink-2); } .fb b { color: var(--color-mint); } .fb.bad b { color: var(--color-danger); }
+.demo .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-sm); } .result { font-size: var(--text-lg); color: var(--color-ink); font-weight: 500; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* pointer tilt on the hero picture */
+.frame { perspective: 900px; } .frame img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform var(--dur-short) var(--ease-out); }
+@media (max-width: 60rem) { .demo { grid-template-columns: minmax(0, 1fr); } .opts { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .opt, .key, .hp span, .frame img { transition: none; } .opt:hover, .key:hover, .opt:active, .key:active, .mon:hover { transform: none; } }@media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } .rules, ol.path { grid-template-columns: minmax(0, 1fr); } .evo.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wrap > section { padding: var(--space-lg); } }
 @media (max-width: 40rem) { .duo, .boss { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .duo img { max-width: 180px; } .boss img { max-width: 220px; } .evo { grid-template-columns: repeat(4, minmax(0, 1fr)); } .feat.wide { flex-direction: column; } .feat.wide .pic { width: 100%; aspect-ratio: 16 / 10; } .ch-cap p { display: none; } .mix { gap: var(--space-2xs); } }
-@media (prefers-reduced-motion: reduce) { .light i { animation: none; } .js .wrap > section { opacity: 1; transform: none; transition: none; } }</style>
+@media (prefers-reduced-motion: reduce) { .js .st, .js .evo figure { opacity: 1; transform: none; transition: none; } .js .in .mb span:nth-child(-n+3) { opacity: 1; } .mon:hover, .ch-head:hover .ch-img, .js .evo.six figure:hover { transform: none; } .mb span, .hb span, .mon, .ch-img { transition: none; } .light i { animation: none; } .js .wrap > section { opacity: 1; transform: none; transition: none; } }</style>
 </head>
 <body>
 <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -167,7 +201,11 @@ ol.path b { display: block; font-family: var(--font-display); font-size: var(--t
 <tr><td>未滿 60%</td><td>失敗</td><td class="p">0</td></tr><tr><td>60% 以上</td><td>勉強通關 <span class="st">★</span></td><td class="p">+1</td></tr>
 <tr><td>80% 以上</td><td>順利通關 <span class="st">★★</span></td><td class="p">+3</td></tr><tr><td>全對</td><td>完美通關 <span class="st">★★★</span></td><td class="p">+5</td></tr></table>
 <p class="note">同一關可以重複挑戰，拿到更好的評等時補上差額。每次挑戰的題目都會輪換。</p></div></div></section>
-<section><h2>模擬段考<small>13 關全部通關後開放</small></h2><div class="rules">
+<section class="try" id="try"><h2>試玩三題<small>示範題，不是 App 題庫的題目；星數與血量是這一頁的示範規則</small></h2>
+<ol class="static-q" id="staticQ"><li><b>第 1 題　x² − 5x + 6 = 0 的解是哪一組？</b><ul><li>(A) x = 2 或 x = 3</li><li>(B) x = 1 或 x = 6</li><li>(C) x = −2 或 x = −3</li><li>(D) x = 2 或 x = −3</li></ul><details><summary>看答案與詳解</summary><p>答案：(A)。因式分解成 (x − 2)(x − 3) = 0，所以 x = 2 或 x = 3。</p></details></li><li><b>第 2 題　x² + x − 12 = 0 的解是哪一組？</b><ul><li>(A) x = 3 或 x = 4</li><li>(B) x = −3 或 x = 4</li><li>(C) x = 3 或 x = −4</li><li>(D) x = −3 或 x = −4</li></ul><details><summary>看答案與詳解</summary><p>答案：(C)。因式分解成 (x + 4)(x − 3) = 0，所以 x = −4 或 x = 3。</p></details></li><li><b>第 3 題　x² − 9 = 0 的解是哪一組？</b><ul><li>(A) x = 3</li><li>(B) x = 3 或 x = −3</li><li>(C) x = 9 或 x = −9</li><li>(D) x = 0 或 x = 9</li></ul><details><summary>看答案與詳解</summary><p>答案：(B)。(x + 3)(x − 3) = 0，所以 x = 3 或 x = −3。</p></details></li></ol>
+<div class="demo-box demo"><div class="foe"><img src="img/m02.webp" width="128" height="128" alt="零鎖魔像"><b>零鎖魔像</b><div class="hp" id="foeHp" role="img" aria-label="零鎖魔像血量 3 格"><span></span><span></span><span></span></div><span class="hp-l">怪物血量</span><div class="hp me" id="meHp" role="img" aria-label="勇者血量 4 格"><span></span><span></span><span></span><span></span></div><span class="hp-l">勇者血量</span></div>
+<div><h3 class="q" id="q"><small id="qn">第 1 題，共 3 題</small><span id="qt">x² − 5x + 6 = 0 的解是哪一組？</span></h3><fieldset class="opts" id="opts"><legend class="visually-hidden">選擇答案</legend></fieldset><p class="fb" id="fb" aria-live="polite">選一個答案。答對，怪獸扣一格；答錯，勇者扣一格。</p>
+<div class="row"><button class="key key--go" id="next" type="button" hidden>下一題</button><button class="key" id="again" type="button" hidden>再打一次</button><span class="result" id="res" role="status" aria-live="polite"></span></div></div></div></section><section><h2>模擬段考<small>13 關全部通關後開放</small></h2><div class="rules">
 <div class="box"><h3>像真的段考</h3><ul class="kv"><li><b>25 題、限時 40 分鐘</b>，四個單元都會考到，題目由易到難。</li><li>上面的題號可以點，<b>交卷前隨時跳回去改答案</b>；按「交卷」才一次送出，系統確認收到後才顯示成績。</li><li>中途離開沒關係，時限內回來可以接著寫；<b>時間到會自動交卷</b>，沒寫的算錯。</li></ul>
 <div class="mix"><div><b>5</b>易</div><div><b>5</b>中偏易</div><div><b>6</b>中</div><div><b>6</b>中偏難</div><div><b>3</b>難</div></div></div>
 <div class="box"><h3>每週一次的獎勵</h3><ul class="kv"><li>每週<b>第一場</b>考到 <b>80 分以上</b>：兌換點數 <b>+30</b>。</li><li>按下開始就算這週的第一場，不能重考刷分，所以準備好再開始。</li><li>首頁的「段考能力值」看最近 3 場模擬段考，主要看正確率。</li></ul></div></div></section>
@@ -196,8 +234,55 @@ ol.path b { display: block; font-family: var(--font-display); font-size: var(--t
   } catch (err) { showAll(); }
 })();
 </script>
-</body>
+<script>
+(function () {
+  try {
+    var Q = [
+      { t: 'x² − 5x + 6 = 0 的解是哪一組？', o: ['x = 2 或 x = 3', 'x = 1 或 x = 6', 'x = −2 或 x = −3', 'x = 2 或 x = −3'], a: 0, e: '因式分解成 (x − 2)(x − 3) = 0，所以 x = 2 或 x = 3。' },
+      { t: 'x² + x − 12 = 0 的解是哪一組？', o: ['x = 3 或 x = 4', 'x = −3 或 x = 4', 'x = 3 或 x = −4', 'x = −3 或 x = −4'], a: 2, e: '因式分解成 (x + 4)(x − 3) = 0，所以 x = −4 或 x = 3。' },
+      { t: 'x² − 9 = 0 的解是哪一組？', o: ['x = 3', 'x = 3 或 x = −3', 'x = 9 或 x = −9', 'x = 0 或 x = 9'], a: 1, e: '(x + 3)(x − 3) = 0，所以 x = 3 或 x = −3。' }
+    ];
+    var i = 0, foe = 3, me = 4, right = 0, done = false, el = function (id) { return document.getElementById(id); };
+    var opts = el('opts'), fb = el('fb'), nx = el('next'), ag = el('again'), res = el('res');
+    if (!(opts && fb && nx && ag && res && el('foeHp') && el('meHp') && el('qn') && el('qt'))) return;
+    function pips(id, n, label) { var k = el(id).children; for (var j = 0; j < k.length; j++) k[j].className = j < n ? '' : 'gone'; el(id).setAttribute('aria-label', label + n + ' 格'); }
+    function show() {
+      done = false; var q = Q[i]; el('qn').textContent = '第 ' + (i + 1) + ' 題，共 3 題（示範題）'; el('qt').textContent = q.t;
+      opts.innerHTML = '<legend class="visually-hidden">選擇答案</legend>';
+      q.o.forEach(function (txt, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = txt; b.addEventListener('click', function () { pick(k, b); }); opts.appendChild(b); });
+      nx.hidden = true; fb.className = 'fb'; fb.textContent = '選一個答案。答對，怪獸扣一格；答錯，勇者扣一格。'; if (i > 0 && opts.firstElementChild && opts.children[1]) opts.children[1].focus();
+    }
+    function pick(k, btn) {
+      if (done) return; done = true; var q = Q[i], all = opts.querySelectorAll('.opt'); all.forEach(function (b) { b.disabled = true; }); all[q.a].className = 'opt ok';
+      if (k === q.a) { right++; foe--; fb.className = 'fb'; fb.innerHTML = '<b>答對了，怪獸扣一格。</b>' + q.e; }
+      else { me--; btn.className = 'opt no'; fb.className = 'fb bad'; fb.innerHTML = '<b>答錯了，勇者扣一格。</b>' + q.e; }
+      pips('foeHp', foe, '零鎖魔像血量 '); pips('meHp', me, '勇者血量 ');
+      if (i < Q.length - 1) { nx.hidden = false; nx.focus(); } else { res.textContent = (right === 3 ? '★★★ 完美通關' : right === 2 ? '★ 勉強通關（答對率 60% 以上）' : '挑戰失敗，再來一次') + '（答對 ' + right + ' 題）'; ag.hidden = false; ag.focus(); }
+    }
+    nx.addEventListener('click', function () { i++; show(); });
+    ag.addEventListener('click', function () { i = 0; foe = 3; me = 4; right = 0; ag.hidden = true; res.textContent = ''; pips('foeHp', 3, '零鎖魔像血量 '); pips('meHp', 4, '勇者血量 '); show(); });
+    show();
+    document.documentElement.classList.add('demo-ready');
+  } catch (err) { if (window.console) console.error(err); }
+  try {
+    var fr = document.querySelector('.frame');
+    var im0 = fr && fr.querySelector('img');
+    if (fr && im0 && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer: fine)').matches) {
+      var im = im0;
+      fr.addEventListener('pointermove', function (e) { var r = fr.getBoundingClientRect(); if (!r.width || !r.height) return; var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; im.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); im.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); });
+      fr.addEventListener('pointerleave', function () { im.style.setProperty('--ry', '0deg'); im.style.setProperty('--rx', '0deg'); });
+    }
+  } catch (err) { if (window.console) console.error(err); }
+})();
+</script></body>
 </html>
+
+
+
+
+
+
+
 
 
 
