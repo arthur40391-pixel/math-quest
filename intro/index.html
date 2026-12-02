@@ -4,227 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>重燃星序塔 遊戲介紹</title>
-<meta name="description" content="國中數學闖關 App：跟魔法劍士星律一起，挑戰十三位守護者，重燃星序塔。">
+<meta name="description" content="國中數學闖關 App：跟魔法劍士星律一起，一層一層點亮星序塔，挑戰十三位守護者。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=swap">
-<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* Hallmark · shape: Catalogue · genre: playful · theme: Hum (deal 1/3, seed app-08d0·9c877fca·2026-12-02·r0) · job: try (read, then open the app) · draw: 118f49
- * hero: Counter · nav: masthead · footer: statement · imagery: the app's own art · signature: the thirteen guardians as a rail of card stock
- * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the sections share one card language on purpose; the pear field and the dark guardian rail break the rhythm */
+/* Hallmark · shape: custom tower ascent · genre: custom · theme: custom · idea: "a page you climb, floor by floor, lighting the tower the way a student clears the game" · vibe: "night tower, gold stars, climbing" · job: try (read, then open the app) · paper: dark indigo oklch(19% 0.05 285) · accent: gold oklch(83% 0.15 85), the colour of the sword and the badges · faces: Noto Serif TC 900 over Noto Sans TC (CJK, no catalogue theme sets them)
+ * hero: the tower scene with the title set on its foot · nav: bare wordmark · footer: closing line · imagery: the app's own chapter art and guardian sprites · signature: a gold spine that lights one floor at a time as you scroll
+ * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, four floors share one structure on purpose because the game does; the chapter picture changes each time */
 @import url("./tokens.css");
 @import url("./base.css");
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); }
-.mark { font-weight: 600; font-size: var(--text-lg); text-decoration: none; letter-spacing: var(--tracking-display); }
-.top nav { display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
-.top nav a { text-decoration: none; padding-block: var(--space-xs); }
-.top nav a:hover { text-decoration: underline; text-decoration-color: var(--color-accent-deep); text-decoration-thickness: 3px; }
+body { font-weight: 400; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-md); }
+.mark { font-family: var(--font-display); font-weight: 900; font-size: var(--text-lg); text-decoration: none; }
+.top a:not(.mark) { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; padding-block: var(--space-xs); }
+.top a:not(.mark):hover { color: var(--color-accent); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-weight: 600; font-size: var(--text-md); text-decoration: none; color: var(--color-ink); cursor: pointer; white-space: nowrap; --edge: 5px;
-  background: transparent; box-shadow: inset 0 0 0 2px var(--color-ink), 0 var(--edge) 0 0 var(--color-edge);
-  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
-.btn:hover { --edge: 7px; translate: 0 -2px; }
-.btn:active { --edge: 1px; translate: 0 4px; }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-input); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-deep); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.btn:hover { background: var(--color-paper-2); }
-.btn--primary { background: var(--grain), var(--color-accent); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep); transition-timing-function: var(--ease-spring); }
 
-mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-inline: .15em; }
+.hero { color: var(--color-ink); position: relative; margin-top: var(--space-xs); border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); }
+.hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; }
+.hero .t { position: absolute; inset: auto 0 0 0; padding: var(--space-xl); color: var(--color-ink); background: color-mix(in oklab, var(--color-paper) 78%, transparent); }
+.hero h1 { font-size: var(--text-display); max-width: none; line-height: 1; }
+.hero .lead { margin-top: var(--space-sm); max-width: 28ch; }
+.hero .btn { margin-top: var(--space-lg); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-xl) var(--space-md); }
-.hero h1 { font-size: var(--text-display); }
-.hero .lead { margin-top: var(--space-md); }
-.acts { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
-.photo { margin: 0; aspect-ratio: 1 / 1; border-radius: var(--radius-card); background: var(--color-paper-3); overflow: hidden; box-shadow: var(--shadow-card); transform: rotate(1.2deg); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+.tower { position: relative; padding-left: 112px; margin-top: var(--section-gap-s); }
+.tower::before { content: ""; position: absolute; left: 36px; top: 0; bottom: 0; width: 2px; background: var(--color-rule); }
+.spine { position: absolute; left: 36px; top: 0; width: 2px; height: 100%; background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform var(--dur-long) var(--ease-out); }
+.floor { position: relative; padding-bottom: var(--section-gap-s); }
+.floor .no { position: absolute; left: -112px; top: 0; width: 74px; height: 74px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-rule); font-family: var(--font-display); font-weight: 900; font-size: var(--text-2xl); color: var(--color-muted); transition: color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.floor.lit .no { color: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-accent); }
+.floor .unit { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-accent); font-weight: 700; }
+.floor h2 { font-size: var(--text-section); margin-top: 0; }
+.floor .scene { margin: var(--space-lg) 0 0; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); }
+.floor .scene img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.guards { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+.guards li { width: 132px; }
+.guards img { width: 132px; height: 132px; image-rendering: pixelated; border-radius: var(--radius-input); background: var(--color-paper-2); }
+.guards b { display: block; margin-top: var(--space-xs); font-weight: 700; font-size: var(--text-sm); }
+.guards small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
 
-.band { padding-block: var(--section-gap-s); }
-.band--2 { background: var(--grain), var(--color-paper-2); }
-.band h2 { margin-bottom: var(--space-xl); }
+.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; padding-block: var(--section-gap-s) 0; }
+.how .pic { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); display: flex; justify-content: center; }
+.how .pic img { max-width: 78%; }
+.how h2 { font-size: var(--text-section); }
+.how ol { margin: var(--space-lg) 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--space-lg); }
+.how li { counter-increment: s; padding-left: 56px; position: relative; max-width: 46ch; }
+.how li::before { content: counter(s); position: absolute; left: 0; top: -6px; font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); color: var(--color-accent); line-height: 1; }
+.how li b { display: block; font-size: var(--text-lg); margin-bottom: var(--space-3xs); }
+.hp { display: grid; gap: var(--space-xs); margin-top: var(--space-md); max-width: 320px; }
+.hp .mon { display: flex; gap: var(--space-2xs); } .hp .mon span { flex: 1; height: 12px; border-radius: 3px; background: var(--color-accent-3); }
+.hp .me span { background: var(--color-accent-2); } .hp .me span.x { background: var(--color-rule); }
 
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.tile { background: var(--grain), var(--color-card); border-radius: var(--radius-card); padding: var(--space-lg); box-shadow: var(--shadow-card); min-width: 0; }
-.tile h3 { margin-bottom: var(--space-xs); }
-.tile .fig { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: var(--space-md); border-radius: var(--radius-stock); background: var(--color-sugar); }
-.tile .fig img { max-height: 90%; width: auto; }
-.tile .stars { font-weight: 600; font-size: var(--text-xl); color: var(--color-ink); }
-.tile .pips { display: flex; gap: var(--space-2xs); }
-.tile .pips span { flex: 1; height: 14px; border-radius: 4px; background: var(--color-accent-3); }
-.tile .pips.hero-hp span { background: var(--color-mint); }
-.tile .pips.hero-hp span.x { background: var(--color-rule); }
-.tile .pips + .pips { margin-top: var(--space-xs); }
+.boss { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; padding-block: var(--section-gap-s); }
+.boss img { width: 100%; max-width: 380px; image-rendering: pixelated; margin-inline: auto; }
+.boss h2 { font-size: var(--text-display-s); color: var(--color-accent-3); }
 
-.rail-wrap { background: var(--color-ink); color: var(--color-paper); padding-block: var(--section-gap-s); }
-.rail-wrap h2 { margin-bottom: var(--space-lg); }
-.rail-wrap .hint { color: var(--color-sugar); font-size: var(--text-sm); margin-bottom: var(--space-lg); }
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 14%); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-xs) var(--gutter) var(--space-md); margin: 0; list-style: none; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
-.rail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-.rail li { scroll-snap-align: start; background: var(--color-ink-2); border-radius: var(--radius-stock); padding: var(--space-sm); }
-.rail img { width: 100%; aspect-ratio: 1; image-rendering: pixelated; border-radius: var(--radius-input); background: var(--color-ink); }
-.rail b { display: block; margin-top: var(--space-xs); font-weight: 600; }
-.rail small { display: block; color: var(--color-sugar); font-size: var(--text-xs); line-height: 1.35; }
+.rise h2 { font-size: var(--text-section); }
+.rise .evo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-xl) 0 0; padding: 0; list-style: none; align-items: end; }
+.rise .evo li { text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
+.rise .evo img { width: 100%; margin-inline: auto; }
+.rise .evo b { display: block; color: var(--color-accent); font-size: var(--text-sm); }
+.rise .evo li:nth-child(1) img { max-width: 56px; } .rise .evo li:nth-child(2) img { max-width: 64px; } .rise .evo li:nth-child(3) img { max-width: 72px; }
+.rise .evo li:nth-child(4) img { max-width: 80px; } .rise .evo li:nth-child(5) img { max-width: 88px; } .rise .evo li:nth-child(6) img { max-width: 96px; } .rise .evo li:nth-child(7) img { max-width: 112px; }
 
-.sword { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: center; }
-.sword .big { background: var(--color-sugar); border-radius: var(--radius-card); display: flex; justify-content: center; padding: var(--space-lg); }
-.sword .big img { width: 80%; }
-.evo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-lg); padding: 0; list-style: none; }
-.evo li { background: var(--grain), var(--color-card); border-radius: var(--radius-stock); padding: var(--space-xs); text-align: center; font-size: var(--text-xs); line-height: 1.3; box-shadow: var(--shadow-card); }
-.evo img { width: 100%; max-width: 92px; margin-inline: auto; }
-.evo b { display: block; color: var(--color-mint-deep); font-weight: 600; }
-
-.field { background: var(--grain), var(--color-accent); padding-block: var(--section-gap-s); }
-.field ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.field .n { display: block; font-size: var(--text-display-s); font-weight: 600; line-height: 1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
-.field .u { display: block; margin-top: var(--space-xs); font-weight: 500; }
-
-.ranks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); padding: 0; margin: 0; list-style: none; }
-.ranks li { text-align: center; font-size: var(--text-sm); }
-.ranks .slot { height: 104px; display: flex; align-items: center; justify-content: center; }
+.ranks { padding-block: var(--section-gap-s) 0; }
+.ranks h2 { font-size: var(--text-section); }
+.ranks ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.ranks li { text-align: center; font-size: var(--text-sm); color: var(--color-muted); }
+.ranks .slot { height: 112px; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-xs); }
 .ranks img { max-height: 100%; width: auto; max-width: 100%; }
-.ranks b { display: block; font-weight: 600; }
+.ranks b { display: block; color: var(--color-ink); font-size: var(--text-md); }
 
-.weekly { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
-.weekly .tile p + p { margin-top: var(--space-xs); }
+.weekly { padding-block: var(--section-gap-s) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
+.weekly h2 { font-size: var(--text-title); color: var(--color-accent); font-family: var(--font-display); }
+.weekly p { margin-top: var(--space-xs); }
+.weekly .big { display: block; font-family: var(--font-display); font-weight: 900; font-size: var(--text-display-s); line-height: 1; margin-bottom: var(--space-sm); }
 
-.foot { padding-block: var(--section-gap-s) var(--space-2xl); }
-.foot p.say { font-size: var(--text-display-s); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.1; max-width: 28ch; }
+.foot { padding-block: var(--section-gap) var(--space-2xl); }
+.foot p.say { font-family: var(--font-display); font-weight: 900; font-size: var(--text-display-s); line-height: 1.15; max-width: 28ch; }
 .foot .small { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
-@media (max-width: 60rem) { .hero, .sword { grid-template-columns: minmax(0, 1fr); } .tiles, .weekly { grid-template-columns: minmax(0, 1fr); } .field ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ranks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rail { grid-auto-columns: minmax(10rem, 40%); } }
-@media (max-width: 40rem) { .evo { grid-template-columns: repeat(4, minmax(0, 1fr)); } .top nav { gap: var(--space-md); } }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (max-width: 60rem) { .how, .boss, .weekly { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .ranks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero .t { padding: var(--space-lg); } }
+@media (max-width: 40rem) { .tower { padding-left: var(--space-2xl); } .tower::before, .spine { left: 18px; } .floor .no { left: -64px; width: 38px; height: 38px; font-size: var(--text-md); } .rise .evo { grid-template-columns: repeat(4, minmax(0, 1fr)); } .guards li, .guards img { width: 104px; } .guards img { height: 104px; } .hero img { aspect-ratio: 4 / 5; } .floor .scene img { aspect-ratio: 3 / 2; } }
+@media (prefers-reduced-motion: reduce) { .spine, .btn, .floor .no { transition: none; } .btn:active { transform: none; } }
+.tower-head { padding-bottom: var(--space-xl); } .tower-head h2 { font-size: var(--text-section); } .tower-head p { margin-top: var(--space-sm); }
 </style>
 </head>
 <body>
 <header class="container top">
   <a class="mark" href="#top">重燃星序塔</a>
-  <nav aria-label="頁面導覽"><a href="#play">怎麼玩</a><a href="#guardians">守護者</a><a href="#ranks">牌位</a></nav>
+  <a href="#ranks">牌位</a>
 </header>
 
 <main id="top">
-<section class="container hero" aria-labelledby="h1">
-  <div>
-    <h1 id="h1">重燃星序塔</h1>
-    <p class="lead">跟魔法劍士星律一起，答對題目，挑戰十三位守護者。</p>
-    <div class="acts"><a class="btn btn--primary" href="#guardians">認識守護者</a><a class="btn" href="#play">看怎麼玩</a></div>
-  </div>
-  <figure class="photo" data-slot="hero" data-alt="星序塔的開場畫面"><img src="../s3/img/scene_intro.webp" width="900" height="600" alt="星序塔的開場畫面" fetchpriority="high"></figure>
-</section>
-
-<section class="band band--2" id="play" aria-labelledby="h-play">
-  <div class="container">
-    <h2 id="h-play">一回合十題，過關拿星</h2>
-    <div class="tiles">
-      <article class="tile">
-        <div class="fig"><img src="../comic/s3/v59/combo_finish.webp" width="247" height="260" alt="星律連擊" loading="lazy"></div>
-        <h3>答對出劍，答錯被打</h3>
-        <p>答對，怪獸扣一格；答錯，勇者扣一格。連對 3 題，星律還會連擊。</p>
-        <div class="pips" aria-label="怪物血量 10 格"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="pips hero-hp" aria-label="勇者血量 4 格，已扣 1 格"><span></span><span></span><span></span><span class="x"></span></div>
-      </article>
-      <article class="tile">
-        <div class="fig"><span class="stars" aria-hidden="true">★ ★★ ★★★</span></div>
-        <h3>答對率決定星數</h3>
-        <p>60% 以上 1 星，80% 以上 2 星，全對 3 星。同一關可以重打，拿到更好的星數會補差額。</p>
-      </article>
-      <article class="tile">
-        <div class="fig"><img src="../comic/s3/v49/season4.webp" width="768" height="512" alt="星序塔重新亮起" loading="lazy" style="max-height:100%;width:100%;object-fit:cover"></div>
-        <h3>卡住時，先看動畫</h3>
-        <p>很多應用題答完都能按 ▶ 看情境動畫，也有一步一步的計算動畫。</p>
-      </article>
+<section class="container" aria-labelledby="h1">
+  <div class="hero">
+    <img src="../s3/img/scene_intro.webp" width="900" height="600" alt="星序塔的開場畫面" fetchpriority="high">
+    <div class="t">
+      <h1 id="h1">重燃星序塔</h1>
+      <p class="lead">答對題目，一層一層點亮整座塔。</p>
+      <a class="btn" href="#floor1">從第一層開始</a>
     </div>
   </div>
 </section>
 
-<section class="rail-wrap" id="guardians" aria-labelledby="h-g">
-  <div class="container">
-    <h2 id="h-g">十三位守護者，分布在四座據點</h2>
-    <p class="hint">通關後解鎖下一關；已解鎖的可直接挑戰。往右滑看全部。</p>
+<section class="container how" aria-labelledby="h-how">
+  <div class="pic"><img src="../comic/s3/v59/combo_finish.webp" width="247" height="260" alt="魔法劍士星律連擊" loading="lazy"></div>
+  <div>
+    <h2 id="h-how">一回合十題，打完就知道</h2>
+    <ol>
+      <li><b>答對出劍，答錯被打</b>答對，怪獸扣一格；答錯，勇者扣一格。連對 3 題，星律還會連擊。
+        <div class="hp"><div class="mon" role="img" aria-label="怪物血量 10 格"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="mon me" role="img" aria-label="勇者血量 4 格，已扣 1 格"><span></span><span></span><span></span><span class="x"></span></div></div></li>
+      <li><b>答對率決定星數</b>60% 以上 1 星，80% 以上 2 星，全對 3 星。同一關可以重打，拿到更好的星數會補差額。</li>
+      <li><b>卡住時，先看動畫</b>很多應用題答完都能按 ▶ 看情境動畫，也有一步一步的計算動畫。</li>
+    </ol>
   </div>
-  <ul class="rail" tabindex="0" aria-label="十三位守護者">
-    <li><img src="../s3/img/m01.webp" width="128" height="128" alt="永恆騎士" loading="lazy"><b>永恆騎士</b><small>4-1 零刻要塞</small></li>
-    <li><img src="../s3/img/m02.webp" width="128" height="128" alt="零鎖魔像" loading="lazy"><b>零鎖魔像</b><small>4-1 零刻要塞</small></li>
-    <li><img src="../s3/img/m03.webp" width="128" height="128" alt="雙鏡術士" loading="lazy"><b>雙鏡術士</b><small>4-2 方鏡神殿</small></li>
-    <li><img src="../s3/img/m04.webp" width="128" height="128" alt="方寸之鏡" loading="lazy"><b>方寸之鏡</b><small>4-2 方鏡神殿</small></li>
-    <li><img src="../s3/img/m05.webp" width="128" height="128" alt="公式解之龍" loading="lazy"><b>公式解之龍</b><small>4-2 方鏡神殿</small></li>
-    <li><img src="../s3/img/m06.webp" width="128" height="128" alt="鎖碼騎士" loading="lazy"><b>鎖碼騎士</b><small>4-3 赤銅港</small></li>
-    <li><img src="../s3/img/m07.webp" width="128" height="128" alt="銅匣巨獸" loading="lazy"><b>銅匣巨獸</b><small>4-3 赤銅港</small></li>
-    <li><img src="../s3/img/m08.webp" width="128" height="128" alt="十字禁衛" loading="lazy"><b>十字禁衛</b><small>4-3 赤銅港</small></li>
-    <li><img src="../s3/img/m09.webp" width="128" height="128" alt="票輪魔導" loading="lazy"><b>票輪魔導</b><small>4-3 赤銅港</small></li>
-    <li><img src="../s3/img/m10.webp" width="128" height="128" alt="真理之虎" loading="lazy"><b>真理之虎</b><small>4-3 赤銅港</small></li>
-    <li><img src="../s3/img/m11.webp" width="128" height="128" alt="比率夜梟" loading="lazy"><b>比率夜梟</b><small>5-1 星序觀測塔</small></li>
-    <li><img src="../s3/img/m12.webp" width="128" height="128" alt="疊星術士" loading="lazy"><b>疊星術士</b><small>5-1 星序觀測塔</small></li>
-    <li><img src="../s3/img/m13.webp" width="128" height="128" alt="百刻天龍" loading="lazy"><b>百刻天龍</b><small>5-1 星序觀測塔</small></li>
+</section>
+
+<div class="container tower" id="tower">
+  <div class="tower-head"><h2>挑戰十三位守護者，分布在四座據點</h2><p class="lead">通關後解鎖下一關；已解鎖的可直接挑戰。</p></div>
+  <div class="spine" id="spine" aria-hidden="true"></div>
+
+  <section class="floor" id="floor1" aria-labelledby="f1">
+    <span class="no" aria-hidden="true">一</span>
+    <h2 id="f1">零刻要塞</h2><span class="unit">4-1 一元二次方程式</span>
+    <figure class="scene"><img src="../s3/img/story_u1.webp" width="900" height="600" alt="零刻要塞，玄鐵吊橋跨過深谷" loading="lazy"></figure>
+    <ul class="guards">
+      <li><img src="../s3/img/m01.webp" width="128" height="128" alt="永恆騎士" loading="lazy"><b>永恆騎士</b><small>第 1 關</small></li>
+      <li><img src="../s3/img/m02.webp" width="128" height="128" alt="零鎖魔像" loading="lazy"><b>零鎖魔像</b><small>第 2 關</small></li>
+    </ul>
+  </section>
+
+  <section class="floor" aria-labelledby="f2">
+    <span class="no" aria-hidden="true">二</span>
+    <h2 id="f2">方鏡神殿</h2><span class="unit">4-2 一元二次方程式的解法</span>
+    <figure class="scene"><img src="../s3/img/story_u2.webp" width="900" height="600" alt="方鏡神殿，銀鏡大廳的方陣地磚" loading="lazy"></figure>
+    <ul class="guards">
+      <li><img src="../s3/img/m03.webp" width="128" height="128" alt="雙鏡術士" loading="lazy"><b>雙鏡術士</b><small>第 3 關</small></li>
+      <li><img src="../s3/img/m04.webp" width="128" height="128" alt="方寸之鏡" loading="lazy"><b>方寸之鏡</b><small>第 4 關</small></li>
+      <li><img src="../s3/img/m05.webp" width="128" height="128" alt="公式解之龍" loading="lazy"><b>公式解之龍</b><small>第 5 關</small></li>
+    </ul>
+  </section>
+
+  <section class="floor" aria-labelledby="f3">
+    <span class="no" aria-hidden="true">三</span>
+    <h2 id="f3">赤銅港</h2><span class="unit">4-3 應用問題</span>
+    <figure class="scene"><img src="../s3/img/story_u3.webp" width="900" height="600" alt="赤銅港，貨櫃沿碼頭排開" loading="lazy"></figure>
+    <ul class="guards">
+      <li><img src="../s3/img/m06.webp" width="128" height="128" alt="鎖碼騎士" loading="lazy"><b>鎖碼騎士</b><small>第 6 關</small></li>
+      <li><img src="../s3/img/m07.webp" width="128" height="128" alt="銅匣巨獸" loading="lazy"><b>銅匣巨獸</b><small>第 7 關</small></li>
+      <li><img src="../s3/img/m08.webp" width="128" height="128" alt="十字禁衛" loading="lazy"><b>十字禁衛</b><small>第 8 關</small></li>
+      <li><img src="../s3/img/m09.webp" width="128" height="128" alt="票輪魔導" loading="lazy"><b>票輪魔導</b><small>第 9 關</small></li>
+      <li><img src="../s3/img/m10.webp" width="128" height="128" alt="真理之虎" loading="lazy"><b>真理之虎</b><small>第 10 關</small></li>
+    </ul>
+  </section>
+
+  <section class="floor" aria-labelledby="f4">
+    <span class="no" aria-hidden="true">四</span>
+    <h2 id="f4">星序觀測塔</h2><span class="unit">5-1 統計資料處理</span>
+    <figure class="scene"><img src="../s3/img/story_u4.webp" width="900" height="600" alt="星序觀測塔，螺旋梯盤上塔身" loading="lazy"></figure>
+    <ul class="guards">
+      <li><img src="../s3/img/m11.webp" width="128" height="128" alt="比率夜梟" loading="lazy"><b>比率夜梟</b><small>第 11 關</small></li>
+      <li><img src="../s3/img/m12.webp" width="128" height="128" alt="疊星術士" loading="lazy"><b>疊星術士</b><small>第 12 關</small></li>
+      <li><img src="../s3/img/m13.webp" width="128" height="128" alt="百刻天龍" loading="lazy"><b>百刻天龍</b><small>第 13 關</small></li>
+    </ul>
+  </section>
+</div>
+
+<section class="container boss" aria-labelledby="h-boss">
+  <img src="../s3/img/boss.webp" width="320" height="320" alt="斷序惡魔" loading="lazy">
+  <div>
+    <h2 id="h-boss">斷序惡魔</h2>
+    <p class="lead" style="margin-top:var(--space-sm)">切斷塔上訊號的大魔王。十三關全部通關後，才能挑戰牠。</p>
+  </div>
+</section>
+
+<section class="container rise" aria-labelledby="h-rise">
+  <h2 id="h-rise">星律會跟著你進化</h2>
+  <p class="lead" style="margin-top:var(--space-sm)">從見習劍士，一路成為傳說數學劍王。</p>
+  <ul class="evo" aria-label="星律的七個等級">
+    <li><img src="../s3/img/e1.webp" width="100" height="100" alt="" loading="lazy"><b>Lv1</b>見習劍士</li>
+    <li><img src="../s3/img/e2.webp" width="100" height="100" alt="" loading="lazy"><b>Lv2</b>符紋劍士</li>
+    <li><img src="../s3/img/e3.webp" width="100" height="100" alt="" loading="lazy"><b>Lv3</b>魔法劍士</li>
+    <li><img src="../s3/img/e4.webp" width="100" height="100" alt="" loading="lazy"><b>Lv4</b>水晶劍豪</li>
+    <li><img src="../s3/img/e5.webp" width="100" height="100" alt="" loading="lazy"><b>Lv5</b>大魔劍師</li>
+    <li><img src="../s3/img/e6.webp" width="100" height="100" alt="" loading="lazy"><b>Lv6</b>星辰劍聖</li>
+    <li><img src="../s3/img/e7.webp" width="100" height="100" alt="" loading="lazy"><b>Lv7</b>傳說數學劍王</li>
   </ul>
 </section>
 
-<section class="band" aria-labelledby="h-s">
-  <div class="container sword">
-    <div class="big"><img src="../s3/img/hero.webp" width="360" height="360" alt="魔法劍士星律" loading="lazy"></div>
-    <div>
-      <h2 id="h-s">星律會跟著你進化</h2>
-      <p class="lead">答題時陪在身邊的夥伴，從見習劍士，一路成為<mark>傳說數學劍王</mark>。</p>
-      <ul class="evo" aria-label="星律的七個等級">
-        <li><img src="../s3/img/e1.webp" width="100" height="100" alt="" loading="lazy"><b>Lv1</b>見習劍士</li>
-        <li><img src="../s3/img/e2.webp" width="100" height="100" alt="" loading="lazy"><b>Lv2</b>符紋劍士</li>
-        <li><img src="../s3/img/e3.webp" width="100" height="100" alt="" loading="lazy"><b>Lv3</b>魔法劍士</li>
-        <li><img src="../s3/img/e4.webp" width="100" height="100" alt="" loading="lazy"><b>Lv4</b>水晶劍豪</li>
-        <li><img src="../s3/img/e5.webp" width="100" height="100" alt="" loading="lazy"><b>Lv5</b>大魔劍師</li>
-        <li><img src="../s3/img/e6.webp" width="100" height="100" alt="" loading="lazy"><b>Lv6</b>星辰劍聖</li>
-        <li><img src="../s3/img/e7.webp" width="100" height="100" alt="" loading="lazy"><b>Lv7</b>傳說數學劍王</li>
-      </ul>
-    </div>
-  </div>
+<section class="container ranks" id="ranks" aria-labelledby="h-r">
+  <h2 id="h-r">六階牌位，爬到星律</h2>
+  <ul>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b1.webp" alt="" loading="lazy"></span><b>星塵</b>III、II、I</li>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b2m.webp" alt="" loading="lazy"></span><b>流光</b>III、II、I</li>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b3.webp" alt="" loading="lazy"></span><b>熠星</b>III、II、I</li>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b4n.webp" alt="" loading="lazy"></span><b>曜日</b>晉級賽</li>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b5n.webp" alt="" loading="lazy"></span><b>星河</b>晉級賽</li>
+    <li><span class="slot"><img src="../comic/s3/v51/badge/b6.webp" alt="" loading="lazy"></span><b>星律</b>晉級賽</li>
+  </ul>
 </section>
 
-<section class="field" aria-label="這一季的數字">
-  <div class="container">
-    <ul>
-      <li><span class="n">13</span><span class="u">關守護者</span></li>
-      <li><span class="n">10</span><span class="u">題一個回合</span></li>
-      <li><span class="n">25</span><span class="u">題模擬段考，限時 40 分鐘</span></li>
-      <li><span class="n">6</span><span class="u">階牌位</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="ranks" aria-labelledby="h-r">
-  <div class="container">
-    <h2 id="h-r">六階牌位，爬到星律</h2>
-    <ul class="ranks">
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b1.webp" alt="" loading="lazy"></span><b>星塵</b>III、II、I</li>
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b2m.webp" alt="" loading="lazy"></span><b>流光</b>III、II、I</li>
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b3.webp" alt="" loading="lazy"></span><b>熠星</b>III、II、I</li>
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b4n.webp" alt="" loading="lazy"></span><b>曜日</b>晉級賽</li>
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b5n.webp" alt="" loading="lazy"></span><b>星河</b>晉級賽</li>
-      <li><span class="slot"><img src="../comic/s3/v51/badge/b6.webp" alt="" loading="lazy"></span><b>星律</b>晉級賽</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band band--2" aria-labelledby="h-w">
-  <div class="container">
-    <h2 id="h-w">每週還有兩件事</h2>
-    <div class="weekly">
-      <article class="tile"><div class="fig"><span class="stars" aria-hidden="true">25 題 40 分鐘</span></div><h3>模擬段考</h3><p>十三關全部通關後開放。每週第一場考到 80 分以上，兌換點數 +30。</p></article>
-      <article class="tile"><div class="fig"><img src="../s3/img/boss.webp" width="320" height="320" alt="斷序惡魔" loading="lazy" style="image-rendering:pixelated"></div><h3>全班合力 Boss</h3><p>每週一重生。全班一起打倒，在場的人都有獎勵。</p></article>
-    </div>
-  </div>
+<section class="container weekly" aria-label="每週活動">
+  <div><span class="big">25 題</span><h2>模擬段考</h2><p>限時 40 分鐘。十三關全部通關後開放；每週第一場考到 80 分以上，兌換點數 +30。</p></div>
+  <div><span class="big">每週一</span><h2>全班合力 Boss</h2><p>Boss 每週一重生，全班一起打倒，在場的人都有獎勵。</p></div>
 </section>
 </main>
 
 <footer class="container foot">
-  <p class="say">勇者，星序塔等你來<mark>重燃</mark>！</p>
+  <p class="say">勇者，星序塔等你來重燃！</p>
   <p class="small">圖像來自 math-quest 的第三次段考賽季素材。</p>
 </footer>
+
+<script>
+(function () {
+  var floors = document.querySelectorAll('.floor'), spine = document.getElementById('spine'), tower = document.getElementById('tower');
+  if (!floors.length || !spine || !tower) return;
+  function update() {
+    var line = window.innerHeight * 0.55, base = tower.getBoundingClientRect().top, h = 0;
+    floors.forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (r.top < line) { f.classList.add('lit'); h = Math.max(h, Math.min(r.bottom, line) - base); } else { f.classList.remove('lit'); }
+    });
+    spine.style.transform = 'scaleY(' + Math.min(1, Math.max(0, h) / tower.offsetHeight) + ')';
+  }
+  window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
+</script>
 </body>
 </html>
-
-
-
 
 
 
