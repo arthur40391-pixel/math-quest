@@ -18,7 +18,7 @@
      3. TUNE 是個別微調：dx 往右移幾 px（負數往左）、h 高度倍率。 */
   var PAD={}; /* 12/1 起怪獸圖已裁掉透明留白、統一放大到 256，不用再補正；之後換圖若有留白再填：'NN':'左,上,右,下|…'（順序 idle|hurt|attack|dark|tamed） */
   /* 個別微調：flip＝這些姿勢左右翻面（原圖朝右的；圖上有字或符號的不翻，要重畫） */
-  var TUNE={};
+  var TUNE={'09':{flip:'attack'}};
   var POSES=['idle','hurt','attack','dark','tamed'];
   if(mk)Array.prototype.forEach.call(document.querySelectorAll('img'),function(im){
     var s=im.getAttribute('src')||'';if(s.indexOf('/m01_')<0)return;
