@@ -1,0 +1,30 @@
+# 老師 12/9 定：Claude 開的附圖 PR（claude/ 分支、只改 lit/ 圖檔）由 GitHub 自動合併。
+# 其他 PR（改到程式、設定或 lit/ 以外的檔）不會自動合併。
+name: auto-merge-figs
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'claude/') &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: 只放行 lit/ 圖檔
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api "repos/${{ github.repository }}/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          echo "$files"
+          n=$(echo "$files" | grep -c . || true)
+          if [ "$n" -eq 0 ] || [ "$n" -ge 100 ]; then echo "檔案數 $n，不自動合併"; exit 0; fi
+          bad=$(echo "$files" | grep -Ev '^lit/[^/]+\.(png|jpg|jpeg|webp|svg)$' || true)
+          if [ -n "$bad" ]; then echo "有圖檔以外的改動，不自動合併：$bad"; exit 0; fi
+          gh api -X PUT "repos/${{ github.repository }}/pulls/$PR/merge" -f merge_method=squash
