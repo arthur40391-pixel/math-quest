@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.5in" height="4in" viewBox="0 0 1650 1200" role="img" aria-label="備份歷時累積次數折線圖">
+<rect width="1650" height="1200" fill="white"/>
+<text x="148" y="970" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">0</text>
+<polyline points="180,796 1540,796" fill="none" stroke="#c5c5c5" stroke-width="3" stroke-linejoin="round"/>
+<text x="148" y="826" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">8</text>
+<polyline points="180,652 1540,652" fill="none" stroke="#c5c5c5" stroke-width="3" stroke-linejoin="round"/>
+<text x="148" y="682" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">16</text>
+<polyline points="180,508 1540,508" fill="none" stroke="#c5c5c5" stroke-width="3" stroke-linejoin="round"/>
+<text x="148" y="538" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">24</text>
+<polyline points="180,364 1540,364" fill="none" stroke="#c5c5c5" stroke-width="3" stroke-linejoin="round"/>
+<text x="148" y="394" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">32</text>
+<polyline points="180,220 1540,220" fill="none" stroke="#c5c5c5" stroke-width="3" stroke-linejoin="round"/>
+<text x="148" y="250" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="end" fill="black">40</text>
+<polyline points="180,940 180,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="180" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">0</text>
+<polyline points="452,220 452,940" fill="none" stroke="#d1d1d1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="452,940 452,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="452" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">10</text>
+<polyline points="724,220 724,940" fill="none" stroke="#d1d1d1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="724,940 724,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="724" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">20</text>
+<polyline points="996,220 996,940" fill="none" stroke="#d1d1d1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="996,940 996,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="996" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">30</text>
+<polyline points="1268,220 1268,940" fill="none" stroke="#d1d1d1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1268,940 1268,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="1268" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">40</text>
+<polyline points="1540,220 1540,940" fill="none" stroke="#d1d1d1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1540,940 1540,955" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<text x="1540" y="1051" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">50</text>
+<polyline points="180,212 180,940 1550,940" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="180,940 452,796 724,580 996,364 1268,292 1540,220" fill="none" stroke="black" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="180" cy="940" r="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="452" cy="796" r="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="417" y="672" width="70" height="86" fill="white"/>
+<text x="452" y="753" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="100" text-anchor="middle" fill="black">8</text>
+<circle cx="724" cy="580" r="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="660" y="456" width="128" height="86" fill="white"/>
+<text x="724" y="537" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="100" text-anchor="middle" fill="black">20</text>
+<circle cx="996" cy="364" r="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="932" y="240" width="128" height="86" fill="white"/>
+<text x="996" y="321" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="100" text-anchor="middle" fill="black">32</text>
+<circle cx="1268" cy="292" r="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="1204" y="168" width="128" height="86" fill="white"/>
+<text x="1268" y="249" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="100" text-anchor="middle" fill="black">36</text>
+<circle cx="1540" cy="220" r="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="1468" y="96" width="128" height="86" fill="white"/>
+<text x="1532" y="177" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="100" text-anchor="middle" fill="black">40</text>
+<text x="180" y="105" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="start" fill="black">累積次數（筆）</text>
+<text x="860.0" y="1170" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="90" text-anchor="middle" fill="black">備份歷時（分鐘）</text>
+</svg>
