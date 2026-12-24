@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>卷種總覽與同步比對</title>
+<link rel="icon" type="image/png" href="../../icons/icon_types.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:22px;background:#2a1528;color:#f6f1e7;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+img{width:112px;height:112px}
+a{color:inherit;font-size:18px;text-decoration:none;padding:12px 26px;border:1px solid #f6f1e766;border-radius:999px}
+a:hover,a:focus-visible{background:#f6f1e7;color:#2a1528}
+</style>
+</head>
+<body>
+<img id="icon" src="../../icons/icon_types.png" alt="">
+<a id="go" href="https://claude.ai/artifact/GWVzXpzzcUREp9yNVD9ZXG">打開卷種總覽與同步比對</a>
+<script>
+// 等圖示載入後再跳轉。要用 location.href：location.replace 會讓書籤圖示被目的頁的圖示蓋掉。
+// 按「上一頁」回來時不再自動跳轉，才不會卡在這頁。
+(function () {
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'back_forward') return;
+  addEventListener('load', function () {
+    setTimeout(function () { location.href = document.getElementById('go').href; }, 700);
+  });
+})();
+</script>
+</body>
+</html>
