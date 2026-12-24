@@ -11,15 +11,32 @@ body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:c
 img{width:112px;height:112px}
 a{color:inherit;font-size:18px;text-decoration:none;padding:12px 26px;border:1px solid #f6f1e766;border-radius:999px}
 a:hover,a:focus-visible{background:#f6f1e7;color:#2a2019}
+.add{display:none;text-align:center;font-size:20px;line-height:1.7}
+.add ol{display:inline-block;text-align:left;margin:0 0 22px;padding-left:1.4em}
+.add h1{font-size:28px;margin:0 0 12px}
+.add .last{max-width:26em;margin:0 auto}
+kbd{font:inherit;font-weight:700;padding:3px 10px;border-radius:8px;background:#f6f1e7;color:#222}
+.adding .add{display:block}.adding #go{display:none}
 </style>
 </head>
 <body>
 <img id="icon" src="../../icons/icon_board.png" alt="">
 <a id="go" href="https://claude.ai/artifact/7JpnxfCoFxDkL1CngUbYhZ">打開老師看板</a>
+<div class="add">
+<h1>把「老師看板」存成書籤</h1>
+<ol><li>按鍵盤 <kbd>Ctrl</kbd> + <kbd>D</kbd></li><li>「資料夾」選你平常放書籤的地方</li><li>按「完成」</li></ol>
+<div><a class="next" href="../types/?add">好了，換下一個：卷種總覽</a></div>
+</div>
 <script>
 // 等圖示載入後再跳轉。要用 location.href：location.replace 會讓書籤圖示被目的頁的圖示蓋掉。
 // 按「上一頁」回來時不再自動跳轉，才不會卡在這頁。
 (function () {
+  // 網址加 ?add：停在這頁教老師存書籤，並把網址改回乾淨的，存到的書籤才會自動跳轉。
+  if (location.search === '?add') {
+    document.body.className = 'adding';
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
   var nav = performance.getEntriesByType('navigation')[0];
   if (nav && nav.type === 'back_forward') return;
   addEventListener('load', function () {
