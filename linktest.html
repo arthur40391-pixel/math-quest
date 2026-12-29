@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>連線小測試</title>
+<style>body{font:18px/1.7 sans-serif;margin:20px;color:#2a272a;background:#f7f2ef}li.ok::marker{content:"✓ "}li.no::marker{content:"✗ "}li.no{color:#b8432f}</style>
+<h1 style="font-size:24px">連線小測試</h1><p id="s">測試中…</p><ol id="o"></ol>
+<script>
+/* 不要直接開：從測試後端的入口按鈕進來。只送測試字，不含任何學生資料。 */
+(async()=>{
+const h=new URLSearchParams(location.hash.slice(1)),t=h.get('t'),u=h.get('u')||'',o=document.getElementById('o'),s=document.getElementById('s');
+history.replaceState(null,'',location.pathname); /* 通行證不留在網址列 */
+let bad=0;const add=(ok,x)=>{const l=document.createElement('li');l.className=ok?'ok':'no';l.textContent=x;o.append(l);if(!ok)bad++};
+if(!t||!/^https:\/\/script\.google\.com\//.test(u)){s.textContent='請從入口按鈕進來';return}
+const post=async b=>{const a=performance.now(),c=new AbortController(),k=setTimeout(()=>c.abort(),30000);try{const r=await fetch(u,{method:'POST',body:JSON.stringify(b),signal:c.signal});return{...await r.json(),all:Math.round(performance.now()-a)}}catch(e){return{err:'連不到：'+e.name,all:Math.round(performance.now()-a)}}finally{clearTimeout(k)}};
+add(top===self,'入口按鈕有跳出內層框架');
+const w='中文ＯＫ＋√2',e=await post({f:'echo',x:w});add(e.got===w,'收得到後端的回覆（'+(e.err||e.all+' 毫秒')+'）');
+const a=await post({f:'redeem',t});add(a.err==='','通行證第一次可以用（'+(a.err||a.all+' 毫秒')+'）');
+const b=await post({f:'redeem',t});add(b.err==='用過了','同一張第二次被退回（'+b.err+'）');
+const c=await post({f:'redeem',t:t.replace(/^test01/,'test02')});add(c.err==='簽章不對','改過帳號的被退回（'+c.err+'）');
+const T=[];for(let i=0;i<8;i++){const r=await post({f:'echo',x:i});T.push(r.err?99999:r.all)}T.sort((x,y)=>x-y);
+add(T[7]<30000,'連送 8 次：中間 '+T[4]+'、最慢 '+T[7]+' 毫秒');
+s.textContent=(bad?bad+' 項沒過':'全部通過')+'｜'+navigator.userAgent.replace(/^.*?\(/,'(').slice(0,90);
+})();
+</script></html>
