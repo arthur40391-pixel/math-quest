@@ -6,7 +6,7 @@
 <div class="row"><div><b>改前</b><div class="ph"><div class="bn">This application was created by a Google Apps Script user ✕</div><iframe title="改前" data-s="old.html"></iframe></div></div><div><b>改後</b><div class="ph"><div class="bn">This application was created by a Google Apps Script user ✕</div><iframe title="改後" data-s="new.html"></iframe></div></div></div>
 <script>
 const S=[[390,664],[375,548],[320,568],[430,746],[844,390],[1280,720]];let i=0,b=true,h='#2';
-const go=()=>{document.querySelectorAll('.ph').forEach(p=>{p.style.width=S[i][0]+'px';p.style.height=S[i][1]+'px';p.querySelector('.bn').style.display=b?'':'none';const f=p.querySelector('iframe');f.src='about:blank';setTimeout(()=>f.src=f.dataset.s+h,50)});document.querySelectorAll('#sz button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));bn.setAttribute('aria-pressed',b)};
+const go=()=>{const u=h;document.querySelectorAll('.ph').forEach(p=>{p.style.width=S[i][0]+'px';p.style.height=S[i][1]+'px';p.querySelector('.bn').style.display=b?'':'none';const f=p.querySelector('iframe');f.src='about:blank';setTimeout(()=>f.src=f.dataset.s+u,50)});document.querySelectorAll('#sz button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));bn.setAttribute('aria-pressed',b)};
 S.forEach((s,k)=>{const x=document.createElement('button');x.textContent=s[0]+'×'+s[1];x.onclick=()=>{i=k;go()};sz.appendChild(x)});
 bn.onclick=()=>{b=!b;go()};st.onclick=()=>{h='';go();h='#2'};go();
 </script></body></html>
